@@ -114,8 +114,12 @@ def main():
                 if len(local) >= MAX_ENTITIES_PER_PARA:
                     break
 
-            if len(local) >= 2:
-                rel = relation_of(text)
+            # Only emit edges backed by an explicit relation cue. Co-occurrence
+            # is NOT a relation: it produces plausible-looking but unfounded
+            # triples (e.g. "BM25 co_occurs A100 GPUs") and scored 8 points
+            # lower than the v4 verb-only baseline.
+            rel = relation_of(text)
+            if rel != "co_occurs" and len(local) >= 2:
                 for i in range(len(local) - 1):
                     s, o = local[i], local[i + 1]
                     if s == o:
@@ -129,7 +133,7 @@ def main():
                         "paragraph_id": pid,
                         "quote": text[:300],
                         "status": "candidate",
-                        "relation_basis": "verb_cue" if rel != "co_occurs" else "co_occurrence_only",
+                        "relation_basis": "verb_cue",
                     })
 
     seen, deduped = set(), []

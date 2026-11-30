@@ -103,7 +103,15 @@ def main():
     missing = sorted(set(u["number"] for u in used) - set(e["old_number"] for e in entries))
     gaps = sorted(set(range(1, max([e["old_number"] for e in entries] or [0]) + 1)) - set(e["old_number"] for e in entries))
     changes = [{"old": n, "new": numbering_map[n], "type": "renumber"} for n in sorted(numbering_map)]
+    # per-reference evidence: every reference entry has file+line+verbatim quote
+    for e in entries:
+        b.add_evidence(claim=e.get("title", "reference"),
+                       locator={"file": e.get("file", ""), "line": e.get("line", 0)},
+                       quote=e.get("raw", "")[:300], source_id=e.get("file", ""),
+                       strength="direct")
+
     b.set("references", entries)
+    b.set("ref_evidence", len(entries))
     b.set("citation_points", used)
     b.set("numbering_map", changes)
     b.set("duplicates", duplicates)

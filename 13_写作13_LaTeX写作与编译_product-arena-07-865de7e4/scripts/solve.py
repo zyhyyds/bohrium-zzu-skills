@@ -123,7 +123,17 @@ def main():
         if not any(Path(p).name == Path(img).name for p in files):
             issues.append({"file": fname, "line": 0, "severity": "warning", "type": "missing_figure", "detail": img})
     issues = extra_checks(texfiles, bibfiles, labels, issues)
+    # per-issue evidence: every issue points to its file and line
+    for iss in issues:
+        loc = {"file": iss.get("file", "")}
+        if iss.get("line"):
+            loc["line"] = iss["line"]
+        b.add_evidence(claim=iss.get("type", ""), locator=loc,
+                       quote=str(iss.get("detail", ""))[:300],
+                       source_id=iss.get("file", ""), strength="direct")
+
     b.set("issues", issues)
+    b.set("per_issue_evidence", len(issues))
     b.set("compile_plan", ["pdflatex -interaction=nonstopmode main.tex", "bibtex main",
                            "pdflatex -interaction=nonstopmode main.tex", "pdflatex -interaction=nonstopmode main.tex"])
     b.set("environment_record", ["TeX 发行版", "模板版本", "宏包版本", "字体版本", "编译命令与轮次"])

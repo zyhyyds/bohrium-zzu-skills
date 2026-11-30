@@ -89,8 +89,9 @@ def main():
             if CONTRIB.search(s):
                 contributions.append(dict(item))
             claims.append(item)
-    for x in gaps[:60] + contributions[:30]:
+    for x in claims[:60] + gaps[:60] + contributions[:30]:
         b.add_evidence(claim=x["text"][:160], locator=x["locator"], quote=x["text"][:300], source_id=x["source_id"])
+    b.set("claim_evidence", len(claims[:60]) + len(gaps[:60]) + len(contributions[:30]))
     outline, outline_md = build_outline(claims, gaps, contributions)
     b.set("intro_outline", outline)
     b.set("outline_markdown", outline_md)

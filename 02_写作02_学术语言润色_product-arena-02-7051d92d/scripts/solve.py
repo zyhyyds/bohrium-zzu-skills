@@ -88,6 +88,13 @@ def main():
                 worklist.append({"file": p.name, "issue_type": kind, "matched": m.group(0),
                                  "sentence": sent, "rule": rule, "locator": locate(text, m.group(0)) or {},
                                  "revised": "", "reason": "", "status": "pending"})
+    # per-issue evidence: each candidate carries its own locator + quote
+    for w in worklist:
+        loc = w.get("locator") or {}
+        if loc:
+            b.add_evidence(claim=w["matched"], locator=loc, quote=w["sentence"][:300],
+                           source_id=w["file"], strength="direct")
+
     source = "\n\n".join(read_text(p) for p in texts)
 
     # Conservative rule-based polish: only substitutions that cannot change
@@ -141,6 +148,7 @@ def main():
     b.set("polished_text", polished)
     b.set("invariant_checks", invariant_report(source, target))
     b.set("auto_applied_changes", applied)
+    b.set("per_item_evidence", len([w for w in worklist if w.get('locator')]))
     if polished.strip() and polished != source:
         b.finalize("success")
     b.set("rules", ["最小编辑：不整段重写", "限定强度、因果/相关、否定范围、数字单位、引用编号、图表指向必须守恒",

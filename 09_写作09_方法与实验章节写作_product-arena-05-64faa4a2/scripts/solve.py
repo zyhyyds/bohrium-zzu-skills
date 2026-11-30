@@ -89,7 +89,13 @@ def main():
         seen.add(key)
         deduped.append(it)
     params = deduped
+    # per-parameter evidence: file + line + the exact source line
+    for it in params:
+        b.add_evidence(claim=it["name"], locator={"file": it["source_file"], "line": it["line"]},
+                       quote=it["value"][:200], source_id=it["source_file"], strength="direct")
+
     b.set("parameter_table", params)
+    b.set("per_param_evidence", len(params))
     b.set("missing_categories", missing)
     b.set("followup_questions", followups)
     b.set("reproducibility_checklist", ["代码版本", "环境依赖", "随机种子", "数据获取方式", "运行命令", "重复次数"])

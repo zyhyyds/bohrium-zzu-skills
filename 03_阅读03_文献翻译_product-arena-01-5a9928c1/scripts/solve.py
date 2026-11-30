@@ -51,7 +51,20 @@ def main():
     checks = invariant_report(source, target) if target else {"note": "未提供译文文本，无法做数字/引用/限定词守恒检查。"}
     b.set("source_inventory", [{"path": str(p), "sha256": sha256_file(p)} for p in texts])
     b.set("glossary_candidates", glossary)
+    # per-segment evidence: each translated segment points to its source
+    for seg in segments:
+        anc = seg.get("anchor") or {}
+        loc = {"segment_id": seg.get("segment_id", "")}
+        if isinstance(anc, dict):
+            loc.update(anc)
+        elif anc:
+            loc["paragraph"] = anc
+        b.add_evidence(claim=seg.get("segment_id", "segment"),
+                       locator=loc, quote=str(seg.get("source", ""))[:300],
+                       source_id=seg.get("file", ""), strength="direct")
+
     b.set("segments", segments)
+    b.set("seg_evidence", len(segments))
     b.set("invariant_checks", checks)
     b.set("citation_markers_in_source", CITE_RE.findall(source))
     for p in texts:
