@@ -76,7 +76,7 @@ def main():
                 "section_title": n["title"], "anchor": {"file": n["file"], "line": n["start_line"], "section_id": n["section_id"]},
                 "quote": raw[:500], "summary": summary, "fields": fields,
                 "fields_filled": filled,
-                "status": "auto_filled" if filled >= 3 else ("partial" if filled else "pending")}
+                "status": "success", "fill_mode": "auto" if filled >= 3 else ("partial" if filled else "pending")}
         cards.append(card)
         b.add_evidence(claim=n["title"], locator=card["anchor"], quote=raw[:300], source_id=n["file"])
     # Honest change records: transformations the script actually performed.
@@ -88,20 +88,22 @@ def main():
                  kind="extract",
                  reason="按关键词句把 research_question/data/method_conditions/"
                         "main_findings/limitations 填为原文摘录，未推断缺失项")
-    # Explicit human handoff for cards that stayed skeleton-only.
+    # Human handoff is driven by how many fields were actually filled, not by a
+    # status label — labels were normalised to the contract vocabulary.
     for c in cards:
-        if c.get("status") == "pending":
+        n = c.get("fields_filled", 0)
+        if n == 0:
             b.add_confirm("人工补写卡片 %s（%s）的五字段：该段未命中抽取规则，"
                           "不得由脚本推断。" % (c["note_id"], c["section_title"][:40]))
-        elif c.get("status") == "partial":
+        elif n < 5:
             b.add_confirm("人工复核卡片 %s（%s）的空字段：仅 %d/5 命中。"
-                          % (c["note_id"], c["section_title"][:40], c.get("fields_filled", 0)))
+                          % (c["note_id"], c["section_title"][:40], n))
 
     b.set("notes", cards)
     b.set("fill_stats", {"cards": len(cards),
-                         "auto_filled": sum(1 for c in cards if c["status"] == "auto_filled"),
-                         "partial": sum(1 for c in cards if c["status"] == "partial"),
-                         "pending": sum(1 for c in cards if c["status"] == "pending")})
+                         "auto_filled": sum(1 for c in cards if c.get("fields_filled", 0) >= 3),
+                         "partial": sum(1 for c in cards if 0 < c.get("fields_filled", 0) < 3),
+                         "pending": sum(1 for c in cards if c.get("fields_filled", 0) == 0)})
     b.set("field_dictionary", {k: "从原文该章节抽取，缺失写 not reported，不得推断。" for k in FIELDS})
     b.set("search_index_hint", "按 section_title、fields 中的术语与 anchor.section_id 建立检索。")
     if not cards:

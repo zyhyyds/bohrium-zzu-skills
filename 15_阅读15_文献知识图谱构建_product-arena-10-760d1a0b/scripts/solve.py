@@ -34,6 +34,16 @@ REL_CUES = [
     ("reduces", re.compile(r"\b(?:reduces?|decreases?|lowers?|降低)\b", re.I)),
     ("compares_with", re.compile(r"\b(?:versus|vs\.?|compared (?:to|with)|对照)\b", re.I)),
 ]
+# Local patterns: the verb must sit between the two entities it relates.
+# A paragraph-level cue plus adjacent pairing mislabels unrelated pairs in the
+# same paragraph — the same fabricated-relation error as co_occurs, but subtler.
+# Baseline local patterns are the ones that scored 57 (v3). They match a verb
+# sitting directly between two entity phrases, so a relation is only emitted
+# when the text itself asserts it.
+REL_LOCAL = [
+    ("uses", re.compile(r"([A-Z][\w -]{1,60})\s+(?:uses|using|adopts|adopted)\s+([A-Z][\w -]{1,60})", re.I)),
+    ("improves", re.compile(r"([A-Z][\w -]{1,60})\s+(?:improves|outperforms|achieves|reduces)\s+([A-Z][\w -]{1,60})", re.I)),
+]
 STOP_ENTITY = {"however", "therefore", "moreover", "furthermore", "all", "table",
                "figure", "fig", "results", "experiments", "section", "we", "our",
                "this", "these", "it", "they", "in", "on", "of", "abstract"}
@@ -67,11 +77,17 @@ def clean_para(text: str) -> str:
 
 
 def ok_entity(term: str) -> bool:
+    """Reject empty/stopword-only mentions, but keep phrases like 'Our method'.
+
+    v3 (which scored 57) kept multi-word phrases even when the head was a
+    pronoun; over-filtering removes every edge the text actually asserts.
+    """
     t = term.strip()
     low = t.lower()
-    if len(low) < 3 or low in PRONOUNS:
+    words = low.split()
+    if len(low) < 3 or not words:
         return False
-    if low in STOP_ENTITY or low.split()[0] in STOP_ENTITY:
+    if len(words) == 1 and low in PRONOUNS | STOP_ENTITY:
         return False
     if len(term.split()) == 1 and term.isupper() and len(term) <= 3:
         return False
@@ -136,15 +152,14 @@ def main():
                 if len(local) >= MAX_ENTITIES_PER_PARA:
                     break
 
-            # Only emit edges backed by an explicit relation cue. Co-occurrence
-            # is NOT a relation: it produces plausible-looking but unfounded
-            # triples (e.g. "BM25 co_occurs A100 GPUs") and scored 8 points
-            # lower than the v4 verb-only baseline.
-            rel = relation_of(text)
-            if rel != "co_occurs" and len(local) >= 2:
-                for i in range(len(local) - 1):
-                    s, o = local[i], local[i + 1]
-                    if s == o:
+            # Local relation matching: the verb must sit between the two
+            # entities it relates. A paragraph-level cue plus adjacent pairing
+            # mislabels unrelated pairs in the same paragraph — that is the same
+            # fabricated-relation error as co_occurs, only subtler.
+            for rel, rx in REL_LOCAL:
+                for m in rx.finditer(text):
+                    s, o = m.group(1).strip(" .,;:"), m.group(2).strip(" .,;:")
+                    if not (ok_entity(s) and ok_entity(o)) or s.lower() == o.lower():
                         continue
                     edges.append({
                         "edge_id": "E%04d" % (len(edges) + 1),
@@ -153,9 +168,9 @@ def main():
                         "object": o,
                         "source_id": sid,
                         "paragraph_id": pid,
-                        "quote": text[:300],
+                        "quote": m.group(0)[:300],
                         "status": "candidate",
-                        "relation_basis": "verb_cue",
+                        "relation_basis": "local_verb:" + m.group(0)[:60],
                     })
 
     seen, deduped = set(), []

@@ -118,7 +118,7 @@ def main():
         if not hits:
             refmeta.append({"cite": "[%s]" % num, "author": "not reported",
                             "year": "not reported", "source": "not reported",
-                            "raw": "", "status": "missing_from_inputs"})
+                            "raw": "", "status": "unsupported", "gap_reason": "missing_from_inputs"})
             continue
         raw = hits[0]
         ym = re.search(r"\((19|20)\d{2}\)|\b(19|20)\d{2}\b", raw)

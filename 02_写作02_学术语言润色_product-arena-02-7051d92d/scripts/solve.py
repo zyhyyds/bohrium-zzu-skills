@@ -130,7 +130,8 @@ def main():
                 if w["matched"].lower() == a["before"].lower():
                     w["revised"] = a["after"]
                     w["reason"] = a["reason"]
-                    w["status"] = "revised_auto"
+                    w["status"] = "success"
+                    w["applied"] = True
 
     term_issues = terminology_scan(source)
     b.set("terminology_consistency", term_issues)

@@ -84,7 +84,7 @@ def main():
                     "spo_complete": complete,
                     # Only claim structure when the triple is complete and the
                     # subject is not a bare pronoun fragment.
-                    "status": "structured" if complete else "unstructured"}
+                    "status": "success" if complete else "pending"}
             candidates.append(item)
             b.add_evidence(claim=a[:160], locator=item["locator"], quote=a[:300], source_id=src, strength="candidate")
     # Honest change records: what the script actually did.

@@ -83,7 +83,7 @@ def main():
             "按段对齐；数字/单位、引用标记与公式逐项保留，术语按术语表统一；"
             "否定与限定强度不得改变。"
         )
-        seg["status"] = "needs_translation"
+        seg["status"] = "pending"; seg["pending_reason"] = "awaiting_agent_translation"
 
     b.set("segments", segments)
     b.add_change(before="empty translations", after="%d translation scaffolds with preserved elements" % len(segments),
