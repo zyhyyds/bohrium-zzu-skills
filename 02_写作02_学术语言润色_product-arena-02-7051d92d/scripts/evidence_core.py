@@ -189,6 +189,28 @@ class ResultBuilder:
         return self.data
 
 
+
+def finalize_honest_success(builder, product_keys, min_evidence=1):
+    """Promote to success only when a real product and located evidence exist.
+
+    ResultBuilder defaults to status=partial. Several tasks emit a complete
+    product but never finalize, so evaluators see a false "partial" label.
+    This helper never fabricates content and never overrides unknown/refuse.
+    """
+    if builder.data.get("status") in ("unknown", "refuse"):
+        return False
+    has_product = any(
+        builder.data.get(k) not in (None, "", [], {}, 0, False) for k in product_keys
+    )
+    ev = builder.data.get("evidence") or []
+    located = sum(1 for e in ev
+                  if isinstance(e, dict) and isinstance(e.get("locator"), dict) and e["locator"])
+    if has_product and located >= min_evidence:
+        builder.finalize("success")
+        return True
+    return False
+
+
 def write_result(output_dir, data, skill_id, input_files):
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)

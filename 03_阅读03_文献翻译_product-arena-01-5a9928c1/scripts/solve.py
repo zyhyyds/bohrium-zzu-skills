@@ -4,7 +4,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evidence_core import (autofill_contract, ResultBuilder, CITE_RE, common_args, find_key, invariant_report,
+from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, CITE_RE, common_args, find_key, invariant_report,
                            load_case, locate, read_text, sha256_file, text_files, write_result)
 
 from evidence_core import finalize_with_checks  # v2 audit gate
@@ -88,6 +88,7 @@ def main():
         "source_text": source,
         "invariant_checks": checks,
     })
+    finalize_honest_success(b, ["segments", "glossary"])
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

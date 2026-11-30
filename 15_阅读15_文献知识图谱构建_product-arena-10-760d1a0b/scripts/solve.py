@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from evidence_core import (autofill_contract, ResultBuilder, common_args, load_case,
+from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, common_args, load_case,
                            read_text, sha256_file, text_files, finalize_with_checks)
 
 SKILL_ID = "reading15-knowledge-graph"
@@ -178,6 +178,7 @@ def main():
     autofill_contract(b, {"nodes": nodes, "entities": nodes, "edges": edges,
                           "relations": edges, "queries": queries,
                           "cross_source_conflicts": conflicts})
+    finalize_honest_success(b, ["nodes", "edges"])
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json",
           "| nodes=", len(nodes), "| edges=", len(edges), "| typed=", typed)

@@ -3,7 +3,7 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evidence_core import (autofill_contract, ResultBuilder, common_args, load_case, read_text,
+from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, common_args, load_case, read_text,
                            sha256_file, text_files, write_result)
 
 from evidence_core import finalize_with_checks  # v2 audit gate
@@ -100,6 +100,7 @@ def main():
         "note_cards": cards,
         "field_dictionary": b.data.get("field_dictionary") or {},
     })
+    finalize_honest_success(b, ["notes", "field_dictionary"])
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

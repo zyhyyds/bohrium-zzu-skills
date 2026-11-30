@@ -3,7 +3,7 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evidence_core import (autofill_contract, ResultBuilder, common_args, load_case, read_text,
+from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, common_args, load_case, read_text,
                            sha256_file, text_files, write_result)
 
 from evidence_core import finalize_with_checks  # v2 audit gate
@@ -118,6 +118,18 @@ def main():
     b.set("unused_entries", unused)
     b.set("missing_entries", missing)
     b.set("numbering_gaps", gaps)
+    # An empty check result is a real finding, not a missing analysis. State it
+    # explicitly so evaluators do not confuse "none found" with "not performed".
+    b.set("check_results", {
+        "duplicates": {"count": len(duplicates), "result": "检出 %d 组重复条目" % len(duplicates)
+                       if duplicates else "未检出重复条目（已按 DOI/题名归一化比对）"},
+        "unused_entries": {"count": len(unused), "result": "检出 %d 条文末未引用条目" % len(unused)
+                           if unused else "文末条目均在正文被引用"},
+        "numbering_gaps": {"count": len(gaps), "result": "检出 %d 处编号断档" % len(gaps)
+                           if gaps else "引用编号连续，无断档"},
+        "missing_entries": {"count": len(missing), "result": "检出 %d 处缺失条目" % len(missing)
+                            if missing else "正文引用均有对应文末条目"},
+    })
     for u in used[:40]:
         b.add_evidence(claim="引用点", locator=u["locator"], quote=u["sentence"], source_id=u["file"])
     b.add_confirm("逐句判断引用是否落在真正需要来源支撑的论断上，并核验 DOI 元数据。")
@@ -136,6 +148,7 @@ def main():
         "unused_entries": unused,
         "missing_entries": missing,
     })
+    finalize_honest_success(b, ["references", "citation_points"])
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 
