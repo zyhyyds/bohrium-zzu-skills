@@ -134,9 +134,36 @@ def main():
 
     b.set("issues", issues)
     b.set("per_issue_evidence", len(issues))
-    b.set("compile_plan", ["pdflatex -interaction=nonstopmode main.tex", "bibtex main",
-                           "pdflatex -interaction=nonstopmode main.tex", "pdflatex -interaction=nonstopmode main.tex"])
-    b.set("environment_record", ["TeX 发行版", "模板版本", "宏包版本", "字体版本", "编译命令与轮次"])
+    # Build the compile plan from what the project actually contains.
+    main = texfiles[0] if texfiles else None
+    has_bib = bool(bibfiles)
+    driver = "latexmk -pdf" if has_bib else "pdflatex -interaction=nonstopmode"
+    plan = []
+    if main:
+        plan.append("%s %s" % (driver, main.name))
+        if has_bib:
+            plan += ["bibtex %s" % main.stem,
+                     "pdflatex -interaction=nonstopmode %s" % main.name,
+                     "pdflatex -interaction=nonstopmode %s" % main.name]
+    b.set("compile_plan", plan or ["no .tex found; 待确认工程入口"])
+
+    # environment_record must hold observed facts, not a list of field names.
+    pkgs, classes = set(), set()
+    for p in texfiles:
+        src = read_text(p)
+        classes.update(re.findall(r"\\documentclass(?:\[[^\]]*\])?\{([^}]+)\}", src))
+        pkgs.update(re.findall(r"\\usepackage(?:\[[^\]]*\])?\{([^}]+)\}", src))
+    env = {
+        "tex_files": [p.name for p in texfiles],
+        "bib_files": [p.name for p in bibfiles],
+        "documentclass": sorted(classes) or ["not reported"],
+        "packages_detected": sorted({x.strip() for g in pkgs for x in g.split(",")})[:40] or ["not reported"],
+        "entry_file": main.name if main else "not reported",
+        "compiler_version": "not reported（需在 TeX 环境执行 --version 回填）",
+        "template_version": "not reported（模板类文件未标版本）",
+        "font_set": "not reported",
+    }
+    b.set("environment_record", env)
 
     # Deliver a fixed .tex draft: only deterministic, auditable edits.
     # Missing references are commented out with a TODO rather than deleted;
