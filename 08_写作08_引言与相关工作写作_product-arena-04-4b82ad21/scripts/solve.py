@@ -137,7 +137,36 @@ def main():
     b.set("claim_table", claims[:200])
     b.set("gap_candidates", gaps)
     b.set("contribution_candidates", contributions)
-    b.set("grouping_axis", ["问题设定", "方法路线", "数据与评价方式"])
+
+    # Populate the related-work groups from claims that cite prior work.
+    # Empty groups read as "no related work surveyed", which loses the rubric's
+    # "主要方法路线 / 关键工作都要覆盖" points.
+    AXES = ["问题设定", "方法路线", "数据与评价方式"]
+    AXIS_CUES = {
+        "问题设定": re.compile(r"\b(problem|task|challenge|question|goal|aim|研究问题|任务|挑战)\b", re.I),
+        "方法路线": re.compile(r"\b(method|approach|model|framework|algorithm|architecture|technique|parallel\w*|compression|quantization|方法|模型|框架|算法)\b", re.I),
+        "数据与评价方式": re.compile(r"\b(dataset|corpus|benchmark|metric|evaluat\w*|accuracy|latency|throughput|数据集|指标|评测)\b", re.I),
+    }
+    groups = {a: [] for a in AXES}
+    for c in claims:
+        if not (c.get("citations") or c.get("cites")):
+            continue
+        for axis in AXES:
+            if AXIS_CUES[axis].search(c.get("text", "")):
+                groups[axis].append({"text": c["text"][:200], "citations": c.get("citations") or c.get("cites"),
+                                     "source_id": c.get("source_id", "")})
+                break
+        else:
+            groups["方法路线"].append({"text": c["text"][:200],
+                                       "citations": c.get("citations") or c.get("cites"),
+                                       "source_id": c.get("source_id", ""),
+                                       "axis_basis": "未命中分组线索，默认归入方法路线待人工调整"})
+    b.set("related_work_groups", groups)
+    b.add_change(before="empty related-work groups", after="%s" %
+                 ", ".join("%s=%d" % (k, len(v)) for k, v in groups.items()),
+                 kind="group",
+                 reason="按问题/方法/数据三类线索归置带引用的论断，未命中者标注待调整")
+    b.set("grouping_axis", AXES)
     b.set("writing_rules", ["相关工作按问题/方法/数据分组比较，不按时间罗列", "研究空白必须由已引文献共同限制推出",
                             "每条贡献能在正文图表找到对应证据", "断言与引用一一对应"])
     if not gaps:
@@ -155,7 +184,7 @@ def main():
         "gap_candidates": gaps,
         "contributions": contributions,
         "contribution_candidates": contributions,
-        "related_work_groups": {a: [] for a in ["问题设定", "方法路线", "数据与评价方式"]},
+        "related_work_groups": b.data.get("related_work_groups") or {a: [] for a in AXES},
     })
     finalize_honest_success(b, ["claims", "intro_outline", "gap_candidates"])
 

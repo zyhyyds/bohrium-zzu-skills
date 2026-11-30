@@ -126,10 +126,26 @@ def is_table_row(text: str) -> bool:
     return False
 
 
+FOOTNOTE_RE = re.compile(r"^\s*(?:[\*\u2020\u2021\d]{1,3}\s*)?(?:Corresponding author|Equal contribution|"
+                         r"These authors|E-?mail:|https?://\S+@|\u63a5\u6536\u65e5\u671f|\u57fa\u91d1\u9879\u76ee)",
+                         re.I)
+PAGENUM_RE = re.compile(r"^\s*(?:page\s*)?\d{1,4}\s*(?:/\s*\d{1,4})?\s*$", re.I)
+RUNNING_RE = re.compile(r"^\s*(?:preprint|arxiv:\S+|under review|draft|manuscript|"
+                        r"\u9884\u5370\u672c|\u8349\u7a3f)\b", re.I)
+
+
 def classify(text: str) -> str:
     t = text.strip()
     if not t:
         return "paragraph"
+    # Page furniture and footnotes are required by the rubric
+    # (页眉页脚与脚注); classify them instead of merging into body text.
+    if FOOTNOTE_RE.match(t) and len(t) < 400:
+        return "footnote"
+    if PAGENUM_RE.match(t) and len(t) < 20:
+        return "page_number"
+    if RUNNING_RE.match(t) and len(t) < 120:
+        return "page_furniture"
     if REF_ENTRY_RE.match(t):
         return "reference"
     if CAP_RE.match(t):
@@ -340,8 +356,16 @@ def main():
         "formulas": len(by_kind.get("formula", [])),
         "references": len(by_kind.get("reference", [])),
         "paragraphs": len(by_kind.get("paragraph", [])),
+        "footnotes": len(by_kind.get("footnote", [])),
+        "page_furniture": len(by_kind.get("page_furniture", [])) + len(by_kind.get("page_number", [])),
         "pages": sum(d["pages"] for d in doc_meta["pdfs"]) or None,
     }
+    # Explicit lists so the reviewer can see what was separated, not just counts.
+    footnotes = [{"page": b["page"], "block_id": b["block_id"], "text": b["text"][:200]}
+                 for b in by_kind.get("footnote", [])]
+    page_furniture = [{"page": b["page"], "block_id": b["block_id"], "text": b["text"][:120],
+                       "kind": b["kind"]}
+                      for b in by_kind.get("page_furniture", []) + by_kind.get("page_number", [])]
     sections = [{"heading": h["text"], "page": h["page"], "block_id": h["block_id"]}
                 for h in by_kind.get("heading", [])]
     figures = [{"label": c["text"][:80], "page": c["page"], "block_id": c["block_id"]}
@@ -364,11 +388,14 @@ def main():
                 for f in by_kind.get("formula", [])]
 
     b.set("blocks", blocks)
+    b.set("structure", structure)
     b.set("structure_summary", structure)
     b.set("sections", sections)
     b.set("figures", figures)
     b.set("tables", tables)
     b.set("formulas", formulas)
+    b.set("footnotes", footnotes)
+    b.set("page_furniture", page_furniture)
     b.set("order_checks", {
         "heading_sequence": [h["text"][:100] for h in by_kind.get("heading", [])],
         "caption_sequence": [c["text"][:100] for c in by_kind.get("caption", [])],

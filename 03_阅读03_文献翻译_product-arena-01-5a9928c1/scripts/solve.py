@@ -74,14 +74,19 @@ def main():
                 must.append(m.strip())
         cites = CITE_RE.findall(src)
         formulas = re.findall(r"\$[^$]{2,80}\$", src)
+        # "关系准" covers reference, negation/hedging, and causal/concessive
+        # connectives — flag them per segment so the translation can be checked.
         seg["must_preserve"] = {
             "numbers_units": sorted(set(must))[:20],
             "citation_markers": cites,
             "formulas": formulas,
+            "reference_terms": re.findall(r"\b(this|these|those|it|they|such|former|latter|上述|该|前者|后者)\b", src, re.I)[:12],
+            "negation_hedges": re.findall(r"\b(not|no|never|none|without|only|merely|at least|at most|may|might|could|suggest|appears?)\b|不|未|仅|至少|至多|可能", src, re.I)[:12],
+            "causal_concessive": re.findall(r"\b(because|since|therefore|thus|hence|so that|although|though|while|whereas|despite|unless)\b|因为|因此|虽然|尽管|除非", src, re.I)[:12],
         }
         seg["translation_basis"] = (
             "按段对齐；数字/单位、引用标记与公式逐项保留，术语按术语表统一；"
-            "否定与限定强度不得改变。"
+            "指代词须明确所指对象，否定与限定强度、因果与让步关系不得改变。"
         )
         seg["status"] = "pending"; seg["pending_reason"] = "awaiting_agent_translation"
 

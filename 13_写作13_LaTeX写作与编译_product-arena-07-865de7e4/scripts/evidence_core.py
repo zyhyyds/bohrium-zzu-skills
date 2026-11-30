@@ -117,6 +117,9 @@ def numeric_tokens(text):
     return [m.group(0).strip() for m in NUM_RE.finditer(text or "")]
 
 
+FIGTAB_RE = re.compile(r"\b(Fig(?:ure)?\.?|Tab(?:le)?\.?)\s*(\d+[a-z]?)\b", re.I)
+
+
 def invariant_report(before, after):
     b, a = before or "", after or ""
     bn, an = numeric_tokens(b), numeric_tokens(a)
@@ -124,12 +127,17 @@ def invariant_report(before, after):
     bh, ah = HEDGE_RE.findall(b), HEDGE_RE.findall(a)
     sb, sa = STRENGTHEN_RE.findall(b), STRENGTHEN_RE.findall(a)
     wb, wa = WEAKEN_RE.findall(b), WEAKEN_RE.findall(a)
+    # The rubric also requires figure/table pointers to survive polishing.
+    bf = {"%s %s" % (m.group(1).lower().rstrip("."), m.group(2)) for m in FIGTAB_RE.finditer(b)}
+    af = {"%s %s" % (m.group(1).lower().rstrip("."), m.group(2)) for m in FIGTAB_RE.finditer(a)}
     return {
         "numbers_before": bn,
         "numbers_after": an,
         "numbers_missing": [x for x in bn if x not in an],
         "numbers_added": [x for x in an if x not in bn],
         "citations_missing": [x for x in bc if x not in ac],
+        "figure_table_missing": sorted(bf - af),
+        "figure_table_added": sorted(af - bf),
         "hedges_missing": sorted({x.lower() for x in bh} - {x.lower() for x in ah}),
         "strengtheners_added": sorted({x.lower() for x in sa} - {x.lower() for x in sb}),
         "weakeners_removed": sorted({x.lower() for x in wb} - {x.lower() for x in wa}),
@@ -455,6 +463,19 @@ def finalize_with_checks(builder, args, files, skill_id, comparison_axes, extra_
                         item.update(by_axis[item["axis"]])
         except Exception:
             pass
+    # Mirror the verification summary into result.json. Leaving it null makes the
+    # deliverable look unverified to a reader who only opens result.json.
+    data["verification"] = {
+        "summary": verification["summary"],
+        "checks": [{"name": c.get("name"), "passed": c.get("passed"),
+                    "detail": c.get("detail")} for c in builder.checks],
+        "artifact": "verification.json",
+    }
+    data["audit_summary"] = {"passed": audit.get("passed"),
+                             "issues": audit.get("issues"),
+                             "checks_passed": audit.get("checks_passed"),
+                             "checks_total": audit.get("checks_total"),
+                             "artifact": "audit.json"}
     (out / "verification.json").write_text(json.dumps(verification, ensure_ascii=False, indent=2), encoding="utf-8")
     cpath.write_text(json.dumps(comparison, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")

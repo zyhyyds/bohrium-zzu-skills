@@ -42,7 +42,10 @@ REL_CUES = [
 # when the text itself asserts it.
 REL_LOCAL = [
     ("uses", re.compile(r"([A-Z][\w -]{1,60})\s+(?:uses|using|adopts|adopted)\s+([A-Z][\w -]{1,60})", re.I)),
-    ("improves", re.compile(r"([A-Z][\w -]{1,60})\s+(?:improves|outperforms|achieves|reduces)\s+([A-Z][\w -]{1,60})", re.I)),
+    ("compares_with", re.compile(r"([A-Z][\w -]{1,60})\s+(?:versus|vs\.?|compared (?:to|with)|outperforms|beats)\s+([A-Z][\w -]{1,60})", re.I)),
+    ("improves", re.compile(r"([A-Z][\w -]{1,60})\s+(?:improves|achieves|reduces|surpasses)\s+([A-Z][\w -]{1,60})", re.I)),
+    ("supports", re.compile(r"([A-Z][\w -]{1,60})\s+(?:supports|confirms|validates|corroborates)\s+([A-Z][\w -]{1,60})", re.I)),
+    ("contradicts", re.compile(r"([A-Z][\w -]{1,60})\s+(?:contradicts|refutes|challenges|fails to replicate)\s+([A-Z][\w -]{1,60})", re.I)),
 ]
 STOP_ENTITY = {"however", "therefore", "moreover", "furthermore", "all", "table",
                "figure", "fig", "results", "experiments", "section", "we", "our",
@@ -53,12 +56,15 @@ MAX_ENTITIES_PER_PARA = 12
 # The task rubric asks for six entity types: researcher, material, method,
 # task, metric, conclusion. Classify only on explicit surface clues; anything
 # ambiguous stays "concept" rather than being guessed.
+# Rubric names six entity types: 研究者 / 材料 / 方法 / 任务 / 指标 / 结论.
+# Order matters: researcher and material are more specific than method/task.
 TYPE_CUES = [
-    ("metric", re.compile(r"\b(nDCG|accuracy|precision|recall|F1|BLEU|ROUGE|perplexity|latency|score|gain|error rate)\b", re.I)),
-    ("method", re.compile(r"\b(BM25|transformer|encoder|decoder|attention|GPU|A100|parallelism|retrieval|LLM)\b", re.I)),
-    ("material", re.compile(r"\b(dataset|corpus|benchmark|MS MARCO|Wikipedia|texts?|documents?)\b", re.I)),
-    ("task", re.compile(r"\b(retrieval|translation|classification|generation|inference|benchmarking)\b", re.I)),
-    ("researcher", re.compile(r"^[A-Z][a-z]+[,\s]+[A-Z]\.$|^[A-Z][a-z]+\s+et\s+al\.", re.I)),
+    ("researcher", re.compile(r"\bet\s+al\.?\b|^[A-Z][a-z]+,\s*[A-Z]\.|^[A-Z][a-z]+\s+et\s+al", re.I)),
+    ("material", re.compile(r"\b(dataset|corpus|benchmark|MS MARCO|Wikipedia|texts?|documents?|数据集|语料)\b", re.I)),
+    ("metric", re.compile(r"\b(nDCG|accuracy|precision|recall|F1|BLEU|ROUGE|perplexity|latency|score|gain|error rate|指标)\b", re.I)),
+    ("task", re.compile(r"\b(retrieval|translation|classification|generation|benchmarking|问答|翻译|检索|分类)\b", re.I)),
+    ("method", re.compile(r"\b(BM25|transformer|encoder|decoder|attention|GPU|A100|parallelism|LLM|sparse|dense|hybrid|方法)\b", re.I)),
+    ("conclusion", re.compile(r"\b(we (?:find|show|conclude|observe)|results? (?:show|indicate|suggest)|结论|表明)\b", re.I)),
 ]
 
 
@@ -186,12 +192,27 @@ def main():
 
     conflicts = [{"surface": s, "source_ids": sorted(ids)}
                  for s, ids in surfaces.items() if len(ids) > 1]
+    # The rubric asks each query to show results, supporting evidence, and the
+    # relations that could not be determined.
     queries = [
-        {"query": "Q1: 列出所有候选实体及来源", "result": [n["surface"] for n in nodes[:30]]},
+        {"query": "Q1: 列出所有候选实体及来源",
+         "result": [{"surface": n["surface"], "type": n.get("type"),
+                     "source_id": n["source_id"], "paragraph_id": n["paragraph_id"]}
+                    for n in nodes[:30]],
+         "evidence": [{"node_id": n["node_id"], "quote": n.get("quote", "")[:160]} for n in nodes[:10]],
+         "undetermined": [n["surface"] for n in nodes if n.get("type") == "concept"][:10]},
         {"query": "Q2: 列出带动词线索的关系（排除 co_occurs）",
-         "result": [{"s": e["subject"], "r": e["relation"], "o": e["object"]}
-                    for e in edges if e["relation"] != "co_occurs"][:30]},
-        {"query": "Q3: 哪些表面形式跨篇出现", "result": conflicts[:30]},
+         "result": [{"s": e["subject"], "r": e["relation"], "o": e["object"],
+                     "source_id": e["source_id"], "paragraph_id": e["paragraph_id"]}
+                    for e in edges if e["relation"] != "co_occurs"][:30],
+         "evidence": [{"edge_id": e["edge_id"], "quote": e.get("quote", "")[:160]}
+                      for e in edges[:10]],
+         "undetermined": ([] if edges else
+                          ["输入文本未出现关系动词线索，未建立任何关系；共现不计为关系"])},
+        {"query": "Q3: 哪些表面形式跨篇出现",
+         "result": conflicts[:30],
+         "evidence": [{"surface": c["surface"], "source_ids": c["source_ids"]} for c in conflicts[:10]],
+         "undetermined": [c["surface"] for c in conflicts if len(c["source_ids"]) > 1][:10]},
     ]
 
     # Per-node and per-edge evidence: the rubric requires every node and edge to

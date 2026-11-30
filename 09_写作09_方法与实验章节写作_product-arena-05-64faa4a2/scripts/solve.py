@@ -28,7 +28,10 @@ NAT_REVERSE = [
     ("document_count", re.compile(r"([0-9.]+\s*[KMB]?)\s*(?:documents|samples|examples|queries)\b", re.I), "item"),
 ]
 
+# The rubric names six required elements: 步骤 / 实验设置 / 参数 / 数据集 /
+# 对照 / 复现与限制. Procedure and limitation were previously not checked at all.
 CATEGORIES = {
+    "procedure": ["step", "first", "then", "finally", "procedure", "pipeline", "流程", "步骤", "首先", "然后", "最后"],
     "dataset": ["dataset", "data set", "corpus", "数据集", "train", "test", "val"],
     "seed": ["seed", "random_state", "随机种子"],
     "hardware": ["gpu", "cuda", "dcu", "hip", "device", "硬件"],
@@ -36,6 +39,7 @@ CATEGORIES = {
     "baseline": ["baseline", "compare", "对照", "基线"],
     "repeat": ["repeat", "trial", "runs", "重复"],
     "split": ["split", "划分", "ratio"],
+    "limitation": ["limitation", "limited", "constraint", "assumption", "caveat", "局限", "限制", "假设", "不足"],
 }
 
 AXES = ["六类要素齐全度", "参数来源可追溯率", "条件一致性", "复现清单可执行率", "缺口追问覆盖率", "补写返工轮次"]
