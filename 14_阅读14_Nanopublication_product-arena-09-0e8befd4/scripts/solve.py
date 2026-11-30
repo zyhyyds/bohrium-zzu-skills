@@ -68,6 +68,19 @@ def main():
                         "status": "structured" if spo["relation"] else "pending"}
                 candidates.append(item)
                 b.add_evidence(claim=a[:160], locator=item["locator"], quote=a[:300], source_id=src, strength="candidate")
+    # Honest change records: what the script actually did.
+    b.add_change(before="raw sentences", after="%d atomic assertions" % len(candidates),
+                 kind="atomize",
+                 reason="按连接词切分复合句为可独立判真的原子断言，保留原文与定位")
+    _done = sum(1 for c in candidates if c.get("spo_complete"))
+    b.add_change(before="unstructured assertions", after="%d subject-relation-object triples" % _done,
+                 kind="structure",
+                 reason="按 claim 动词抽取主体/关系/宾语与限定语，未抽取的保留原文不伪造")
+    _pending = [c for c in candidates if not c.get("spo_complete")]
+    for c in _pending[:5]:
+        b.add_confirm("人工拆分断言 %s 的主体/关系/宾语：脚本未检出 claim 动词，"
+                      "原文：%s" % (c["assertion_id"], c["text"][:80]))
+
     b.set("assertion_candidates", candidates)
     _with = sum(1 for c in candidates if c.get("spo_complete"))
     b.set("spo_coverage", {"assertions": len(candidates), "with_spo": _with,

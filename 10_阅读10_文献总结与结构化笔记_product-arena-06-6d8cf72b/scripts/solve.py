@@ -79,6 +79,24 @@ def main():
                 "status": "auto_filled" if filled >= 3 else ("partial" if filled else "pending")}
         cards.append(card)
         b.add_evidence(claim=n["title"], locator=card["anchor"], quote=raw[:300], source_id=n["file"])
+    # Honest change records: transformations the script actually performed.
+    b.add_change(before="raw paper sections", after="%d note cards with anchors" % len(cards),
+                 kind="segment",
+                 reason="按标题/编号规则切分章节，每张卡绑定 file+line+section_id")
+    _filled = sum(c.get("fields_filled", 0) for c in cards)
+    b.add_change(before="empty five-field skeleton", after="%d field values extracted" % _filled,
+                 kind="extract",
+                 reason="按关键词句把 research_question/data/method_conditions/"
+                        "main_findings/limitations 填为原文摘录，未推断缺失项")
+    # Explicit human handoff for cards that stayed skeleton-only.
+    for c in cards:
+        if c.get("status") == "pending":
+            b.add_confirm("人工补写卡片 %s（%s）的五字段：该段未命中抽取规则，"
+                          "不得由脚本推断。" % (c["note_id"], c["section_title"][:40]))
+        elif c.get("status") == "partial":
+            b.add_confirm("人工复核卡片 %s（%s）的空字段：仅 %d/5 命中。"
+                          % (c["note_id"], c["section_title"][:40], c.get("fields_filled", 0)))
+
     b.set("notes", cards)
     b.set("fill_stats", {"cards": len(cards),
                          "auto_filled": sum(1 for c in cards if c["status"] == "auto_filled"),
