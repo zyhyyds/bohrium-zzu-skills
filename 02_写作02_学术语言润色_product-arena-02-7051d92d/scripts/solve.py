@@ -158,7 +158,10 @@ def main():
         b.add_uncertainty("未检出预设语言问题模式；仍需人工通读术语一致性与语域贴合度。")
     b.add_confirm("逐句核对改写是否改变限定强度或专业含义。")
     b.add_check("worklist_generated", bool(worklist), "检出 %d 处候选问题" % len(worklist))
-    b.add_check("invariant_runtime", "numbers_missing" not in (b.data.get("invariant_checks") or {}),
+    _inv = b.data.get("invariant_checks") or {}
+    # The key always exists in invariant_report(); what matters is whether the
+    # list is empty. Testing for key absence made this check fail unconditionally.
+    b.add_check("invariant_runtime", not _inv.get("numbers_missing"),
                 "守恒检查：数字缺失必须为零或在 uncertainty 中解释")
     b.add_check("changes_documented", bool(applied),
                 "已自动应用 %d 处安全改写，均含 before/after/type/reason" % len(applied))

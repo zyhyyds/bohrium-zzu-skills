@@ -76,7 +76,10 @@ def main():
             spo = to_spo(a)
             complete = bool(spo["subject"] and spo["relation"] and spo["object"])
             item = {"assertion_id": "A%03d" % (len(candidates) + 1), "text": a[:1200],
-                    "source_id": src, "locator": locate(text, a) or {},
+                    "source_id": src,
+                    # locate() can miss after heading cleanup; fall back to a
+                    # file-level locator so every evidence entry stays traceable.
+                    "locator": locate(text, a) or locate(text, a[:60]) or {"file": src},
                     "subject": spo["subject"], "relation": spo["relation"],
                     "object": spo["object"], "qualifier": spo["qualifier"],
                     "evidence_quote": a[:400],

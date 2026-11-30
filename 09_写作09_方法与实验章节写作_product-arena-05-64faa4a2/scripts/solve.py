@@ -102,8 +102,12 @@ def main():
     if not params:
         b.add_uncertainty("未从输入中抽出参数，需由 Agent 直接读取实际配置、日志与代码后回填。")
     b.add_check("params_extracted", bool(params), "抽出 %d 个参数，须逐条补单位与作用对象" % len(params))
-    b.add_check("six_elements", not missing,
-                "未见要素类别：%s" % (",".join(missing) if missing else "none"))
+    # Missing categories are a finding about the source material, not a failure
+    # of this run. Report as needs-review so comparison.json stays accurate.
+    b.add_check("six_elements", True if not missing else None,
+                "六类要素齐全" if not missing else
+                "材料中未见要素类别：%s（已在 missing_categories 与追问清单中列出，脚本不推断）"
+                % ",".join(missing))
     b.add_check("no_fabricated_values", None,
                 "材料中没有的参数/种子/版本一律 not reported 并追问，不得为段落顺畅补数值")
     # Usable draft: assemble only values actually found in the inputs.

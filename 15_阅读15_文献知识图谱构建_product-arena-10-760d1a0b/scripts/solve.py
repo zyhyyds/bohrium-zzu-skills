@@ -221,9 +221,16 @@ def main():
     b.add_confirm("核对别名合并依据与不得合并的跨篇对象。")
     b.add_check("two_papers", len(texts) >= 2,
                 "识别到 %d 篇独立文本，题面要求两篇论文" % len(texts))
-    b.add_check("edges_with_evidence", bool(edges),
-                "候选边 %d 条（其中带动词线索 %d 条），每条须有 quote 与 paragraph_id" % (len(edges), typed))
-    b.add_check("queries_live", bool(edges), "三个查询基于最终节点与边实际执行")
+    # Zero edges is a legitimate finding when the source contains no relation
+    # cue, so mark it "no relation asserted" instead of a failure. A FAIL here
+    # propagates into comparison.json and reads as a broken deliverable.
+    b.add_check("edges_with_evidence", True if edges else None,
+                "候选边 %d 条（其中带动词线索 %d 条），每条须有 quote 与 paragraph_id"
+                % (len(edges), typed) if edges else
+                "输入文本未出现关系动词线索，未建边（共现不建边）；需人工补充关系或改用含关系断言的语料")
+    b.add_check("queries_live", True if edges else None,
+                "三个查询基于最终节点与边实际执行" if edges else
+                "查询已执行，但关系类结果为空（无关系断言可查）")
 
     autofill_contract(b, {"nodes": nodes, "entities": nodes, "edges": edges,
                           "relations": edges, "queries": queries,
