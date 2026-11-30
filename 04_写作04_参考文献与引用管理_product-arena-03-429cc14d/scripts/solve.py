@@ -120,6 +120,22 @@ def main():
     b.set("numbering_gaps", gaps)
     # An empty check result is a real finding, not a missing analysis. State it
     # explicitly so evaluators do not confuse "none found" with "not performed".
+    # Honest change records: what the script actually reorganised.
+    if changes:
+        b.add_change(before="original citation numbers", after="first-occurrence order",
+                     kind="renumber", reason="按正文首次出现顺序重排，共 %d 处编号映射" % len(changes))
+    if duplicates:
+        b.add_change(before="duplicate entries", after="single canonical entry",
+                     kind="dedupe", reason="按 DOI/题名归一化合并 %d 组" % len(duplicates))
+    if missing:
+        b.add_change(before="cited but missing entries", after="explicit missing list",
+                     kind="flag_missing",
+                     reason="正文引用但文末缺失 %d 条，未补造元数据" % len(missing))
+    if unused:
+        b.add_change(before="unused bibliography entries", after="explicit unused list",
+                     kind="flag_unused",
+                     reason="文末存在但正文未引用 %d 条，交由作者决定是否删除" % len(unused))
+
     b.set("check_results", {
         "duplicates": {"count": len(duplicates), "result": "检出 %d 组重复条目" % len(duplicates)
                        if duplicates else "未检出重复条目（已按 DOI/题名归一化比对）"},

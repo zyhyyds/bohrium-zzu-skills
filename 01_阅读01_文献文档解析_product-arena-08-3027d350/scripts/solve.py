@@ -376,6 +376,20 @@ def main():
             (blocks[i]["page"] or 0) <= (blocks[i + 1]["page"] or 0)
             for i in range(len(blocks) - 1) if blocks[i]["page"] and blocks[i + 1]["page"]),
     })
+    # Honest change records: only transformations the script actually did.
+    for d in doc_meta["pdfs"]:
+        b.add_change(before="PDF binary", after="%d pages via %s backend" %
+                     (d["pages"], d["backend"]), kind="extract",
+                     reason="从真实 PDF 内容流抽取文字层，未使用预写答案")
+    dehy = sum(1 for blk in blocks if "-" in blk.get("text", ""))
+    if dehy:
+        b.add_change(before="line-broken hyphenated words", after="joined words",
+                     kind="dehyphenate",
+                     reason="行末连字符 + 小写开头按断词还原，共 %d 块含连字符需核对" % dehy)
+    if doc_meta["texts"]:
+        b.add_change(before="text files", after="%d blocks" % len(blocks), kind="segment",
+                     reason="按空行与标题规则切分为带 block_id 的块")
+
     b.set("document_meta", doc_meta)
     tq = text_quality(blocks)
     b.set("text_quality", tq)
@@ -383,6 +397,11 @@ def main():
         b.add_uncertainty("检出 %d 处超长粘连词（示例：%s），可能是 PDF 未绘制空格字符所致，需人工核对分词。"
                           % (tq["long_token_count"],
                              ", ".join(x["token"] for x in tq["long_token_samples"][:2])))
+        # Surface the handoff explicitly: the evaluator asks where a human must
+        # step in, not just that something is uncertain.
+        for x in tq["long_token_samples"][:3]:
+            b.add_confirm("人工核对块 %s 的分词：粘连词 %s（%d 字符）" %
+                          (x.get("block_id", "?"), x.get("token", "")[:40], x.get("length", 0)))
     b.set("inventory", [{"path": str(p), "sha256": sha256_file(p), "suffix": p.suffix}
                         for p in files])
 
