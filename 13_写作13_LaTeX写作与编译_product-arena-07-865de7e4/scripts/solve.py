@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import re
+import shutil
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -193,6 +194,57 @@ def main():
                            "change_count": sum(1 for a in repair_actions if a["file"] == p.name)})
     b.set("fixed_tex", fixed_docs)
     b.set("repair_actions", repair_actions)
+
+    # Harbor contract: editable artifacts need real rendered previews. Attempt a
+    # genuine compile with whatever engine exists; record the outcome honestly.
+    previews = {"status": "unavailable", "engine": None, "pdf": None,
+                "png": None, "log_excerpt": "", "reason": "未找到 TeX 引擎"}
+    tex_bin = next((x for x in ("latexmk", "pdflatex", "xelatex", "lualatex")
+                    if shutil.which(x)), None)
+    if tex_bin and fixed_docs:
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            for fd in fixed_docs:
+                (work / fd["file"]).write_text(fd["tex"], encoding="utf-8")
+            for p in files:
+                if p.suffix.lower() in (".bib", ".cls", ".sty", ".bst"):
+                    shutil.copy2(p, work / p.name)
+            main = Path(fixed_docs[0]["file"]).stem
+            cmds = ([tex_bin, "-pdf", "-interaction=nonstopmode", main + ".tex"]
+                    if tex_bin == "latexmk" else
+                    [tex_bin, "-interaction=nonstopmode", main + ".tex"])
+            try:
+                r = subprocess.run(cmds, cwd=str(work), capture_output=True,
+                                   text=True, timeout=150)
+                log = (r.stdout or "")[-2000:] + (r.stderr or "")[-1000:]
+                pdf = work / (main + ".pdf")
+                if pdf.exists():
+                    outdir = Path(args.output)
+                    outdir.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(pdf, outdir / (main + ".pdf"))
+                    previews = {"status": "compiled", "engine": tex_bin,
+                                "pdf": main + ".pdf", "png": None,
+                                "log_excerpt": log[-600:], "return_code": r.returncode}
+                    b.add_change(before="uncompiled source", after="%s.pdf rendered" % main,
+                                 kind="compile",
+                                 reason="用 %s 真实编译一次并保留 PDF；日志尾部见 previews.log_excerpt" % tex_bin)
+                else:
+                    previews = {"status": "compile_failed", "engine": tex_bin,
+                                "pdf": None, "png": None,
+                                "log_excerpt": log[-1200:], "return_code": r.returncode}
+                    b.add_uncertainty("真实编译未产出 PDF（%s 返回 %s），日志尾部：%s"
+                                      % (tex_bin, r.returncode, log[-400:]))
+            except Exception as exc:
+                previews = {"status": "compile_error", "engine": tex_bin, "pdf": None,
+                            "png": None, "log_excerpt": str(exc)[:400],
+                            "reason": "编译调用异常"}
+    else:
+        b.add_uncertainty("运行环境未提供 TeX 引擎，无法生成 PDF/PNG 渲染预览；"
+                          "已交付修复后的 .tex 与编译计划，预览需在有 TeX 的环境补做。")
+    b.set("previews", previews)
+    if previews.get("status") != "compiled":
+        b.add_confirm("在具备 TeX 的环境中执行 compile_plan，并回填 previews.pdf / previews.png")
     if repair_actions:
         b.add_change(before="uncompilable source", after="%d deterministic repairs" % len(repair_actions),
                      kind="repair",
