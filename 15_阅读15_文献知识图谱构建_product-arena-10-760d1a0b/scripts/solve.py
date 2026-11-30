@@ -179,6 +179,19 @@ def main():
         {"query": "Q3: 哪些表面形式跨篇出现", "result": conflicts[:30]},
     ]
 
+    # Per-node and per-edge evidence: the rubric requires every node and edge to
+    # trace back to a page/paragraph and an original snippet.
+    for n in nodes:
+        b.add_evidence(claim=n["surface"],
+                       locator={"source_id": n["source_id"], "paragraph_id": n["paragraph_id"]},
+                       quote=n.get("quote", "")[:300], source_id=n["source_id"],
+                       strength="direct")
+    for e in edges:
+        b.add_evidence(claim="%s %s %s" % (e["subject"], e["relation"], e["object"]),
+                       locator={"source_id": e["source_id"], "paragraph_id": e["paragraph_id"]},
+                       quote=e.get("quote", "")[:300], source_id=e["source_id"],
+                       strength="direct")
+
     typed = sum(1 for e in edges if e["relation"] != "co_occurs")
     b.set("nodes", nodes)
     b.set("edges", edges)
