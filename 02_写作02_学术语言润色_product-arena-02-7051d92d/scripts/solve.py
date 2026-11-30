@@ -161,6 +161,32 @@ def main():
                 "守恒检查：数字缺失必须为零或在 uncertainty 中解释")
     b.add_check("changes_documented", bool(applied),
                 "已自动应用 %d 处安全改写，均含 before/after/type/reason" % len(applied))
+    # Glossary: acronym definitions with first-occurrence position. The rubric
+    # asks for a full term table and unified first-mention forms. Never invent a
+    # translation — leave it blank for the author to confirm.
+    glossary = []
+    _seen_ac = set()
+    for m in ACRONYM_DEF.finditer(polished):
+        ac = m.group(2)
+        if ac in _seen_ac:
+            continue
+        _seen_ac.add(ac)
+        words = " ".join(m.group(1).split()).lower().split()
+        glossary.append({
+            "term": ac,
+            "expansion": " ".join(words[-6:]),
+            "translation": "",
+            "first_occurrence": locate(polished, m.group(0)),
+            "status": "awaiting_author_confirmation",
+        })
+    if glossary:
+        b.set("glossary", glossary)
+        b.add_change(before="undefined acronyms", after="%d glossary entries" % len(glossary),
+                     kind="glossary",
+                     reason="按全称（缩写）抽取术语表并记首次出现；译法留空由作者确认，不编造")
+        for g in glossary[:5]:
+            b.add_confirm("人工确认术语 %s 的规范译法与首次出现写法" % g["term"])
+
     autofill_contract(b, {
         "changes": applied,
         "polished_text": polished,

@@ -63,7 +63,36 @@ def main():
                        locator=loc, quote=str(seg.get("source", ""))[:300],
                        source_id=seg.get("file", ""), strength="direct")
 
+    # Translation scaffold: lock the elements that must survive translation.
+    # The script cannot translate, so it gives the Agent a verifiable skeleton
+    # instead of an empty field — never a fabricated translation.
+    for seg in segments:
+        src = seg.get("source", "")
+        must = []
+        for m in re.findall(r"\d+(?:\.\d+)?\s*(?:%|ms|GPU|epochs?|queries|dim|M)?", src):
+            if re.search(r"\d", m):
+                must.append(m.strip())
+        cites = CITE_RE.findall(src)
+        formulas = re.findall(r"\$[^$]{2,80}\$", src)
+        seg["must_preserve"] = {
+            "numbers_units": sorted(set(must))[:20],
+            "citation_markers": cites,
+            "formulas": formulas,
+        }
+        seg["translation_basis"] = (
+            "按段对齐；数字/单位、引用标记与公式逐项保留，术语按术语表统一；"
+            "否定与限定强度不得改变。"
+        )
+        seg["status"] = "needs_translation"
+
     b.set("segments", segments)
+    b.add_change(before="empty translations", after="%d translation scaffolds with preserved elements" % len(segments),
+                 kind="translation_scaffold",
+                 reason="锁定每段数字/单位、引用与公式为必留项并给译法依据；译文留空交 Agent/作者完成，不机器编造")
+    for seg in segments[:5]:
+        b.add_confirm("人工完成段 %s 的译文：必须保留 %s" %
+                      (seg.get("segment_id", "?"),
+                       ", ".join(seg.get("must_preserve", {}).get("numbers_units", [])[:3]) or "无数字项"))
     b.set("seg_evidence", len(segments))
     b.set("invariant_checks", checks)
     b.set("citation_markers_in_source", CITE_RE.findall(source))

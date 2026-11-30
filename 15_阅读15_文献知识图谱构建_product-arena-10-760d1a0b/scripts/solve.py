@@ -40,6 +40,26 @@ STOP_ENTITY = {"however", "therefore", "moreover", "furthermore", "all", "table"
 PRONOUNS = {"we", "our", "this", "these", "it", "they", "the", "a", "an", "in", "on", "of"}
 MAX_ENTITIES_PER_PARA = 12
 
+# The task rubric asks for six entity types: researcher, material, method,
+# task, metric, conclusion. Classify only on explicit surface clues; anything
+# ambiguous stays "concept" rather than being guessed.
+TYPE_CUES = [
+    ("metric", re.compile(r"\b(nDCG|accuracy|precision|recall|F1|BLEU|ROUGE|perplexity|latency|score|gain|error rate)\b", re.I)),
+    ("method", re.compile(r"\b(BM25|transformer|encoder|decoder|attention|GPU|A100|parallelism|retrieval|LLM)\b", re.I)),
+    ("material", re.compile(r"\b(dataset|corpus|benchmark|MS MARCO|Wikipedia|texts?|documents?)\b", re.I)),
+    ("task", re.compile(r"\b(retrieval|translation|classification|generation|inference|benchmarking)\b", re.I)),
+    ("researcher", re.compile(r"^[A-Z][a-z]+[,\s]+[A-Z]\.$|^[A-Z][a-z]+\s+et\s+al\.", re.I)),
+]
+
+
+def classify_entity(surface, para):
+    """ Conservative type assignment with an auditable basis. """
+    for typ, rx in TYPE_CUES:
+        m = rx.search(surface)
+        if m:
+            return typ, "surface clue: " + m.group(0)
+    return "concept", "no explicit type clue; left as concept"
+
 
 def clean_para(text: str) -> str:
     lines = [l for l in text.splitlines() if not l.lstrip().startswith("#")]
@@ -106,7 +126,9 @@ def main():
                 surfaces[e].add(sid)
                 if e not in node_index:
                     node_index[e] = "N%04d" % (len(nodes) + 1)
-                    nodes.append({"node_id": node_index[e], "surface": e, "type": "concept",
+                    etype, ebasis = classify_entity(e, text)
+                    nodes.append({"node_id": node_index[e], "surface": e, "type": etype,
+                                  "type_basis": ebasis,
                                   "source_id": sid, "paragraph_id": pid,
                                   "quote": text[:300], "status": "candidate"})
                 if e not in local:
@@ -192,6 +214,14 @@ def main():
         b.add_change(before="mentions", after="%d verb-cued edges" % len(_edges),
                      kind="relate",
                      reason="只输出有明确关系动词依据的边；共现不建边，避免伪推导")
+    _typed = {}
+    for n in _nodes:
+        _typed[n.get("type", "concept")] = _typed.get(n.get("type", "concept"), 0) + 1
+    if len(_typed) > 1:
+        b.add_change(before="all nodes typed concept", after="%d entity types" % len(_typed),
+                     kind="classify",
+                     reason="按词形线索分为 %s；无明确线索保留 concept 并记 type_basis" %
+                            ", ".join("%s=%d" % (k, v) for k, v in sorted(_typed.items())))
     for c in _conf[:5]:
         b.add_confirm("人工判断跨篇同形实体是否同指：%s" % c.get("surface", ""))
     finalize_with_checks(b, args, files, SKILL_ID, AXES)

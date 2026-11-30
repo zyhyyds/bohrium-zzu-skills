@@ -98,6 +98,42 @@ def main():
     b.set("outline_stats", {"sections": len(outline),
                             "filled_sections": sum(1 for s in outline if s.get("items") or s.get("gaps")),
                             "total_items": sum(len(s.get("items", [])) for s in outline)})
+
+    # Citation metadata: the rubric requires author / year / source for each
+    # reference. Extract only from reference-list lines actually present in the
+    # inputs; mark unknown fields instead of inventing them.
+    refmeta, used_nums = [], set()
+    for it in outline:
+        for x in it.get("items", []):
+            used_nums.update(c.strip("[]") for c in (x.get("citations") or []))
+    ref_lines = []
+    for p in texts:
+        for line in read_text(p).splitlines():
+            # only reference-list entries: a line that starts with [n]
+            rm = re.match(r"^\s*\[\s*(\d+)\s*\]\s*(.+)$", line)
+            if rm:
+                ref_lines.append((rm.group(1), rm.group(2).strip()))
+    for num in sorted(used_nums):
+        hits = [raw for n, raw in ref_lines if n == num]
+        if not hits:
+            refmeta.append({"cite": "[%s]" % num, "author": "not reported",
+                            "year": "not reported", "source": "not reported",
+                            "raw": "", "status": "missing_from_inputs"})
+            continue
+        raw = hits[0]
+        ym = re.search(r"\((19|20)\d{2}\)|\b(19|20)\d{2}\b", raw)
+        author = re.split(r"[\(\[]|,\s*\d{4}", raw)[0].strip(" .,")
+        refmeta.append({"cite": "[%s]" % num, "author": author[:100] or "not reported",
+                        "year": (ym.group(0).strip("()") if ym else "not reported"),
+                        "source": raw[:200], "status": "extracted"})
+    b.set("citation_metadata", refmeta)
+    if refmeta:
+        b.add_change(before="bare citation numbers", after="%d citation metadata entries" % len(refmeta),
+                     kind="citation_metadata",
+                     reason="从输入参考文献条目抽作者/年份/来源；缺项标 not reported 不编造")
+    for r in refmeta:
+        if r.get("status") != "extracted":
+            b.add_confirm("人工补全引用 %s 的作者/年份/来源：输入中未找到参考文献条目" % r["cite"])
     b.set("claim_table", claims[:200])
     b.set("gap_candidates", gaps)
     b.set("contribution_candidates", contributions)

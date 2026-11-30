@@ -106,9 +106,33 @@ def main():
                 "未见要素类别：%s" % (",".join(missing) if missing else "none"))
     b.add_check("no_fabricated_values", None,
                 "材料中没有的参数/种子/版本一律 not reported 并追问，不得为段落顺畅补数值")
+    # Usable draft: assemble only values actually found in the inputs.
+    # Missing elements are stated as not reported — never invented for fluency.
+    draft = ["## 实验设置", ""]
+    if params:
+        draft.append("本次实验使用以下参数（均来自输入材料，逐条可回查来源文件与行号）：")
+        for it in params:
+            draft.append("- %s = %s%s（来源：%s 第 %d 行）" %
+                         (it["name"], it["value"], (" " + it["unit"]) if it.get("unit") else "",
+                          it["source_file"], it["line"]))
+    else:
+        draft.append("输入材料中未检出可核对的参数，需作者补充。")
+    draft += ["", "## 复现条件"]
+    if missing:
+        draft.append("以下要素在材料中未见，记为 not reported：%s。" % "、".join(missing))
+        draft.append("这些内容未由脚本推断；请作者按追问清单确认后再定稿。")
+    else:
+        draft.append("六类要素均在材料中出现。")
+    methods_draft = "\n".join(draft).strip()
+    b.set("methods_draft", methods_draft)
+    b.add_change(before="candidate tables only", after="usable methods draft",
+                 kind="draft",
+                 reason="用真实抽取的参数与显式缺失标记组装成稿，未为段落顺畅补造数值")
+
     autofill_contract(b, {
         "parameters": params,
         "parameter_table": params,
+        "methods_draft": methods_draft,
         "missing": missing,
         "missing_categories": missing,
         "followup_questions": followups,

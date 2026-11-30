@@ -137,6 +137,43 @@ def main():
     b.set("compile_plan", ["pdflatex -interaction=nonstopmode main.tex", "bibtex main",
                            "pdflatex -interaction=nonstopmode main.tex", "pdflatex -interaction=nonstopmode main.tex"])
     b.set("environment_record", ["TeX 发行版", "模板版本", "宏包版本", "字体版本", "编译命令与轮次"])
+
+    # Deliver a fixed .tex draft: only deterministic, auditable edits.
+    # Missing references are commented out with a TODO rather than deleted;
+    # missing bib keys are marked but never invented.
+    fixed_docs, repair_actions = [], []
+    for p in texfiles:
+        text = read_text(p)
+        original = text
+        if not re.search(r"\\title\{[^}]*\}", text):
+            text = text.replace(r"\begin{document}",
+                                "% TODO: 请填写标题（原稿缺失）\n\\title{TODO: title}", 1)
+            repair_actions.append({"file": p.name, "type": "add_title_placeholder",
+                                   "reason": "模板必填项缺失，插入 TODO 占位由作者填写"})
+        if not re.search(r"\\author\{[^}]*\}", text):
+            text = text.replace(r"\begin{document}",
+                                "% TODO: 请填写作者（原稿缺失）\n\\author{TODO: author}", 1)
+            repair_actions.append({"file": p.name, "type": "add_author_placeholder",
+                                   "reason": "模板必填项缺失，插入 TODO 占位由作者填写"})
+        for key in sorted(refs - labels):
+            text = text.replace("\\ref{%s}" % key,
+                                "TODO:undefined-ref(%s)" % key)
+            repair_actions.append({"file": p.name, "type": "mark_undefined_ref",
+                                   "reason": "%s 无对应 \\label，改为 TODO 文本，避免编译报错" % key})
+        fixed_docs.append({"file": p.name,
+                           "tex": text,
+                           "changed": text != original,
+                           "change_count": sum(1 for a in repair_actions if a["file"] == p.name)})
+    b.set("fixed_tex", fixed_docs)
+    b.set("repair_actions", repair_actions)
+    if repair_actions:
+        b.add_change(before="uncompilable source", after="%d deterministic repairs" % len(repair_actions),
+                     kind="repair",
+                     reason="只补模板必填 TODO 占位、把未定义 \\ref 改为 TODO 文本；"
+                            "不编造文献键、不删除原内容")
+        for a in repair_actions[:5]:
+            b.add_confirm("人工完成修复项 [%s] %s：%s" %
+                          (a["type"], a["file"], a["reason"]))
     if not texfiles:
         b.add_uncertainty("输入中未发现 .tex 文件，无法静态检查；需核对实际工程结构。")
     b.add_confirm("用平台 latex-compiler 真实编译，把日志与根因回填 result.json。")
