@@ -21,14 +21,32 @@ CLAIM_VERB = re.compile(
 QUALIFIER = re.compile(r"\b(?:on|in|under|for)\s+([^,.;]{3,60})", re.I)
 
 
+BARE_SUBJECT = {"we", "our", "this", "these", "it", "they", "the", "such", "there"}
+
+
+def clean_sentence(sentence):
+    """Drop markdown headings so a title never becomes a subject."""
+    lines = [l for l in sentence.splitlines() if not l.lstrip().startswith("#")]
+    return " ".join(" ".join(lines).split())
+
+
 def to_spo(sentence):
-    """Split one atomic claim into subject / relation / object plus qualifier."""
-    s = " ".join(sentence.split()).rstrip(".")
+    """Split one atomic claim into subject / relation / object plus qualifier.
+
+    Returns empty strings when the split would be unreliable (bare pronoun
+    subject, fragment without a verb) rather than emitting a wrong triple.
+    """
+    s = clean_sentence(sentence).rstrip(".")
     m = CLAIM_VERB.search(s)
     if not m:
         return {"subject": "", "relation": "", "object": "", "qualifier": ""}
     subj = s[:m.start()].strip(" ,;:")
     obj = s[m.end():].strip(" ,;:")
+    if not subj or not obj:
+        return {"subject": "", "relation": "", "object": "", "qualifier": ""}
+    if subj.split()[0].lower() in BARE_SUBJECT:
+        # "We propose ..." has no citable subject; leave it unstructured.
+        return {"subject": "", "relation": "", "object": "", "qualifier": ""}
     qual = QUALIFIER.search(s)
     return {"subject": subj[:160], "relation": m.group(1).lower(),
             "object": obj[:200], "qualifier": (qual.group(0)[:120] if qual else "")}
@@ -49,25 +67,26 @@ def main():
         src = p.stem
         b.add_source(p, sha256_file(p), "source-paper")
         for s in SENT.split(text):
-            s = s.strip()
-            if len(s) < 30:
+            # Keep the sentence intact. Splitting on connectives dropped the
+            # conjunction and the subject, producing fragments like
+            # ", prior work has not isolated ..." — worse than no structure.
+            a = clean_sentence(s).strip()
+            if len(a) < 30:
                 continue
-            parts = [x.strip() for x in CONNECT.split(s) if x and x.strip()]
-            atomic = parts if len(parts) > 1 else [s]
-            for a in atomic:
-                if len(a) < 15:
-                    continue
-                spo = to_spo(a)
-                item = {"assertion_id": "A%03d" % (len(candidates) + 1), "text": a[:1200],
-                        "source_id": src, "locator": locate(text, a) or {},
-                        "subject": spo["subject"], "relation": spo["relation"],
-                        "object": spo["object"], "qualifier": spo["qualifier"],
-                        "evidence_quote": a[:400],
-                        "evidence_strength": "direct" if spo["relation"] else "unverified",
-                        "spo_complete": bool(spo["subject"] and spo["relation"] and spo["object"]),
-                        "status": "structured" if spo["relation"] else "pending"}
-                candidates.append(item)
-                b.add_evidence(claim=a[:160], locator=item["locator"], quote=a[:300], source_id=src, strength="candidate")
+            spo = to_spo(a)
+            complete = bool(spo["subject"] and spo["relation"] and spo["object"])
+            item = {"assertion_id": "A%03d" % (len(candidates) + 1), "text": a[:1200],
+                    "source_id": src, "locator": locate(text, a) or {},
+                    "subject": spo["subject"], "relation": spo["relation"],
+                    "object": spo["object"], "qualifier": spo["qualifier"],
+                    "evidence_quote": a[:400],
+                    "evidence_strength": "direct" if complete else "unverified",
+                    "spo_complete": complete,
+                    # Only claim structure when the triple is complete and the
+                    # subject is not a bare pronoun fragment.
+                    "status": "structured" if complete else "unstructured"}
+            candidates.append(item)
+            b.add_evidence(claim=a[:160], locator=item["locator"], quote=a[:300], source_id=src, strength="candidate")
     # Honest change records: what the script actually did.
     b.add_change(before="raw sentences", after="%d atomic assertions" % len(candidates),
                  kind="atomize",
