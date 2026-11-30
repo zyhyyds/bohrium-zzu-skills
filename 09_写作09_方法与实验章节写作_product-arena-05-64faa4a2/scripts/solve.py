@@ -115,6 +115,21 @@ def main():
         "reproducibility_checklist": b.data.get("reproducibility_checklist") or [],
     })
     finalize_honest_success(b, ["parameter_table", "missing_categories"])
+
+    _d = b.data
+    _params = _d.get("parameter_table") or []
+    _missing = _d.get("missing_categories") or []
+    _follow = _d.get("followup_questions") or []
+    if _params:
+        b.add_change(before="prose in draft", after="%d parameters with file+line" % len(_params),
+                     kind="extract",
+                     reason="从自然语言与配置中抽取参数名、值与来源行号，未补造数值")
+    if _missing:
+        b.add_change(before="implicit gaps", after="%d missing categories" % len(_missing),
+                     kind="flag_missing",
+                     reason="对照可复现性要素列出未见类别，交作者确认而非推断")
+    for q in _follow[:5]:
+        b.add_confirm("人工追问：%s" % q)
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

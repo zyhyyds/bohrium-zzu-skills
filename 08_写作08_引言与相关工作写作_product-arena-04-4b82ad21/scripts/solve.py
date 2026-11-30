@@ -122,6 +122,26 @@ def main():
         "related_work_groups": {a: [] for a in ["问题设定", "方法路线", "数据与评价方式"]},
     })
     finalize_honest_success(b, ["claims", "intro_outline", "gap_candidates"])
+
+    _d = b.data
+    _claims = _d.get("claim_table") or []
+    _gaps = _d.get("gap_candidates") or []
+    _contrib = _d.get("contribution_candidates") or []
+    _outline = _d.get("intro_outline") or []
+    if _claims:
+        b.add_change(before="source material", after="%d sourced claims" % len(_claims),
+                     kind="extract",
+                     reason="抽取带引用标记与主题词的论断，每条绑定来源与定位")
+    if _gaps or _contrib:
+        b.add_change(before="unstructured claims", after="%d gaps + %d contribution candidates" %
+                     (len(_gaps), len(_contrib)), kind="synthesize",
+                     reason="从限制表述与贡献句抽出候选，未从材料外补写空白")
+    if _outline:
+        b.add_change(before="candidate lists", after="%d-section intro outline" % len(_outline),
+                     kind="outline",
+                     reason="按背景/问题/已有工作/方法/贡献组装大纲，附引用便于复核")
+    for g in _gaps[:5]:
+        b.add_confirm("人工核实空白候选是否由已引文献共同限制推出：%s" % g.get("text", "")[:80])
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

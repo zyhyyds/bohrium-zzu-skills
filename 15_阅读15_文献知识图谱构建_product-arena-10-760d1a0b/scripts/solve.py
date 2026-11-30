@@ -179,6 +179,21 @@ def main():
                           "relations": edges, "queries": queries,
                           "cross_source_conflicts": conflicts})
     finalize_honest_success(b, ["nodes", "edges"])
+
+    _d = b.data
+    _nodes = _d.get("nodes") or []
+    _edges = _d.get("edges") or []
+    _conf = _d.get("cross_source_conflicts") or []
+    if _nodes:
+        b.add_change(before="independent papers", after="%d evidenced nodes" % len(_nodes),
+                     kind="extract",
+                     reason="抽取大写短语与缩写为候选实体，每个节点带 source_id/paragraph_id/quote")
+    if _edges:
+        b.add_change(before="mentions", after="%d verb-cued edges" % len(_edges),
+                     kind="relate",
+                     reason="只输出有明确关系动词依据的边；共现不建边，避免伪推导")
+    for c in _conf[:5]:
+        b.add_confirm("人工判断跨篇同形实体是否同指：%s" % c.get("surface", ""))
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json",
           "| nodes=", len(nodes), "| edges=", len(edges), "| typed=", typed)

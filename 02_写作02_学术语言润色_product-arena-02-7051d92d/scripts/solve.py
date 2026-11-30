@@ -170,6 +170,23 @@ def main():
         "glossary": b.data.get("glossary") or [],
         "terminology": term_issues,
     })
+
+    _d = b.data
+    _applied = _d.get("auto_applied_changes") or []
+    _wl = _d.get("polish_worklist") or []
+    _term = _d.get("terminology_consistency") or []
+    if _applied:
+        b.add_change(before="original manuscript", after="%d conservative rewrites" % len(_applied),
+                     kind="polish",
+                     reason="仅应用不改变语义的安全替换，每处保留 before/after/type/reason")
+    if _term:
+        b.add_change(before="inconsistent terminology", after="%d flagged variants" % len(_term),
+                     kind="terminology_scan",
+                     reason="回扫缩写重定义、连字符变体与大小写漂移，只标记不擅改")
+    for w in _wl:
+        if w.get("status") == "pending":
+            b.add_confirm("人工判断润色候选 [%s] %s：%s" %
+                          (w.get("issue_type", ""), w.get("matched", ""), w.get("rule", "")))
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

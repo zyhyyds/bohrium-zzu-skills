@@ -152,6 +152,22 @@ def main():
         "environment_record": b.data.get("environment_record") or [],
     })
     finalize_honest_success(b, ["issues", "compile_plan"])
+
+    _d = b.data
+    _issues = _d.get("issues") or []
+    _plan = _d.get("compile_plan") or []
+    if _issues:
+        b.add_change(before="LaTeX source", after="%d classified issues" % len(_issues),
+                     kind="check",
+                     reason="静态检查未定义引用、重复 label、环境配对与编码，逐条给文件与行号")
+    if _plan:
+        b.add_change(before="unknown build order", after="suggested compile rounds",
+                     kind="plan",
+                     reason="依据 bibtex/biber 依赖给出推荐编译顺序")
+    for it in _issues:
+        if it.get("severity") == "error":
+            b.add_confirm("人工修复编译错误 [%s] %s: %s" %
+                          (it.get("type", ""), it.get("file", ""), str(it.get("detail", ""))[:60]))
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

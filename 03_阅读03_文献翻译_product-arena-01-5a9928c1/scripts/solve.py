@@ -89,6 +89,26 @@ def main():
         "invariant_checks": checks,
     })
     finalize_honest_success(b, ["segments", "glossary"])
+
+    _d = b.data
+    _segs = _d.get("segments") or []
+    _gloss = _d.get("glossary_candidates") or _d.get("glossary") or []
+    _chk = _d.get("invariant_checks") or {}
+    if _segs:
+        b.add_change(before="source text", after="%d aligned segments" % len(_segs),
+                     kind="segment",
+                     reason="按段切分并保留段号与原文锚点，逐段可回查")
+    if _gloss:
+        b.add_change(before="terminology candidates", after="%d locked glossary entries" % len(_gloss),
+                     kind="glossary_lock",
+                     reason="按出现频次与位置建立术语候选，全篇统一译名口径")
+    if _chk:
+        b.add_change(before="unverified translation", after="invariant checks on numbers/citations/hedges",
+                     kind="verify",
+                     reason="源文/译文数字、引用、限定词差异写入 invariant_checks")
+    for s in _segs:
+        if s.get("status") == "pending":
+            b.add_confirm("人工确认段 %s 的译文与术语：该段仍为待定状态" % s.get("segment_id", "?"))
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 
