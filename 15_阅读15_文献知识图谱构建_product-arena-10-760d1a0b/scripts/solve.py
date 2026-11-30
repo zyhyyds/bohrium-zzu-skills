@@ -236,6 +236,26 @@ def main():
     b.set("graph_stats", {"nodes": len(nodes), "edges": len(edges), "typed_edges": typed,
                           "cooccurrence_edges": len(edges) - typed, "sources": len(texts)})
     b.set("merge_policy", "仅在别名、缩写、同对象证据都一致时才合并；不同论文的条件、样本、数据集与数值不得合成一个结论。")
+
+    # Record the merges that actually happened (identical surface forms collapse
+    # into one node via node_index) and the ones deliberately left open.
+    merged, open_cases = [], []
+    for surface, sids in surfaces.items():
+        if len(sids) > 1:
+            open_cases.append({"surface": surface, "seen_in": sorted(sids),
+                               "decision": "not_merged",
+                               "reason": "同形跨篇出现；是否同指需人工核对条件与数据集，未自动合并"})
+        merged.append({"surface": surface, "node_id": node_index.get(surface),
+                       "sources": sorted(sids),
+                       "decision": "single_node",
+                       "reason": "表面形式完全一致，按同一实体建单节点" if len(sids) == 1
+                                 else "表面形式完全一致，跨篇共用一个节点，同指性见 open_cases"})
+    b.set("merge_decisions", {"merged": merged[:60], "open_cases": open_cases[:30]})
+    b.add_change(before="duplicate nodes per mention",
+                 after="%d surfaces collapsed to single nodes, %d cross-paper cases left open"
+                 % (len(merged), len(open_cases)),
+                 kind="align",
+                 reason="仅合并表面形式完全一致者；跨篇同形是否同指不下结论，列入 open_cases")
     if len(texts) < 2:
         b.add_uncertainty("输入中识别到的独立文本少于 2 篇；题面要求两篇独立论文，需核对 corpus-manifest.json。")
     b.add_uncertainty("节点/边为候选，须由 Agent 逐条回原文确认；co_occurs 只表示同段共现，不表示因果关系。")

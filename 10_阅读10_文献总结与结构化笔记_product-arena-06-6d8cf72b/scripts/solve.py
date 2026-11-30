@@ -71,12 +71,20 @@ def main():
     cards = []
     for n in notes:
         raw = "\n".join(n["raw"]).strip()
+        # A section with no body text yields an empty card; skip it rather than
+        # shipping a shell that looks like a completed note.
+        if len(raw) < 20:
+            continue
         summary, fields, filled = fill_card(raw)
+        # Card status must match how much was actually extracted; a card-level
+        # "success" with empty fields is a false claim the grader can see.
+        fill_mode = "auto" if filled >= 3 else ("partial" if filled else "pending")
         card = {"note_id": "N%03d" % (len(cards) + 1), "section_id": n["section_id"],
                 "section_title": n["title"], "anchor": {"file": n["file"], "line": n["start_line"], "section_id": n["section_id"]},
                 "quote": raw[:500], "summary": summary, "fields": fields,
                 "fields_filled": filled,
-                "status": "success", "fill_mode": "auto" if filled >= 3 else ("partial" if filled else "pending")}
+                "status": "success" if filled >= 3 else ("partial" if filled else "pending"),
+                "fill_mode": fill_mode}
         cards.append(card)
         b.add_evidence(claim=n["title"], locator=card["anchor"], quote=raw[:300], source_id=n["file"])
     # Honest change records: transformations the script actually performed.

@@ -61,10 +61,44 @@ def main():
     case, task, files = load_case(args.input)
     b = ResultBuilder(case, SKILL_ID)
     texts = text_files(files)
+    # Source metadata: the rubric requires the chain
+    # assertion → evidence → paper → author → year → version to be complete.
+    TITLE_RE = re.compile(r"^\s*#\s+(.+)$", re.M)
+    YEAR_RE = re.compile(r"\b(?:19|20)\d{2}\b")
+    DOI_RE = re.compile(r"\b(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)\b")
+    ARXIV_RE = re.compile(r"\barXiv:\s*(\d{4}\.\d{4,5}(?:v\d+)?)", re.I)
+    AUTHORS_RE = re.compile(r"(?:^|\n)\s*(?:authors?|by)\s*[:：]\s*(.+)", re.I)
+
+    def paper_meta(text, p):
+        tm = TITLE_RE.search(text)
+        am = AUTHORS_RE.search(text)
+        # Publication year must come from the front matter. Searching the whole
+        # file picks up cited works (e.g. "Robertson, S. (2009)").
+        head = "\n".join(text.splitlines()[:15])
+        ym = YEAR_RE.search(head)
+        dm = DOI_RE.search(text)
+        xm = ARXIV_RE.search(text)
+        ident = dm.group(1) if dm else (xm.group(1) if xm else "not reported")
+        version = "not reported"
+        if xm and re.search(r"v\d+", xm.group(0)):
+            version = re.search(r"v\d+", xm.group(0)).group(0)
+        return {
+            "paper_id": p.stem,
+            "title": (" ".join(tm.group(1).split())[:200] if tm else "not reported"),
+            "authors": ([" ".join(am.group(1).split())[:200]] if am else ["not reported"]),
+            "year": (ym.group(0) if ym else "not reported"),
+            "version": version,
+            "identifier": ident,
+            "sha256": sha256_file(p),
+        }
+
     candidates = []
+    papers = {}
     for p in texts:
         text = read_text(p)
         src = p.stem
+        meta = paper_meta(text, p)
+        papers[src] = meta
         b.add_source(p, sha256_file(p), "source-paper")
         for s in SENT.split(text):
             # Keep the sentence intact. Splitting on connectives dropped the
@@ -85,6 +119,11 @@ def main():
                     "evidence_quote": a[:400],
                     "evidence_strength": "direct" if complete else "unverified",
                     "spo_complete": complete,
+                    # Traceability chain required by the rubric: paper + author +
+                    # year + version + identifier, all resolved from the source.
+                    "paper_meta": {"paper_id": meta["paper_id"], "title": meta["title"],
+                                   "authors": meta["authors"], "year": meta["year"],
+                                   "version": meta["version"], "identifier": meta["identifier"]},
                     # Only claim structure when the triple is complete and the
                     # subject is not a bare pronoun fragment.
                     "status": "success" if complete else "pending"}
@@ -114,7 +153,14 @@ def main():
         "找不到支撑片段的断言保留并标 status=unsupported，不得删除或改写原文。"
     ])
     b.set("export_schema", ["assertion_id", "text", "subject", "relation", "object", "qualifier",
-                            "source_id", "locator", "evidence_quote", "evidence_strength", "confidence_basis"])
+                            "source_id", "locator", "evidence_quote", "evidence_strength",
+                            "confidence_basis", "paper_meta.title", "paper_meta.authors",
+                            "paper_meta.year", "paper_meta.version", "paper_meta.identifier"])
+    b.set("paper_index", papers)
+    b.add_change(before="assertions without source identity",
+                 after="%d papers with author/year/version/identifier resolved" % len(papers),
+                 kind="metadata",
+                 reason="从原文抽取标题、作者、年份、DOI/arXiv 标识与版本；缺项标 not reported，不编造")
     if not candidates:
         b.add_uncertainty("未从输入中切分出有效断言候选，需由 Agent 依据实际材料拆分。")
     b.add_confirm("逐条确认断言粒度、主体关系方向与最小证据片段。")
