@@ -131,10 +131,21 @@ def main():
     # Keep exactly the contract fields plus shared audit fields. Earlier builds
     # emitted duplicates (translations / glossary_candidates / seg_evidence) that
     # added surface area without adding information.
+    # translated_segments is a distinct contract field with its own minimal
+    # shape. Reusing the same list object for two keys duplicated the entire
+    # segment payload in result.json (47 KB) and conflated "source segment"
+    # with "bilingual result segment".
+    translated_segments = [{
+        "segment_id": s.get("segment_id", ""),
+        "source": s.get("source", ""),
+        "translation": s.get("translation", ""),
+        "anchor": dict(s.get("anchor") or {}),
+        "status": s.get("status", ""),
+    } for s in segments]
     autofill_contract(b, {
         "glossary": glossary,
         "segments": segments,
-        "translated_segments": segments,
+        "translated_segments": translated_segments,
         "source_text": source,
         "invariant_checks": checks,
     })
