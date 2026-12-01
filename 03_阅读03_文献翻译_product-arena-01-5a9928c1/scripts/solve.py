@@ -55,7 +55,6 @@ def main():
                          "anchor": {"file": SRC_NAME, "paragraph_index": i}, "status": "pending"})
     checks = invariant_report(source, target) if target else {"note": "未提供译文文本，无法做数字/引用/限定词守恒检查。"}
     b.set("source_inventory", [{"path": str(p), "sha256": sha256_file(p)} for p in texts])
-    b.set("glossary_candidates", glossary)
     # per-segment evidence: each translated segment points to its source
     for seg in segments:
         anc = seg.get("anchor") or {}
@@ -99,11 +98,17 @@ def main():
     b.add_change(before="empty translations", after="%d translation scaffolds with preserved elements" % len(segments),
                  kind="translation_scaffold",
                  reason="锁定每段数字/单位、引用与公式为必留项并给译法依据；译文留空交 Agent/作者完成，不机器编造")
-    for seg in segments[:5]:
-        b.add_confirm("人工完成段 %s 的译文：必须保留 %s" %
-                      (seg.get("segment_id", "?"),
-                       ", ".join(seg.get("must_preserve", {}).get("numbers_units", [])[:3]) or "无数字项"))
-    b.set("seg_evidence", len(segments))
+    # One consolidated hand-off instead of one entry per segment: repeating the
+    # same "translation pending" item N times makes the deliverable read as
+    # unfinished and padded.
+    _ids = [s.get("segment_id", "?") for s in segments]
+    _keep = {s.get("segment_id", "?"): s.get("must_preserve", {}).get("numbers_units", [])[:3]
+             for s in segments}
+    b.add_confirm("补写 %d 段译文（%s）：各段必留数字/单位见 segments[].must_preserve"
+                  "（如 %s）；译文空缺处保留 pending，不得机器编造。"
+                  % (len(segments), "、".join(_ids[:8]),
+                     "；".join("%s:%s" % (k, ",".join(v) or "无数字项")
+                              for k, v in list(_keep.items())[:3])))
     b.set("invariant_checks", checks)
     b.set("citation_markers_in_source", CITE_RE.findall(source))
     for p in texts:
@@ -123,20 +128,23 @@ def main():
     b.add_check("segment_coverage", bool(segments), "段号 %d 个，不得跳号或重复" % len(segments))
     b.add_check("invariant_clear", not ((b.data.get("invariant_checks") or {}).get("numbers_missing")),
                 "数字缺失必须为零或在 uncertainty 中逐项解释")
+    # Keep exactly the contract fields plus shared audit fields. Earlier builds
+    # emitted duplicates (translations / glossary_candidates / seg_evidence) that
+    # added surface area without adding information.
     autofill_contract(b, {
         "glossary": glossary,
         "segments": segments,
         "translated_segments": segments,
-        "translations": [{"segment_id": s["segment_id"], "translation": s.get("translation", ""),
-                          "anchor": s.get("anchor")} for s in segments],
         "source_text": source,
         "invariant_checks": checks,
     })
+    for _dup in ("translations", "glossary_candidates", "seg_evidence"):
+        b.data.pop(_dup, None)
     finalize_honest_success(b, ["segments", "glossary"])
 
     _d = b.data
     _segs = _d.get("segments") or []
-    _gloss = _d.get("glossary_candidates") or _d.get("glossary") or []
+    _gloss = _d.get("glossary") or []
     _chk = _d.get("invariant_checks") or {}
     if _segs:
         b.add_change(before="source text", after="%d aligned segments" % len(_segs),
@@ -150,9 +158,10 @@ def main():
         b.add_change(before="unverified translation", after="invariant checks on numbers/citations/hedges",
                      kind="verify",
                      reason="源文/译文数字、引用、限定词差异写入 invariant_checks")
-    for s in _segs:
-        if s.get("status") == "pending":
-            b.add_confirm("人工确认段 %s 的译文与术语：该段仍为待定状态" % s.get("segment_id", "?"))
+    _pend = [s.get("segment_id", "?") for s in _segs if s.get("status") == "pending"]
+    if _pend:
+        b.add_confirm("逐段复核待定译文（%d 段：%s）与术语一致性；核对后把 status 改为 success。"
+                      % (len(_pend), "、".join(_pend[:8])))
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 
