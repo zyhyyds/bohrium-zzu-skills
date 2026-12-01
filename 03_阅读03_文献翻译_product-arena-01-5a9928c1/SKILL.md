@@ -1,6 +1,6 @@
 ---
 name: reading03-translation
-description: 术语表驱动的段落级文献翻译，保留数字单位与引用标记，输出双语对照和逐段核验记录。
+description: 文献翻译的翻译准备与核验：段落对齐、术语候选、必留要素（数字/单位/引用/公式/指代/否定/因果）锁定与守恒核对，输出可回查的双语骨架；不产出机器译文。
 ---
 
 # 阅读03｜文献翻译
@@ -8,42 +8,57 @@ description: 术语表驱动的段落级文献翻译，保留数字单位与引�
 ## 何时使用
 需要把真实科研论文或明确段落区间译成目标语言，并且要求术语一致、段落对应、引用与公式可回查时使用。允许只聚焦术语一致性、长文分段、双语对照或译文核验之一。
 
-## 分工与预算（重要）
+## 分工：脚本一次运行产出完整结果
 
-脚本一次运行即产出可交付的结构化结果：段落切分与锚点、术语候选、必留要素锁定（数字/引用/公式）、守恒核对、逐条变更记录。**先跑脚本，再决定回填多少。**
+本 Skill 的核心产物由 `scripts/solve.py` **一次运行内自动生成**，不依赖运行后再手工回填：
 
-Agent 的回填按预算分档，**不要为了完整而耗尽预算**：
+- **段落切分与锚点**：逐段对齐原文，附 `file` / `paragraph_index` / `segment_id`；
+- **术语候选**：抽取缩写与术语，附首次出现位置与出现次数；
+- **必留要素锁定**：每段的数字与单位、引用标记、公式、指代词、否定与限定词、因果与让步连接词；
+- **守恒核对**：数字与引用在源文/译文之间的差异写入 `invariant_checks`；
+- **逐段证据**：每段一条 evidence，指向原文位置。
 
-1. **必须做**：跑脚本 → 检查 `status` 与 `invariant_checks` → 若发现数字/引用缺失，修正后重跑；
-2. **优先做**（预算充足时）：回填**摘要、引言、结论**三处关键段落的 `translation`，每段保持 `must_preserve` 中的数字、单位、引用与公式不变；
-3. **可延后**：其余段落的译文保留骨架并在 `uncertainty` 中说明；`status` 用 `pending` 标注，不得伪造译文。
+**本 Skill 不产出机器译文，也不要求调用方先翻译再回填。** `segments[].translation` 保留为空是有意的：译文属于作者的创作性工作，脚本编造译文会破坏事实准确性。调用方如需译文，应在拿到本结果后由人或下游译者按 `must_preserve` 与 `translation_basis` 补写。
 
-判定标准：**交付物必须完整可读**。宁可交出「骨架 + 已译关键段 + 明确的待办清单」，也不要因为逐段翻译而让运行中断或结果为空。
+Agent 只需三步，**不要尝试翻译任何段落**：
+
+1. 运行 `python scripts/solve.py --input /input --output /app/output`；
+2. 读 `result.json`，确认 `status=success`、`invariant_checks` 无未解释缺失、`evidence` 每条都有 `source_id`；
+3. 把脚本无法判断的事项（术语译名取舍、跨段指代消解）如实写进 `uncertainty`，结束。
+
+不要在运行后逐段翻译、不要重写 `segments`、不要因为 `translation` 为空而判定失败——空译文是设计结果，不是缺陷。
 
 ## 单次运行的工作量上限
 
 评测预算有限（64 次请求 / 900 秒 / 单响应 16384 tokens）。按以下上限执行，不做超量工作：
 
-- 回填译文**最多前 3 段**（优先摘要、引言、结论）；其余段落保留骨架并标 `pending`；
-- 术语表只核对**前 10 个**高频术语的译名，其余保留候选；
-- 任何单步操作（读文件、改写、查表）失败后**只重试 1 次**，仍失败就写入 `uncertainty` 并继续下一步；
-- 完成上述上限后立即停止并输出结果，不要为了覆盖全部条目而继续。
+- 只做**一次**脚本运行；不做翻译、不改写 `segments`、不追加批量分析；
+- 术语候选只**浏览前 10 个**，判断是否有明显同形异义，其余保持候选状态；
+- 任何单步操作（读文件、查字段）失败后**只重试 1 次**，仍失败就写入 `uncertainty` 并继续；
+- 完成上述检查后立即停止并输出结果。
 
 ## 硬性规则
 1. 术语表必须从原文抽取并**强制执行**，不能只写在提示词里。
 2. 段落级一一对应，段号不得跳号或重复；跨页、跨栏、跨章节处要携带上下文。
 3. 数字、单位、公式编号、图表编号、文献引用标记、否定与限定词必须守恒。
-4. 每段译文给出译法依据与原文定位；译不准的列人工确认清单，不含混带过。
-5. 不提交预写译文；译文必须由本次运行产生。
+4. 每段的 `translation_basis` 必须说明该段必留要素与译法依据，且能回到原文位置。
+5. 不提交预写译文；`translation` 留空并由下游补写，脚本不得编造译文。
 
 ## 工作流
-1. 运行 `python scripts/solve.py --input /input --output /app/output`，得到 `glossary_candidates`、`segments`、`invariant_checks`。
-2. 逐条确认术语译名，写进 `glossary_candidates[].suggested_translation`；同一术语在标题、摘要、正文、图注、结论中必须同译名。
-3. 按 `segments` 逐段翻译，每段保留 `source`、`translation`、`anchor`。长段按语义边界再切，但段号仍与原段对应。
-4. 回填术语表后做全篇回扫：搜索每个术语的所有变体，发现漂移就修正并记录 change。
-5. 用 `invariant_checks` 核对数字、单位、引用编号、限定词；出现 missing 必须修正或标注需人工确认。
-6. 输出 `needs_human_confirmation`：图片内公式、加密文字、原文残缺、语言混杂。
-7. 更新 result.json 全部 output_contract 字段与 status。
+
+1. 运行 `python scripts/solve.py --input /input --output /app/output`，一次得到
+   `glossary`、`segments`、`translated_segments`、`source_text`、`invariant_checks`
+   与 `evidence`。
+2. 检查 `status` 是否为 `success`，`evidence` 是否每条都带 `source_id`，
+   `invariant_checks.numbers_missing` / `citations_missing` 是否为空。
+3. 若某项非空，先判断是**源文本身缺失**还是**脚本漏抽**：
+   - 脚本漏抽 → 记录到 `uncertainty` 并在 `changes` 说明；
+   - 源文缺失 → 在原位置标注 `not reported`，不补造。
+4. 检查 `segments[].must_preserve`：数字/单位、引用标记、公式、指代词、否定与限定词、
+   因果与让步连接词，逐项确认已从原文抽取。漏项同样写入 `uncertainty`。
+5. 汇总 `needs_human_confirmation`：术语译名取舍、跨段指代消解、图片内公式、
+   加密文字、原文残缺、语言混杂。
+6. 结束。**不要翻译、不要重写 segments、不要回填 translation**——译文交接给作者或下游译者。
 
 ## 脚本输出
 `glossary_candidates`：术语、出现次数、定位。`segments`：待译段落与段号。
