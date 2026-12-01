@@ -26,6 +26,10 @@ def main():
     b = ResultBuilder(case, SKILL_ID)
     texts = text_files(files)
     source = "\n\n".join(read_text(p) for p in texts) if texts else ""
+    # Segments are cut from the concatenated text, so a single source id is used
+    # for traceability. Empty source_id previously left evidence unattributed.
+    SRC_NAME = (texts[0].name if len(texts) == 1 else
+                (";".join(t.name for t in texts) if texts else "input"))
     target = find_key(case, "target_text") or find_key(case, "translation") or ""
     if not isinstance(target, str):
         target = ""
@@ -47,7 +51,8 @@ def main():
     segments = []
     for i, para in enumerate([x.strip() for x in re.split(r"\n\s*\n", source) if x.strip()], 1):
         segments.append({"segment_id": "S%03d" % i, "source": para[:2000], "translation": "",
-                         "anchor": {"paragraph_index": i}, "status": "pending"})
+                         "file": SRC_NAME,
+                         "anchor": {"file": SRC_NAME, "paragraph_index": i}, "status": "pending"})
     checks = invariant_report(source, target) if target else {"note": "未提供译文文本，无法做数字/引用/限定词守恒检查。"}
     b.set("source_inventory", [{"path": str(p), "sha256": sha256_file(p)} for p in texts])
     b.set("glossary_candidates", glossary)
@@ -61,7 +66,7 @@ def main():
             loc["paragraph"] = anc
         b.add_evidence(claim=seg.get("segment_id", "segment"),
                        locator=loc, quote=str(seg.get("source", ""))[:300],
-                       source_id=seg.get("file", ""), strength="direct")
+                       source_id=seg.get("file") or p.name, strength="direct")
 
     # Translation scaffold: lock the elements that must survive translation.
     # The script cannot translate, so it gives the Agent a verifiable skeleton

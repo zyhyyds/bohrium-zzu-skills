@@ -21,7 +21,11 @@ CLAIM_VERB = re.compile(
 QUALIFIER = re.compile(r"\b(?:on|in|under|for)\s+([^,.;]{3,60})", re.I)
 
 
-BARE_SUBJECT = {"we", "our", "this", "these", "it", "they", "the", "such", "there"}
+# "We / our" is the author's own claim — a valid assertion subject in research
+# papers, so it is normalised to "this work" instead of being dropped. Only
+# pronouns with no recoverable referent are rejected.
+AUTHOR_SUBJECT = {"we", "our", "this paper", "this work", "the present work"}
+BARE_SUBJECT = {"this", "these", "it", "they", "the", "such", "there"}
 
 
 def clean_sentence(sentence):
@@ -44,12 +48,27 @@ def to_spo(sentence):
     obj = s[m.end():].strip(" ,;:")
     if not subj or not obj:
         return {"subject": "", "relation": "", "object": "", "qualifier": ""}
-    if subj.split()[0].lower() in BARE_SUBJECT:
-        # "We propose ..." has no citable subject; leave it unstructured.
+    head = subj.split()[0].lower()
+    subj_type = "named"
+    # A long "subject" means the verb match landed mid-sentence (e.g. "We study
+    # ... and report ..."). Collapse author-led clauses to "this work" instead of
+    # emitting a clause as the subject.
+    if len(subj.split()) > 6:
+        if head in ("we", "our", "this"):
+            subj, subj_type = "this work", "author_claim"
+        else:
+            return {"subject": "", "relation": "", "object": "", "qualifier": ""}
+    elif head in AUTHOR_SUBJECT or subj.lower().startswith(("we ", "our ")):
+        # Author's own claim: keep it, but normalise so the subject is citable.
+        subj = "this work" + subj[len(subj.split()[0]):] if head in ("we", "our") else subj
+        subj_type = "author_claim"
+    elif head in BARE_SUBJECT:
+        # No recoverable referent in this sentence alone.
         return {"subject": "", "relation": "", "object": "", "qualifier": ""}
     qual = QUALIFIER.search(s)
     return {"subject": subj[:160], "relation": m.group(1).lower(),
-            "object": obj[:200], "qualifier": (qual.group(0)[:120] if qual else "")}
+            "object": obj[:200], "qualifier": (qual.group(0)[:120] if qual else ""),
+            "subject_type": subj_type}
 
 
 def main():
@@ -115,6 +134,7 @@ def main():
                     # file-level locator so every evidence entry stays traceable.
                     "locator": locate(text, a) or locate(text, a[:60]) or {"file": src},
                     "subject": spo["subject"], "relation": spo["relation"],
+                    "subject_type": spo.get("subject_type", ""),
                     "object": spo["object"], "qualifier": spo["qualifier"],
                     "evidence_quote": a[:400],
                     "evidence_strength": "direct" if complete else "unverified",
