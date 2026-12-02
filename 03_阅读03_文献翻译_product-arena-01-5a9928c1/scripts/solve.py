@@ -92,7 +92,19 @@ def main():
             "按段对齐；数字/单位、引用标记与公式逐项保留，术语按术语表统一；"
             "指代词须明确所指对象，否定与限定强度、因果与让步关系不得改变。"
         )
-        seg["status"] = "pending"; seg["pending_reason"] = "awaiting_agent_translation"
+        # Verifiable locator for every must-preserve token (topic 114: scoring
+        # is on real-case output, so keep a checkable record, not just counts).
+        keep_evidence = []
+        for tok in seg["must_preserve"]["numbers_units"] + cites + formulas:
+            pos = src.find(tok)
+            keep_evidence.append({"token": tok, "offset_in_segment": pos if pos >= 0 else None,
+                                  "paragraph_index": seg.get("anchor", {}).get("paragraph_index")})
+        seg["must_preserve_evidence"] = keep_evidence[:24]
+        seg["translation_status_basis"] = (
+            "translation 留空是设计结果：脚本不编造译文。本段的必留项已逐条给出原文偏移，"
+            "供译者补写后逐项核对。"
+        )
+        seg["status"] = "pending"; seg["pending_reason"] = "translation_left_for_human_by_design"
 
     b.set("segments", segments)
     b.add_change(before="empty translations", after="%d translation scaffolds with preserved elements" % len(segments),

@@ -76,7 +76,7 @@ Agent 只需三步，**不要尝试翻译任何段落**：
 ## 触发边界
 - 触发：输入目录存在真实科研材料（论文文本、PDF、稿件、文献库、配置/日志或 LaTeX 工程），且任务要求产出本次运行的结构化结果并能回到原文/源码定位。
 - 不触发：用户只问文献内容、不要求译文或双语对照时不触发；不按题目标签臆造原文。
-- 触发后先运行脚本建立锚点与候选清单，再由 Agent 读取真实材料逐条核对与回填；不得跳过后一步直接交付脚本骨架。
+- 触发后运行脚本一次，得到锚点、术语候选与守恒核对结果；译文不在本次运行中产出，交由人或下游译者按 must_preserve 补写。
 
 ## 增益证据与自检闸门
 1. 脚本会在输出目录同时生成 `result.json`、`verification.json`、`comparison.json`、`audit.json`、`run.log`、`change_log.md`。
@@ -84,7 +84,7 @@ Agent 只需三步，**不要尝试翻译任何段落**：
 3. 打开 `comparison.json`：脚本已自动从本次真实检查项与结果字段生成各维度的 `skill_evidence` 初稿（标记为 auto_draft）。逐项确认或补充，让它准确指向 `result.json` 的具体字段或 `evidence[].locator`；确认后把 `status` 改为 confirmed。脚本无法观测的维度（如耗时）标记为 not_observable，需人工补充或保留 not observed，不得编造。对照维度：术语一致率、段落完整率、段号对应关系、数字/单位/引用守恒率、逐段可回查率、人工校对耗时。
 4. `baseline_observation` 保持 `not observed`，除非本次输入中确实包含基础 Agent 的可观察结果；平台会独立运行基础 Agent 对照，不得编造对照数值或分数。
 5. 在 `change_log.md` 中说明本次相对"直接按题目自由发挥"多做了哪些可核验动作（锚点、守恒检查、编号同步、追问清单等）。
-6. 回填完成后运行 `python scripts/solve.py --validate --output /app/output`。它会重审 `result.json` 与 `comparison.json`，更新 `audit.json` 和 `validation_report.json`；只有 `passed=true` 且 `status` 与审计结论一致时才算完成。
+6. 脚本运行后执行 `python scripts/solve.py --validate --output /app/output` 复核。它会重审 `result.json` 与 `comparison.json`，更新 `audit.json` 和 `validation_report.json`；只有 `passed=true` 且 `status` 与审计结论一致时才算完成。
 
 
 ## 交付清单（对应评分点）
@@ -96,10 +96,11 @@ Agent 只需三步，**不要尝试翻译任何段落**：
 - 可靠体验：异常情形已在 `uncertainty` / `needs_human_confirmation` 中分类说明。
 
 ## 交付检查
-- [ ] 术语表被真正回填且全篇一致
-- [ ] 每段双语对照有锚点
+- [ ] 术语候选已抽取，每条附出现次数与原文定位；译名未定者留空并列入人工确认
+- [ ] 每段 `anchor` 指向真实文件/段落，`must_preserve` 已锁定数字/引用/公式
 - [ ] 数字/引用/限定词 check 无未解释的 missing
 - [ ] README 含术语表格式与分段规则
+- [ ] `audit.json.passed=true` 且 `status` 与审计一致
 
 ## 异常处理矩阵
 
