@@ -25,6 +25,7 @@ from evidence_core import (ResultBuilder, common_args, load_case, read_text,
 from pdf_extract import extract_pdf
 
 SKILL_ID = "reading01-pdf-parsing"
+from evidence_core import is_heading_line
 
 HEAD_RE = re.compile(
     r"^(?:#{1,6}\s|\d+(?:\.\d+)*\.?\s+[A-Z\u4e00-\u9fff]|"
@@ -469,6 +470,10 @@ def main():
     b.add_check("contract_filled",
                 any(b.data.get(k) not in (None, "", [], {}, 0, False) for k in contract),
                 "output_contract 字段已用真实内容填充")
+
+    # Challenge-specific domain validation (specialised core build).
+    b.set("domain_check", {"name": "is_heading_line", "description": "标题行识别复核",
+                            "result": [is_heading_line(b.get('text','')) for b in (b.data.get('blocks') or [])[:20]]})
 
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json",

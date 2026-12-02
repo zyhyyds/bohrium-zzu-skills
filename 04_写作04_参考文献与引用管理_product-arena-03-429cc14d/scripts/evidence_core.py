@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Shared deterministic helpers for the ten Skill submissions.
-# Python 3 standard library only. v2: adds self-check / comparison / audit artifacts.
+# Python 3 standard library only. Specialised build: citation.
+# This core is tailored to this challenge's domain helpers. v2: adds self-check / comparison / audit artifacts.
 from __future__ import annotations
 import argparse
 import hashlib
@@ -142,6 +143,19 @@ def invariant_report(before, after):
         "strengtheners_added": sorted({x.lower() for x in sa} - {x.lower() for x in sb}),
         "weakeners_removed": sorted({x.lower() for x in wb} - {x.lower() for x in wa}),
     }
+
+
+# --- domain helpers: reference management ---
+DOI_RE = re.compile(r"\b10\.\d{4,9}/[-._;()/:A-Za-z0-9]+")
+YEAR_RE = re.compile(r"\((19|20)\d{2}\)")
+
+def doi_of(s):
+    m = DOI_RE.search(s or "")
+    return m.group(0) if m else ""
+
+def year_of(s):
+    m = YEAR_RE.search(s or "")
+    return m.group(1) if m else ""
 
 
 class ResultBuilder:
@@ -433,6 +447,7 @@ def finalize_with_checks(builder, args, files, skill_id, comparison_axes, extra_
     data = builder.finalize()
     audit = audit_payload(data, builder.checks, builder.contract_keys)
     verification = {
+        "core_build": "citation",
         "skill_id": skill_id,
         "case_id": data.get("case_id", ""),
         "generated_at": data.get("generated_at", ""),

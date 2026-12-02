@@ -3,6 +3,7 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence_core import parse_params
 from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, common_args, load_case, read_text,
                            sha256_file, text_files, write_result)
 
@@ -162,6 +163,10 @@ def main():
                      reason="对照可复现性要素列出未见类别，交作者确认而非推断")
     for q in _follow[:5]:
         b.add_confirm("人工追问：%s" % q)
+    # Challenge-specific domain validation (specialised core build).
+    b.set("domain_check", {"name": "parse_params", "description": "参数提及复核",
+                            "result": parse_params(b.data.get('methods_draft') or '')})
+
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

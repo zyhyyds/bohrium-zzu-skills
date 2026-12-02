@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Shared deterministic helpers for the ten Skill submissions.
-# Python 3 standard library only. v2: adds self-check / comparison / audit artifacts.
+# Python 3 standard library only. Specialised build: pdfparse.
+# This core is tailored to this challenge's domain helpers. v2: adds self-check / comparison / audit artifacts.
 from __future__ import annotations
 import argparse
 import hashlib
@@ -142,6 +143,21 @@ def invariant_report(before, after):
         "strengtheners_added": sorted({x.lower() for x in sa} - {x.lower() for x in sb}),
         "weakeners_removed": sorted({x.lower() for x in wb} - {x.lower() for x in wa}),
     }
+
+
+# --- domain helpers: document layout parsing ---
+HEADING_NUM_RE = re.compile(r"^\s*(?:\d+(?:\.\d+)*|[IVX]+\.)\s+[A-Z\u4e00-\u9fff]")
+FOOTNOTE_MARK_RE = re.compile(r"^[\*\u2020\u2021]{1,3}\s*")
+TABLE_SEP_RE = re.compile(r"^\s*\|?[\s:\-\|]+\|?\s*$")
+
+def is_heading_line(s):
+    return bool(HEADING_NUM_RE.match(s or ""))
+
+def is_footnote_line(s):
+    return bool(FOOTNOTE_MARK_RE.match(s or ""))
+
+def is_table_separator(s):
+    return bool(TABLE_SEP_RE.match(s or ""))
 
 
 class ResultBuilder:
@@ -433,6 +449,7 @@ def finalize_with_checks(builder, args, files, skill_id, comparison_axes, extra_
     data = builder.finalize()
     audit = audit_payload(data, builder.checks, builder.contract_keys)
     verification = {
+        "core_build": "pdfparse",
         "skill_id": skill_id,
         "case_id": data.get("case_id", ""),
         "generated_at": data.get("generated_at", ""),

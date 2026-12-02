@@ -9,6 +9,7 @@ from evidence_core import (autofill_contract, ResultBuilder, common_args, invari
 from evidence_core import finalize_with_checks  # v2 audit gate
 
 SKILL_ID = "writing02-language-polish"
+from evidence_core import repeated_words
 ISSUES = [
     ("wordy", re.compile(r"\bin order to\b|\bdue to the fact that\b|\bfor the purpose of\b", re.I), "改用 to / because / for，减少冗余"),
     ("vague", re.compile(r"\b(very|quite|extremely|really|a lot of)\b", re.I), "替换为可核验的定量或限定表达"),
@@ -217,6 +218,10 @@ def main():
         if w.get("status") == "pending":
             b.add_confirm("人工判断润色候选 [%s] %s：%s" %
                           (w.get("issue_type", ""), w.get("matched", ""), w.get("rule", "")))
+    # Challenge-specific domain validation (specialised core build).
+    b.set("domain_check", {"name": "repeated_words", "description": "润色后重复词扫描",
+                            "result": repeated_words(b.data.get('polished_text') or '')})
+
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

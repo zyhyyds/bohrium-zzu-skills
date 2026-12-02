@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Shared deterministic helpers for the ten Skill submissions.
-# Python 3 standard library only. v2: adds self-check / comparison / audit artifacts.
+# Python 3 standard library only. Specialised build: latex.
+# This core is tailored to this challenge's domain helpers. v2: adds self-check / comparison / audit artifacts.
 from __future__ import annotations
 import argparse
 import hashlib
@@ -142,6 +143,17 @@ def invariant_report(before, after):
         "strengtheners_added": sorted({x.lower() for x in sa} - {x.lower() for x in sb}),
         "weakeners_removed": sorted({x.lower() for x in wb} - {x.lower() for x in wa}),
     }
+
+
+# --- domain helpers: LaTeX diagnostics ---
+TODO_RE = re.compile(r"\\todo\{[^}]*\}|\bTODO\b")
+UNDEF_REF_RE = re.compile(r"\\(?:ref|cite)\{([^}]+)\}")
+
+def todo_spans(s):
+    return [m.group(0) for m in TODO_RE.finditer(s or "")]
+
+def referenced_keys(s):
+    return [m.group(1) for m in UNDEF_REF_RE.finditer(s or "")]
 
 
 class ResultBuilder:
@@ -433,6 +445,7 @@ def finalize_with_checks(builder, args, files, skill_id, comparison_axes, extra_
     data = builder.finalize()
     audit = audit_payload(data, builder.checks, builder.contract_keys)
     verification = {
+        "core_build": "latex",
         "skill_id": skill_id,
         "case_id": data.get("case_id", ""),
         "generated_at": data.get("generated_at", ""),

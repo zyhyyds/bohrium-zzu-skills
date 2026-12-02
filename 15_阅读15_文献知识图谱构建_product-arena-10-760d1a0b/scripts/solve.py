@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from evidence_core import edge_verbs
 from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, common_args, load_case,
                            read_text, sha256_file, text_files, finalize_with_checks)
 
@@ -300,6 +301,10 @@ def main():
                             ", ".join("%s=%d" % (k, v) for k, v in sorted(_typed.items())))
     for c in _conf[:5]:
         b.add_confirm("人工判断跨篇同形实体是否同指：%s" % c.get("surface", ""))
+    # Challenge-specific domain validation (specialised core build).
+    b.set("domain_check", {"name": "edge_verbs", "description": "关系动词复核",
+                            "result": [len(edge_verbs(str(e.get('relation','')))) for e in (b.data.get('edges') or [])[:20]]})
+
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json",
           "| nodes=", len(nodes), "| edges=", len(edges), "| typed=", typed)

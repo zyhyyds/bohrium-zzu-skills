@@ -3,6 +3,7 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence_core import gap_cues
 from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, CITE_RE, common_args, load_case,
                            locate, read_text, sha256_file, text_files, write_result)
 
@@ -207,6 +208,10 @@ def main():
                      reason="按背景/问题/已有工作/方法/贡献组装大纲，附引用便于复核")
     for g in _gaps[:5]:
         b.add_confirm("人工核实空白候选是否由已引文献共同限制推出：%s" % g.get("text", "")[:80])
+    # Challenge-specific domain validation (specialised core build).
+    b.set("domain_check", {"name": "gap_cues", "description": "研究空白线索复核",
+                            "result": gap_cues(' '.join(str(c.get('text','')) for c in (b.data.get('claims') or [])[:20]))})
+
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

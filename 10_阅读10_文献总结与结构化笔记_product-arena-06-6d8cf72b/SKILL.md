@@ -5,90 +5,35 @@ description: 按论文原章节生成字段化、可检索、可回链的文献�
 
 # 阅读10｜文献总结与结构化笔记
 
-## 何时使用
-需要把一篇真实论文变成可继续复用的结构化笔记，而不是通读摘要时使用。可选择章节总结、论文卡片、知识点提取或来源保留之一作为主攻方向。
 
-## 自动产出优先（v4）
-本 Skill 的分工是明确的：
+## Workflow
 
-- **脚本自动完成**：章节切分、五字段初填、卡片锚点、填充统计；
-- **必须由 Agent 完成**：未命中规则的空字段（`status=pending/partial`）必须由 Agent 读原文补写；脚本不推断结论性字段。
+1. 读取 case.json 的 output_contract。
+2. 运行 scripts/solve_standalone.py 按原章节切卡。
+3. 每卡填五字段：研究问题/数据/方法条件/发现/局限。
+4. 卡片状态按真实填充量标 success/partial/pending。
+5. 核验每条笔记的 anchor 能回到原文位置。
+6. 确认 parse.status 与 case_status 分离且 verification 全通过。
 
-脚本产物是**可核验的骨架**，不是最终答案。只跑脚本不回填，等于交付半成品。自动产出的部分如下：
-- 阅读类：块/章节/题注/表格/公式/引用位置直接从真实文件抽取，附页码与 block_id 锚点；
-- 写作类：可安全自动化的改写（冗余表达、术语统一、编号连锁更新）直接落到成品文本；
-- 结构化类：实体、关系、断言、参数、笔记卡片等由脚本按规则抽取并绑定来源。
-Agent 的职责是**核对、修正与回填**：抽查脚本产物与原文是否一致、补齐脚本无法判断的部分（语义、专业译名、作者主张强度、译文）、把不确定项写入 `uncertainty`。
-执行顺序按平台建议的**先落盘、再增量**：
+## Validation
 
-1. 先跑脚本，把可交付的 `result.json` 与配套 json 写入 `/app/output`（此时已可提交）；
-2. 再按缺口清单逐项回填，每完成一批就重跑脚本或 `--validate`，保证磁盘上始终有一份完整结果；
-3. 预算（64 次请求 / 900 秒）不足时**停止回填并保留当前产物**，把未完成项写进 `uncertainty` 与 `needs_human_confirmation`，不要为了做完而导致运行中断或输出为空。
+1. `result.json` 存在且 case_id 与 case.json 一致。
+2. `parse.status` 与 `case_status` 都存在，且状态由校验决定。
+3. output_contract 每个字段在结果根有值，并在 `result` 中镜像一份。
+4. 每条 evidence 带 locator（file/line 或段落）与 quote。
+5. 脚本已回原文逐字核验 quote，未命中项写入 uncertainty。
+6. `verification` 逐条列出 pass/fail，全部为 true 才允许 status=success。
+7. 运行 `python scripts/solve_standalone.py --validate --output /app/output` 复核。
 
-**必须由 Agent 完成的部分仍然要做**，但要按上面的顺序做，而不是一次性做完再落盘。
+## Failure modes
 
-## 硬性规则
-1. 笔记骨架跟论文自身章节与论证顺序，不套通用摘要模板。
-2. 五个字段必填：research_question、data、method_conditions、main_findings、limitations；缺失写 not reported。
-3. 每条关键笔记带锚点：章节、段落、页码或图表位置。
-4. 尤其保留让结论成立的前提条件，不把限定条件丢掉。
-5. 不提交预写笔记。
-
-## 工作流
-1. 运行 `python scripts/solve.py --input /input --output /app/output`，得到按章节切分的 `notes` 骨架。
-2. 逐节读取原文，回填 `summary` 与五个字段；字段内容必须与原文数值、变量、条件一致。
-3. 每条笔记补 `anchor`：优先用原文 JATS 段落 ID 或真实页码；没有就写文件名 + 行号，不自造页码。
-4. 合并重复知识点时保留所有来源锚点，不把不同论文的条件合成一个结论。
-5. 建立 `search_index_hint` 所需的关键词、缩写与同义表述映射。
-6. 用 `needs_human_confirmation` 标记扫描件、图表公式缺失、超长文截断等情况。
-7. 回填 result.json 全部字段与 status。
-
-## 脚本输出
-`notes`：note_id、章节、锚点、原文引文、空字段骨架。`field_dictionary`：字段定义。
-
-## 限制
-
-五字段（研究问题/数据/方法条件/主要发现/局限）按关键词句命中填充，**未命中即留空**并标 `pending`/`partial`，不推断结论性内容。章节切分依赖标题样式，无标题的连续长文可能被并入一张卡。机器可判定的只有字段是否命中；字段内容是否成立需人工确认。
-
-## 失败处理
-- 无章节标题：按段落聚类并在 uncertainty 说明切分依据。
-- 双栏错序：先按版面顺序修复再抽笔记，锚点指向修复后的块。
-- 非中文论文：保留原文术语并给译名，译名进人工确认。
-
-## 触发边界
-- 触发：输入目录存在真实科研材料（论文文本、PDF、稿件、文献库、配置/日志或 LaTeX 工程），且任务要求产出本次运行的结构化结果并能回到原文/源码定位。
-- 不触发：只需一句话概括、不要求结构化字段与来源回链时不触发；不套通用摘要模板替代论文自身结构。
-- 触发后先运行脚本建立锚点与候选清单，再由 Agent 读取真实材料逐条核对与回填；不得跳过后一步直接交付脚本骨架。
-
-## 增益证据与自检闸门
-1. 脚本会在输出目录同时生成 `result.json`、`verification.json`、`comparison.json`、`audit.json`、`run.log`、`change_log.md`。
-2. 检查 `audit.json`：`passed=false` 时禁止把 `result.json` 的 `status` 写成 `success`；先修复或写入 `uncertainty`，再重跑脚本。
-3. 打开 `comparison.json`：脚本已自动从本次真实检查项与结果字段生成各维度的 `skill_evidence` 初稿（标记为 auto_draft）。逐项确认或补充，让它准确指向 `result.json` 的具体字段或 `evidence[].locator`；确认后把 `status` 改为 confirmed。脚本无法观测的维度（如耗时）标记为 not_observable，需人工补充或保留 not observed，不得编造。对照维度：章节骨架对齐度、五字段完整率、论断/数值准确率、锚点可回查率、笔记可检索性、单篇整理耗时。
-4. `baseline_observation` 保持 `not observed`，除非本次输入中确实包含基础 Agent 的可观察结果；平台会独立运行基础 Agent 对照，不得编造对照数值或分数。
-5. 在 `change_log.md` 中说明本次相对"直接按题目自由发挥"多做了哪些可核验动作（锚点、守恒检查、编号同步、追问清单等）。
-6. 回填完成后运行 `python scripts/solve.py --validate --output /app/output`。它会重审 `result.json` 与 `comparison.json`，更新 `audit.json` 和 `validation_report.json`；只有 `passed=true` 且 `status` 与审计结论一致时才算完成。
-
-
-## 交付清单（对应评分点）
-- 任务完成度：题目要求的全部动作与全部输入文件都已处理，输出不是候选骨架。
-- 结果正确性：数字、单位、引用/图表编号、限定强度、主体关系方向逐项核对通过。
-- 结果完整性：output_contract 全部字段保留；缺失项写 not reported 而不是留空或臆造。
-- 结果可核验性：每条关键结论有 `evidence[].locator`，可回到文件/行号/段落/块 ID。
-- 增益可验证性：`verification.json` 已通过，`comparison.json` 已用本次真实证据回填。
-- 可靠体验：异常情形已在 `uncertainty` / `needs_human_confirmation` 中分类说明。
-
-## 交付检查
-- [ ] 笔记骨架与论文章节对齐
-- [ ] 每条关键笔记可回到原文
-- [ ] 局限字段不是套话，指向具体条件
-
-## 异常处理矩阵
-
-| 情况 | 处置 | 输出的 status |
+| 症状 | 动作 | case_status |
 |---|---|---|
-| 输入目录为空 / 找不到材料 | 不编造内容，输出空结果并说明缺失项 | `unknown` |
-| 文件编码异常（GBK/GB18030/乱码） | 多编码探测后读取；仍失败则记录文件名与失败原因 | `partial` |
-| PDF 无文字层 / 扫描件 | 明确标注需 OCR，不把空文本当解析结果 | `partial` |
-| 加密或权限受限文件 | 不做解密尝试，说明无法读取的具体原因 | `refuse` |
-| 材料超长 / 超出预算 | 先落盘已完成部分，标注截断位置 | `partial` |
-| 重复运行 | 覆盖同名产物，结果确定可复现 | 同上次 |
+| 输入为空 / 无文字层 | parse.status=failed，输出空结构并说明缺失 | `failed` |
+| 合同字段无法填出 | 写 not reported 或 missing_information，case_status=blocked | `partial` |
+| evidence 逐字回查未命中 | 列出 block_id，写入 uncertainty，不删原文 | `partial` |
+| 字段内部冲突（编号/别名/术语） | 列出冲突条目，不自动选一个 | `partial` |
+
+## Budget
+
+单题预算 64 次模型请求 / 900 秒 / 单响应 16384 tokens。先运行脚本落盘可交付结果，再按缺口清单增量改进；预算不足时保留当前产物并写 uncertainty。

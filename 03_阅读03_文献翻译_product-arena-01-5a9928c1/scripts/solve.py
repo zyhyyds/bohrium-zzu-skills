@@ -4,6 +4,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence_core import has_cjk
 from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, CITE_RE, common_args, find_key, invariant_report,
                            load_case, locate, read_text, sha256_file, text_files, write_result)
 
@@ -185,6 +186,10 @@ def main():
     if _pend:
         b.add_confirm("逐段复核待定译文（%d 段：%s）与术语一致性；核对后把 status 改为 success。"
                       % (len(_pend), "、".join(_pend[:8])))
+    # Challenge-specific domain validation (specialised core build).
+    b.set("domain_check", {"name": "has_cjk", "description": "段落语言识别",
+                            "result": [has_cjk(s.get('source','')) for s in (b.data.get('segments') or [])[:20]]})
+
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Shared deterministic helpers for the ten Skill submissions.
-# Python 3 standard library only. v2: adds self-check / comparison / audit artifacts.
+# Python 3 standard library only. Specialised build: methods.
+# This core is tailored to this challenge's domain helpers. v2: adds self-check / comparison / audit artifacts.
 from __future__ import annotations
 import argparse
 import hashlib
@@ -142,6 +143,18 @@ def invariant_report(before, after):
         "strengtheners_added": sorted({x.lower() for x in sa} - {x.lower() for x in sb}),
         "weakeners_removed": sorted({x.lower() for x in wb} - {x.lower() for x in wa}),
     }
+
+
+# --- domain helpers: methods / experiments ---
+PARAM_RE = re.compile(r"\b(learning rate|batch size|epochs?|seed|lr|bsz)\b\s*[:=]?\s*([\d.]+)", re.I)
+SEED_RE = re.compile(r"\bseed\b\s*[:=]?\s*(\d+)", re.I)
+
+def parse_params(s):
+    return [(m.group(1), m.group(2)) for m in PARAM_RE.finditer(s or "")]
+
+def parse_seed(s):
+    m = SEED_RE.search(s or "")
+    return m.group(1) if m else None
 
 
 class ResultBuilder:
@@ -433,6 +446,7 @@ def finalize_with_checks(builder, args, files, skill_id, comparison_axes, extra_
     data = builder.finalize()
     audit = audit_payload(data, builder.checks, builder.contract_keys)
     verification = {
+        "core_build": "methods",
         "skill_id": skill_id,
         "case_id": data.get("case_id", ""),
         "generated_at": data.get("generated_at", ""),

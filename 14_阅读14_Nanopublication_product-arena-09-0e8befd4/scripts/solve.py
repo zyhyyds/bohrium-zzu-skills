@@ -3,6 +3,7 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence_core import claim_verbs
 from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, common_args, load_case, locate, read_text,
                            sha256_file, text_files, write_result)
 
@@ -195,6 +196,10 @@ def main():
         "quality_rules": b.data.get("quality_rules") or [],
     })
     finalize_honest_success(b, ["assertions", "export_schema"])
+    # Challenge-specific domain validation (specialised core build).
+    b.set("domain_check", {"name": "claim_verbs", "description": "断言动词复核",
+                            "result": [len(claim_verbs(a.get('text',''))) for a in (b.data.get('assertions') or [])[:20]]})
+
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

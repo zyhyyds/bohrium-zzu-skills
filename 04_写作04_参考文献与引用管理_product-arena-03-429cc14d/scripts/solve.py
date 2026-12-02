@@ -3,6 +3,7 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence_core import year_of
 from evidence_core import (finalize_honest_success, autofill_contract, ResultBuilder, common_args, load_case, read_text,
                            sha256_file, text_files, write_result)
 
@@ -170,6 +171,10 @@ def main():
         "missing_entries": missing,
     })
     finalize_honest_success(b, ["references", "citation_points"])
+    # Challenge-specific domain validation (specialised core build).
+    b.set("domain_check", {"name": "year_of", "description": "文献年份提取复核",
+                            "result": [year_of(str(r)) for r in (b.data.get('references') or [])[:20]]})
+
     finalize_with_checks(b, args, files, SKILL_ID, AXES)
     print("wrote", Path(args.output) / "result.json")
 

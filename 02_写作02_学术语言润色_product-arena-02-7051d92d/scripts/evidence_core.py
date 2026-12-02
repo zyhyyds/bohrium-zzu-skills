@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Shared deterministic helpers for the ten Skill submissions.
-# Python 3 standard library only. v2: adds self-check / comparison / audit artifacts.
+# Python 3 standard library only. Specialised build: polish.
+# This core is tailored to this challenge's domain helpers. v2: adds self-check / comparison / audit artifacts.
 from __future__ import annotations
 import argparse
 import hashlib
@@ -142,6 +143,17 @@ def invariant_report(before, after):
         "strengtheners_added": sorted({x.lower() for x in sa} - {x.lower() for x in sb}),
         "weakeners_removed": sorted({x.lower() for x in wb} - {x.lower() for x in wa}),
     }
+
+
+# --- domain helpers: language editing ---
+DUP_WORD_RE = re.compile(r"\b(\w+)\s+\1\b", re.I)
+LONG_SENT_RE = re.compile(r"[^.!?]{120,}[.!?]")
+
+def repeated_words(s):
+    return [m.group(1) for m in DUP_WORD_RE.finditer(s or "")]
+
+def long_sentence_count(s):
+    return len(LONG_SENT_RE.findall(s or ""))
 
 
 class ResultBuilder:
@@ -433,6 +445,7 @@ def finalize_with_checks(builder, args, files, skill_id, comparison_axes, extra_
     data = builder.finalize()
     audit = audit_payload(data, builder.checks, builder.contract_keys)
     verification = {
+        "core_build": "polish",
         "skill_id": skill_id,
         "case_id": data.get("case_id", ""),
         "generated_at": data.get("generated_at", ""),
