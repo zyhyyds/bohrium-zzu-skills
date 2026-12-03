@@ -1,17 +1,17 @@
 == run start ==
-ran_at=2026-12-03T18:40:49
+ran_at=2026-12-03T19:09:44
 python=3.11.2 platform=Windows-10-10.0.26300-SP0
 case=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\input\case.json
 material=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\input\manuscript.md
 output_contract=["polished_text", "changes"]
 material_chars=421
-solver ok: parse.status=ok case_status=complete
+solver ok: parse.status=success case_status=complete
 baseline ok: paragraphs=1
-compare={"contract_fill": {"skill": {"present": 2, "non_empty": 2, "total": 2}, "baseline": {"present": 0, "non_empty": 0, "total": 2}}, "evidence_items": {"skill": 5, "baseline": 0}, "structure": {"skill": {"sections": 0, "tables": 0, "table_rows": 0}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.089, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
-wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\execution\results\result.json (9298 bytes)
+compare={"contract_fill": {"skill": {"present": 2, "non_empty": 2, "total": 2}, "baseline": {"present": 0, "non_empty": 0, "total": 2}}, "evidence_items": {"skill": 5, "baseline": 0}, "structure": {"skill": {"sections": 0, "tables": 0, "table_rows": 0}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.12, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\execution\results\result.json (9243 bytes)
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\execution\results\baseline.json (1100 bytes)
-wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\execution\results\compare.json (634 bytes)
-wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\output\result.json (9298 bytes)
-wall_time_s=0.235
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\execution\results\compare.json (633 bytes)
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\02_写作02_学术语言润色_product-arena-02-7051d92d\output\result.json (9243 bytes)
+wall_time_s=0.311
 exit_code=0
 == run end ==

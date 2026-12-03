@@ -1,17 +1,18 @@
 == run start ==
-ran_at=2026-12-03T18:40:59
+ran_at=2026-12-03T19:09:49
 python=3.11.2 platform=Windows-10-10.0.26300-SP0
 case=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\input\case.json
-material=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\input\paper_b.md
+material=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\input\paper_a.md
 output_contract=["nodes", "edges", "queries", "cross_source_conflicts"]
-material_chars=431
-solver ok: parse.status=ok case_status=incomplete
-baseline ok: paragraphs=1
-compare={"contract_fill": {"skill": {"present": 4, "non_empty": 3, "total": 4}, "baseline": {"present": 0, "non_empty": 0, "total": 4}}, "evidence_items": {"skill": 14, "baseline": 0}, "structure": {"skill": {"sections": 0, "tables": 0, "table_rows": 0}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.087, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
-wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\execution\results\result.json (27660 bytes)
-wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\execution\results\baseline.json (1120 bytes)
+material_extra_files=1 (merged for quote verification)
+material_chars=1430
+solver ok: parse.status=success case_status=complete
+baseline ok: paragraphs=8
+compare={"contract_fill": {"skill": {"present": 4, "non_empty": 4, "total": 4}, "baseline": {"present": 0, "non_empty": 0, "total": 4}}, "evidence_items": {"skill": 37, "baseline": 0}, "structure": {"skill": {"sections": 0, "tables": 0, "table_rows": 0}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.104, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\execution\results\result.json (61976 bytes)
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\execution\results\baseline.json (3187 bytes)
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\execution\results\compare.json (635 bytes)
-wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\output\result.json (27660 bytes)
-wall_time_s=0.240
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\output\result.json (61976 bytes)
+wall_time_s=0.246
 exit_code=0
 == run end ==

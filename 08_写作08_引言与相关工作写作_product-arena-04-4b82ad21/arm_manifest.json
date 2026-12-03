@@ -23,14 +23,13 @@
   "estimated_runtime_minutes": 0.2
  },
  "execution": {
-  "ran_at": "2026-12-03T18:40:53",
+  "ran_at": "2026-12-03T19:08:57",
   "ran_by": "agent:workbuddy",
-  "wall_time_s": 0.221,
+  "wall_time_s": 0.412,
   "exit_code": 0,
   "log_path": "execution/run.log",
   "artifacts": [
-   "execution/results/result.json",
-   "execution/results/baseline.json",
+   "execution/run.log",
    "execution/results/compare.json"
   ]
  },
@@ -40,13 +39,9 @@
  "expected_outputs": [
   {
    "id": "result",
-   "path": "execution/results/result.json",
-   "produced_by": "src/reproduce.py"
-  },
-  {
-   "id": "baseline",
-   "path": "execution/results/baseline.json",
-   "produced_by": "src/reproduce.py"
+   "path": "<runtime>/result.json",
+   "produced_by": "src/reproduce.py",
+   "note": "generated at run time, not shipped"
   },
   {
    "id": "compare",

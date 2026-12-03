@@ -3,7 +3,7 @@
   {
    "metric": "contract_fill",
    "target": "output_contract 全部字段均给出",
-   "actual_value": 2,
+   "actual_value": 3,
    "reference_value": 0,
    "tolerance": "0 字段缺失；空数组表示已检查未发现，计为已给出",
    "score": 1.0,
@@ -14,7 +14,7 @@
   {
    "metric": "evidence_items",
    "target": "每条关键结论具备 locator 与 quote",
-   "actual_value": 1,
+   "actual_value": 8,
    "reference_value": 0,
    "tolerance": "0 条无锚点证据",
    "score": 1.0,
@@ -58,7 +58,7 @@
   {
    "metric": "runtime_s",
    "target": "效率不劣于 baseline 一个数量级",
-   "actual_value": 0.121,
+   "actual_value": 0.466,
    "reference_value": 0.0,
    "tolerance": "<= 10x baseline",
    "score": 1.0,
@@ -108,9 +108,9 @@
  "sensitivity": [
   {
    "param": "material_chars",
-   "range": "0 - 1521",
+   "range": "0 - 1579",
    "outcome_metric": "evidence_items",
-   "outcome_range": "0 - 1",
+   "outcome_range": "0 - 8",
    "evidence_trace": "execution/run.log"
   }
  ],

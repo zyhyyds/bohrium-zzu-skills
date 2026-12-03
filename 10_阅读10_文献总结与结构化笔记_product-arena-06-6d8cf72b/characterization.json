@@ -58,7 +58,7 @@
   {
    "metric": "runtime_s",
    "target": "效率不劣于 baseline 一个数量级",
-   "actual_value": 0.085,
+   "actual_value": 0.109,
    "reference_value": 0.0,
    "tolerance": "<= 10x baseline",
    "score": 1.0,

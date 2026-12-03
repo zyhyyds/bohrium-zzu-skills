@@ -31,7 +31,7 @@
   "skill": 1.0
  },
  "runtime_s": {
-  "skill": 0.085,
+  "skill": 0.089,
   "baseline": 0.0
  },
  "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"

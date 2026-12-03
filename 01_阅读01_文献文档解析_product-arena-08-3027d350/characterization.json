@@ -58,10 +58,10 @@
   {
    "metric": "runtime_s",
    "target": "效率不劣于 baseline 一个数量级",
-   "actual_value": 0.88,
+   "actual_value": 1.694,
    "reference_value": 0.0,
    "tolerance": "<= 10x baseline",
-   "score": 1.0,
+   "score": 0.5,
    "verifier_script": "src/metrics.py",
    "evidence_artifact": "execution/run.log",
    "explanation": "两条件在同一进程内先后计时，口径一致。"
@@ -114,7 +114,7 @@
  "sensitivity": [
   {
    "param": "material_chars",
-   "range": "0 - 1512",
+   "range": "0 - 1518",
    "outcome_metric": "evidence_items",
    "outcome_range": "0 - 40",
    "evidence_trace": "execution/run.log"

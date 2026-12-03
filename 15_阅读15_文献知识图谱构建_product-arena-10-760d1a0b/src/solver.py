@@ -45,7 +45,14 @@ def solve(case, material_text=None, material_path=None):
         with open(os.path.join(indir, "case.json"), "w", encoding="utf-8") as fh:
             json.dump(case, fh, ensure_ascii=False)
         if material_path and os.path.exists(material_path):
-            shutil.copy2(material_path, os.path.join(indir, os.path.basename(material_path)))
+            # 材料可能不止一个文件（如 main.tex + refs.bib）：整目录带入，
+            # 但排除契约与任务说明，避免 solver 把它们当正文材料。
+            src_dir = os.path.dirname(os.path.abspath(material_path))
+            skip = {"case.json", "task.md"}
+            for name in sorted(os.listdir(src_dir)):
+                fp = os.path.join(src_dir, name)
+                if os.path.isfile(fp) and name not in skip:
+                    shutil.copy2(fp, os.path.join(indir, name))
         elif material_text:
             with open(os.path.join(indir, "material.txt"), "w", encoding="utf-8") as fh:
                 fh.write(material_text)
@@ -76,5 +83,29 @@ def solve(case, material_text=None, material_path=None):
     r.setdefault("case_id", case_id)
     for f in CONTRACT_FIELDS:
         r.setdefault(f, {})
+    # 状态归一化：各题历史实现分别用 ok/complete/done，统一到 success，避免同一评分器下语义漂移
+    parse = r.get("parse")
+    if isinstance(parse, dict):
+        pst = str(parse.get("status", "")).lower()
+        if pst in ("ok", "complete", "done", "passed"):
+            parse["status"] = "success"
+        elif pst in ("error", "exception"):
+            parse["status"] = "failed"
     r["result"] = dict((k, r.get(k)) for k in CONTRACT_FIELDS)
-    return r
+    # 路径归一化：把本次运行的临时目录绝对路径抹掉，改为相对的 input/xxx。
+    # 否则同一输入两次运行会因临时目录不同而产出不同结果，且产物会带本地路径痕迹。
+    return _relativize(r, td)
+
+
+def _relativize(obj, td):
+    """递归把字符串里的临时目录前缀替换为相对形式。"""
+    if isinstance(obj, dict):
+        return dict((k, _relativize(v, td)) for k, v in obj.items())
+    if isinstance(obj, list):
+        return [_relativize(v, td) for v in obj]
+    if isinstance(obj, str):
+        if td and td in obj:
+            s = obj.replace(td + os.sep, "").replace(td + "/", "").replace(td, ".")
+            return s.replace(chr(92), "/")
+        return obj
+    return obj

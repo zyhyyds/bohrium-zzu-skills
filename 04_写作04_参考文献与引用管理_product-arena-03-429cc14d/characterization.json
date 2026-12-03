@@ -58,7 +58,7 @@
   {
    "metric": "runtime_s",
    "target": "效率不劣于 baseline 一个数量级",
-   "actual_value": 0.078,
+   "actual_value": 0.104,
    "reference_value": 0.0,
    "tolerance": "<= 10x baseline",
    "score": 1.0,
@@ -108,7 +108,7 @@
  "sensitivity": [
   {
    "param": "material_chars",
-   "range": "0 - 1524",
+   "range": "0 - 1529",
    "outcome_metric": "evidence_items",
    "outcome_range": "0 - 5",
    "evidence_trace": "execution/run.log"

@@ -67,8 +67,29 @@ def main():
     log("output_contract=" + json.dumps(fields, ensure_ascii=False))
 
     text = _read_material(a.material) if a.material else ""
+    # 材料目录里可能不止一个正文文件（如 paper_a+paper_b、main.tex+refs.bib）。
+    # quote 回源校验必须覆盖全部材料，否则第二个文件的引用会被误判为"未命中"。
+    if a.material and os.path.exists(a.material):
+        mdir = os.path.dirname(os.path.abspath(a.material))
+        main_abs = os.path.abspath(a.material)
+        extra = 0
+        for name in sorted(os.listdir(mdir)):
+            fp = os.path.join(mdir, name)
+            if name in ("case.json", "task.md") or not os.path.isfile(fp):
+                continue
+            if os.path.abspath(fp) == main_abs:
+                continue
+            t = _read_material(fp)
+            if t:
+                text += "\n" + t
+                extra += 1
+        if extra:
+            log("material_extra_files=" + str(extra) + " (merged for quote verification)")
+    material_missing = False
     if a.material and not text:
-        log("WARN: material produced no text layer (possible scan or encrypted PDF)")
+        log("ERROR: material produced no text layer or path is unreadable: " + os.path.abspath(a.material))
+        log("       (possible scan/encrypted PDF, non-existent path, or binary format)")
+        material_missing = True
     log("material_chars=" + str(len(text)))
 
     rc = 0
@@ -79,6 +100,11 @@ def main():
         t_skill = time.time() - t0
         log("solver ok: parse.status=" + str((skill.get("parse") or {}).get("status"))
             + " case_status=" + str(skill.get("case_status")))
+        if (skill.get("parse") or {}).get("status") == "failed":
+            log("WARN: solver reported parse.status=failed; result is diagnostic only")
+            rc = 1
+        if material_missing:
+            rc = 1
     except Exception:
         t_skill = 0.0
         skill = {"case_id": case.get("case_id"), "parse": {"status": "failed"}, "case_status": "failed"}
