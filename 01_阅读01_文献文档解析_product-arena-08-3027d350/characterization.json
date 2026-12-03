@@ -58,12 +58,12 @@
   {
    "metric": "runtime_s",
    "target": "效率不劣于 baseline 一个数量级",
-   "actual_value": 1.694,
-   "reference_value": 0.0,
+   "actual_value": 2.324,
+   "reference_value": 0.001,
    "tolerance": "<= 10x baseline",
    "score": 0.5,
    "verifier_script": "src/metrics.py",
-   "evidence_artifact": "execution/run.log",
+   "evidence_artifact": "execution/run.txt",
    "explanation": "两条件在同一进程内先后计时，口径一致。"
   }
  ],
@@ -90,34 +90,34 @@
    "condition": "无文字层 / 扫描件",
    "symptom": "parse.status=failed，写明缺 OCR 层，输出空 blocks 并保留页码范围",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   },
   {
    "condition": "加密或权限受限 PDF",
    "symptom": "记录加密标志，尝试空密码解密，失败则 failed 并给出文件指纹",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   },
   {
    "condition": "字体映射缺失导致乱码",
    "symptom": "保留原始码位并标 replacement=True，不猜字符",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   },
   {
    "condition": "合同字段无法填出",
    "symptom": "写 not_reported 并说明缺哪类版式，case_status=partial",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   }
  ],
  "sensitivity": [
   {
    "param": "material_chars",
-   "range": "0 - 1518",
+   "range": "0 - 1520",
    "outcome_metric": "evidence_items",
    "outcome_range": "0 - 40",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   }
  ],
  "note": "本文件所有 actual_value 来自本地真实运行产物；reference_value 为 baseline 对照条件实测值，不是论文报告值，因为本题是文献处理任务而非论文复现。平台正式案例由组织方提供，本文件不冒充其结果。"

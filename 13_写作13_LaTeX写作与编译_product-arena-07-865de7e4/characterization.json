@@ -58,12 +58,12 @@
   {
    "metric": "runtime_s",
    "target": "效率不劣于 baseline 一个数量级",
-   "actual_value": 0.466,
+   "actual_value": 0.309,
    "reference_value": 0.0,
    "tolerance": "<= 10x baseline",
    "score": 1.0,
    "verifier_script": "src/metrics.py",
-   "evidence_artifact": "execution/run.log",
+   "evidence_artifact": "execution/run.txt",
    "explanation": "两条件在同一进程内先后计时，口径一致。"
   }
  ],
@@ -90,19 +90,19 @@
    "condition": "文件编码非 UTF-8",
    "symptom": "按 latin-1 回退读取并标 encoding_guess，不静默替换字符",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   },
   {
    "condition": "缺 .bib 或图片",
    "symptom": "登记 missing_asset，继续完成其余诊断",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   },
   {
    "condition": "环境栈不平衡",
    "symptom": "定位到最内层未闭合处，给出建议闭合位置",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   }
  ],
  "sensitivity": [
@@ -111,7 +111,7 @@
    "range": "0 - 1579",
    "outcome_metric": "evidence_items",
    "outcome_range": "0 - 8",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   }
  ],
  "note": "本文件所有 actual_value 来自本地真实运行产物；reference_value 为 baseline 对照条件实测值，不是论文报告值，因为本题是文献处理任务而非论文复现。平台正式案例由组织方提供，本文件不冒充其结果。"

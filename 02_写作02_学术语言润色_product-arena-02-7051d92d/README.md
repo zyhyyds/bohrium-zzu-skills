@@ -17,7 +17,7 @@ writing02/
 │   ├── metrics.py            客观指标（两条件同口径）
 │   └── reproduce.py          统一入口，一次跑出全部产物
 ├── execution/
-│   ├── run.log               真实运行日志（非空）
+│   ├── run.txt               真实运行日志（非空）
 │   └── results/              result.json / baseline.json / compare.json
 ├── docs/                     METHOD / BASELINE / ROBUSTNESS / REUSE
 ├── examples/                 最小输入与示意输出（标注为示例）

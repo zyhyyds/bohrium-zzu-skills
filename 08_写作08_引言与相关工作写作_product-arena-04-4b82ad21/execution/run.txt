@@ -1,5 +1,5 @@
 == run start ==
-ran_at=2026-12-03T19:09:46
+ran_at=2026-12-03T21:14:12
 python=3.11.2 platform=Windows-10-10.0.26300-SP0
 case=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\08_写作08_引言与相关工作写作_product-arena-04-4b82ad21\input\case.json
 material=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\08_写作08_引言与相关工作写作_product-arena-04-4b82ad21\input\draft.md
@@ -7,11 +7,11 @@ output_contract=["claims", "gaps", "contributions", "related_work_groups"]
 material_chars=431
 solver ok: parse.status=success case_status={'status': 'complete', 'required_fields': ['claims', 'gaps', 'contributions', 'related_work_groups'], 'filled_fields': ['claims', 'gaps', 'contributions', 'related_work_groups'], 'missing_fields': []}
 baseline ok: paragraphs=1
-compare={"contract_fill": {"skill": {"present": 4, "non_empty": 4, "total": 4}, "baseline": {"present": 0, "non_empty": 0, "total": 4}}, "evidence_items": {"skill": 10, "baseline": 0}, "structure": {"skill": {"sections": 0, "tables": 0, "table_rows": 0}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.088, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
+compare={"contract_fill": {"skill": {"present": 4, "non_empty": 4, "total": 4}, "baseline": {"present": 0, "non_empty": 0, "total": 4}}, "evidence_items": {"skill": 10, "baseline": 0}, "structure": {"skill": {"sections": 0, "tables": 0, "table_rows": 0}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.247, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\08_写作08_引言与相关工作写作_product-arena-04-4b82ad21\execution\results\result.json (25074 bytes)
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\08_写作08_引言与相关工作写作_product-arena-04-4b82ad21\execution\results\baseline.json (1120 bytes)
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\08_写作08_引言与相关工作写作_product-arena-04-4b82ad21\execution\results\compare.json (635 bytes)
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\08_写作08_引言与相关工作写作_product-arena-04-4b82ad21\output\result.json (25074 bytes)
-wall_time_s=0.241
+wall_time_s=0.831
 exit_code=0
 == run end ==

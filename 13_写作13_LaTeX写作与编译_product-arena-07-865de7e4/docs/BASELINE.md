@@ -23,7 +23,7 @@
 
 ## 实测结果
 
-真实数值见 `execution/results/compare.json` 与 `execution/run.log`，本文件不复制数字以免与运行记录不一致。
+真实数值见 `execution/results/compare.json` 与 `execution/run.txt`，本文件不复制数字以免与运行记录不一致。
 
 ## 可验证性
 

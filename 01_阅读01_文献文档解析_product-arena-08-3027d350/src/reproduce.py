@@ -5,7 +5,7 @@
   python src/reproduce.py --input input/case.json [--material input/paper.pdf] [--workdir .] [--output output]
 
 产出（相对 --workdir）：
-  execution/run.log                 真实运行日志（非空）
+  execution/run.txt                 真实运行日志（非空）
   execution/results/result.json     正式输出（含全部 output_contract 字段与 case_id）
   execution/results/baseline.json   baseline 条件输出
   execution/results/compare.json    客观指标对照
@@ -48,7 +48,7 @@ def main():
     wd = os.path.abspath(a.workdir)
     res_dir = os.path.join(wd, "execution", "results")
     os.makedirs(res_dir, exist_ok=True)
-    log_path = os.path.join(wd, "execution", "run.log")
+    log_path = os.path.join(wd, "execution", "run.txt")
     lines = []
 
     def log(msg):

@@ -58,12 +58,12 @@
   {
    "metric": "runtime_s",
    "target": "效率不劣于 baseline 一个数量级",
-   "actual_value": 0.163,
+   "actual_value": 0.247,
    "reference_value": 0.0,
    "tolerance": "<= 10x baseline",
    "score": 1.0,
    "verifier_script": "src/metrics.py",
-   "evidence_artifact": "execution/run.log",
+   "evidence_artifact": "execution/run.txt",
    "explanation": "两条件在同一进程内先后计时，口径一致。"
   }
  ],
@@ -90,19 +90,19 @@
    "condition": "材料不足支撑贡献",
    "symptom": "减少 contribution 条数并标 unsupported，不编来源",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   },
   {
    "condition": "论断与来源矛盾",
    "symptom": "登记 conflict，保留双方原话，不自动裁决",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   },
   {
    "condition": "相关工作无法分组",
    "symptom": "退化为单组并在 gaps 里说明分类依据不足",
    "evidence_artifact": "docs/ROBUSTNESS.md",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   }
  ],
  "sensitivity": [
@@ -111,7 +111,7 @@
    "range": "0 - 1721",
    "outcome_metric": "evidence_items",
    "outcome_range": "0 - 10",
-   "evidence_trace": "execution/run.log"
+   "evidence_trace": "execution/run.txt"
   }
  ],
  "note": "本文件所有 actual_value 来自本地真实运行产物；reference_value 为 baseline 对照条件实测值，不是论文报告值，因为本题是文献处理任务而非论文复现。平台正式案例由组织方提供，本文件不冒充其结果。"

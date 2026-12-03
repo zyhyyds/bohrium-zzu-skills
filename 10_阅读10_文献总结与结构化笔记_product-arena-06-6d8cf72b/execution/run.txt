@@ -1,5 +1,5 @@
 == run start ==
-ran_at=2026-12-03T19:09:47
+ran_at=2026-12-03T21:14:20
 python=3.11.2 platform=Windows-10-10.0.26300-SP0
 case=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\10_阅读10_文献总结与结构化笔记_product-arena-06-6d8cf72b\input\case.json
 material=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\10_阅读10_文献总结与结构化笔记_product-arena-06-6d8cf72b\input\paper.md
@@ -7,11 +7,11 @@ output_contract=["notes", "field_dictionary"]
 material_chars=998
 solver ok: parse.status=success case_status={'status': 'complete', 'required_fields': ['notes', 'field_dictionary'], 'filled_fields': ['notes', 'field_dictionary'], 'missing_fields': []}
 baseline ok: paragraphs=7
-compare={"contract_fill": {"skill": {"present": 2, "non_empty": 2, "total": 2}, "baseline": {"present": 0, "non_empty": 0, "total": 2}}, "evidence_items": {"skill": 24, "baseline": 0}, "structure": {"skill": {"sections": 0, "tables": 0, "table_rows": 0}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.089, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
+compare={"contract_fill": {"skill": {"present": 2, "non_empty": 2, "total": 2}, "baseline": {"present": 0, "non_empty": 0, "total": 2}}, "evidence_items": {"skill": 24, "baseline": 0}, "structure": {"skill": {"sections": 0, "tables": 0, "table_rows": 0}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.23, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\10_阅读10_文献总结与结构化笔记_product-arena-06-6d8cf72b\execution\results\result.json (46110 bytes)
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\10_阅读10_文献总结与结构化笔记_product-arena-06-6d8cf72b\execution\results\baseline.json (2308 bytes)
-wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\10_阅读10_文献总结与结构化笔记_product-arena-06-6d8cf72b\execution\results\compare.json (635 bytes)
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\10_阅读10_文献总结与结构化笔记_product-arena-06-6d8cf72b\execution\results\compare.json (634 bytes)
 wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\10_阅读10_文献总结与结构化笔记_product-arena-06-6d8cf72b\output\result.json (46110 bytes)
-wall_time_s=0.236
+wall_time_s=0.671
 exit_code=0
 == run end ==
