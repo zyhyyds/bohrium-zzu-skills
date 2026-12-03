@@ -1,72 +1,44 @@
-# 文献翻译
+# 阅读03｜文献翻译
 
-把文献段落切成语义完整的翻译单元，用 token 锚点保证段落对齐与术语一致，逐段给出原文定位。
+## 用途
 
-## 目录
+把科研论文的正文按段切分、建立术语表，并产出逐段对齐的译文与守恒核对记录，供 Agent 或译者复核。
 
-```
-reading03/
-├── SKILL.md                  Skill 本体（触发条件、流程、评分维度对照）
-├── README.md                 本文件
-├── arm_manifest.json         ARM v1.1 清单：入口、环境、运行证据
-├── characterization.json     表征：量化偏差、适用包络、失效模式、敏感度
-├── src/
-│   ├── solver.py             求解器适配层（统一函数接口与异常边界）
-│   ├── legacy_solver.py      提取实现本体
-│   ├── baseline.py           baseline 条件（朴素对照）
-│   ├── metrics.py            客观指标（两条件同口径）
-│   └── reproduce.py          统一入口，一次跑出全部产物
-├── execution/
-│   ├── run.txt               真实运行日志（非空）
-│   └── results/              result.json / baseline.json / compare.json
-├── docs/                     METHOD / BASELINE / ROBUSTNESS / REUSE
-├── examples/                 最小输入与示意输出（标注为示例）
-└── templates/                可直接套用的输出骨架
-```
+## 评分维度对照与证据索引
 
-## 依赖
-
-- Python 3.9+
-- `pypdf`（仅处理 PDF 时需要）：`pip install pypdf`
-- 其余全部使用标准库，无网络依赖
-
-## 调用
-
-```bash
-# 一次跑出 skill、baseline、指标对照与运行日志
-python src/reproduce.py --input input/case.json --material input/paper.pdf --workdir . --output output
-```
-
-只调用求解器：
-
-```python
-import sys; sys.path.insert(0, "src")
-import solver
-result = solver.solve(case, material_path="input/paper.pdf")
-```
-
-## 输出
-
-`execution/results/result.json` 的关键字段：
-
-| 字段 | 含义 |
+| 评分维度 | 本作品的对应证据 |
 |---|---|
-| `case_id` | 与输入一致 |
-| `glossary` … | output_contract 全部字段，根级平铺 |
-| `result` | 上述字段的镜像，兼容按 `result.xxx` 取值的评测器 |
-| `parse.status` | `success` / `partial` / `failed` |
-| `case_status` | 契约完成度，与 `parse.status` 独立判定 |
-| `evidence` | 每条带 `locator` 与 `quote` |
-| `uncertainty` | 无法判断、未命中、冲突项 |
+| 实际效果（完成度 / 正确性 / 完整性 / 可核验性） | `segments` 与 `translated_segments` 逐段对齐；`glossary` 统一译名；每条段落带位置锚点 |
+| 使用增益（质量 / 效率 / 可验证性） | 见“与基础 Agent 的对照”；`invariant_checks` 为程序化核对记录 |
+| 创新增益（新增能力 / 方法改进 / 证据） | 见“方法与创新点”，对应 `scripts/solve.py` |
+| 可靠体验（易用性 / 稳定性 / 异常处理） | `SKILL.md` 的“异常处理矩阵”；仅依赖 Python 标准库 |
+| 生态贡献（文档 / 可复用性 / 分享价值） | `SKILL.md` + `README.md` + `docs/` + `examples/` |
 
-## 限制
+## 方法与创新点
 
-- 不替代人工判断：主张的学术价值、方法优劣不由本 Skill 评价。
-- 无文字层扫描件需先做 OCR，本 Skill 会标记 `failed` 而不是猜测内容。
-- 表格跨页续接合并仅在同一章节内生效，跨章节不自动合并。
+- **术语表锁定**：先统计术语候选（词频 + 定位），翻译时统一译名，避免同词异译。
+- **段级切分与锚点**：按段切分并保留段号与位置，译文与原文逐段对齐，可回查。
+- **守恒核对**：自动比对源文与译文的数字、引用编号、限定词，差异写入 `invariant_checks`。
+- **不补造内容**：术语无法确定时保留原文并标注，不猜译。
 
-## 维护
+**边界（不做什么）**：不替代人工定稿；专业术语的最终译名需领域专家确认；扫描件需 OCR。
 
-- 新增版式：在 `src/legacy_solver.py` 的版式分支扩展，并在 `characterization.json` 的 `envelope` 补一行。
-- 新增指标：在 `src/metrics.py` 的 `compare()` 中追加，baseline 与 skill 必须同口径。
-- 版本记录写在 `docs/METHOD.md` 末尾。
+**主要产物**：`segments`（待译段落）、`glossary` / `glossary_candidates`（术语表）、`translated_segments`、`invariant_checks`
+
+## 与基础 Agent 的对照（如何验证使用增益）
+
+1. **基线**：把原文直接交给模型翻译，不提供术语表与段级锚点。
+2. **Skill**：按 `SKILL.md` 先产出术语表，再按段翻译，脚本做守恒核对。
+3. **可观察差异**（可自行复现）：
+   - 术语是否全篇一致；
+   - 译文是否逐段可回查（段号 + 位置）；
+   - 数字、引用编号、限定强度是否守恒。
+4. 官方对照与分数由平台生成，本仓库不声称任何基准分数。
+
+## 复用与维护
+
+- **依赖**：Python 3 标准库。
+- **调用**：`python scripts/solve.py --input <输入目录> --output <输出目录>`。
+- **适用范围**：有文字层的论文全文或段落文本。
+- **限制**：扫描件需 OCR；专业译名需人工确认。
+- **版本**：v4；改动见仓库提交历史。
