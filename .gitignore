@@ -5,3 +5,4 @@ _analysis/
 selftest/
 _tmp*
 *.log
+!**/execution/run.log

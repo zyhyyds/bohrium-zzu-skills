@@ -1,0 +1,17 @@
+== run start ==
+ran_at=2026-12-03T18:40:46
+python=3.11.2 platform=Windows-10-10.0.26300-SP0
+case=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\01_阅读01_文献文档解析_product-arena-08-3027d350\input\case.json
+material=C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\01_阅读01_文献文档解析_product-arena-08-3027d350\input\paper.pdf
+output_contract=["blocks", "structure", "sections", "figures", "tables"]
+material_chars=65799
+solver ok: parse.status=ok case_status=complete
+baseline ok: paragraphs=1
+compare={"contract_fill": {"skill": {"present": 5, "non_empty": 5, "total": 5}, "baseline": {"present": 2, "non_empty": 0, "total": 5}}, "evidence_items": {"skill": 40, "baseline": 0}, "structure": {"skill": {"sections": 19, "tables": 2, "table_rows": 39}, "baseline": {"sections": 0, "tables": 0, "table_rows": 0}}, "quote_hit_rate": {"skill": 1.0}, "runtime_s": {"skill": 0.88, "baseline": 0.0}, "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"}
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\01_阅读01_文献文档解析_product-arena-08-3027d350\execution\results\result.json (925600 bytes)
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\01_阅读01_文献文档解析_product-arena-08-3027d350\execution\results\baseline.json (134404 bytes)
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\01_阅读01_文献文档解析_product-arena-08-3027d350\execution\results\compare.json (636 bytes)
+wrote C:\Users\86155\Desktop\Bohrium_ZZU_十题Skill交付\01_阅读01_文献文档解析_product-arena-08-3027d350\output\result.json (925600 bytes)
+wall_time_s=2.368
+exit_code=0
+== run end ==
