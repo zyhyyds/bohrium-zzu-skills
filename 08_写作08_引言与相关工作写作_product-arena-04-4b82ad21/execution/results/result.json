@@ -1,0 +1,999 @@
+{
+ "case_id": "percase-product-arena-04-4b82ad21",
+ "skill_id": "writing08-intro-related-work",
+ "status": "success",
+ "parse": {
+  "status": "success",
+  "readable": 1,
+  "total": 1,
+  "details": [
+   {
+    "file": "draft.md",
+    "readable": true,
+    "characters": 431
+   }
+  ]
+ },
+ "case_status": {
+  "status": "complete",
+  "required_fields": [
+   "claims",
+   "gaps",
+   "contributions",
+   "related_work_groups"
+  ],
+  "filled_fields": [
+   "claims",
+   "gaps",
+   "contributions",
+   "related_work_groups"
+  ],
+  "missing_fields": []
+ },
+ "generated_at": "2026-12-03T10:40:53.494021+00:00",
+ "evidence": [
+  {
+   "evidence_id": "E001",
+   "claim": "论断 A001（background）",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 0
+   },
+   "quote": "Large language models have become essential tools.",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "claim",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E002",
+   "claim": "论断 A002（gap）",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 51
+   },
+   "quote": "However, their inference cost remains high [1].",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "claim",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E003",
+   "claim": "论断 A003（background）",
+   "locator": {
+    "file": "draft.md",
+    "line": 2,
+    "paragraph": 1,
+    "offset": 99
+   },
+   "quote": "Prior work studies tensor parallelism [2] and pipeline parallelism [3].",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "claim",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E004",
+   "claim": "论断 A004（gap）",
+   "locator": {
+    "file": "draft.md",
+    "line": 2,
+    "paragraph": 1,
+    "offset": 171
+   },
+   "quote": "However, few studies isolate\nthe effect of batch size on communication overhead.",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "claim",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E005",
+   "claim": "论断 A005（contribution）",
+   "locator": {
+    "file": "draft.md",
+    "line": 3,
+    "paragraph": 1,
+    "offset": 252
+   },
+   "quote": "We propose a unified analytical model that\npredicts latency within 8% error.",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "claim",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E006",
+   "claim": "论断 A006（contribution）",
+   "locator": {
+    "file": "draft.md",
+    "line": 4,
+    "paragraph": 1,
+    "offset": 329
+   },
+   "quote": "Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "claim",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E007",
+   "claim": "研究空白 G001：gap",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 51
+   },
+   "quote": "However, their inference cost remains high [1].",
+   "source_id": "draft.md",
+   "strength": "derived",
+   "kind": "gap",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E008",
+   "claim": "研究空白 G002：gap",
+   "locator": {
+    "file": "draft.md",
+    "line": 2,
+    "paragraph": 1,
+    "offset": 171
+   },
+   "quote": "However, few studies isolate\nthe effect of batch size on communication overhead.",
+   "source_id": "draft.md",
+   "strength": "derived",
+   "kind": "gap",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E009",
+   "claim": "贡献 C001 的文本锚点",
+   "locator": {
+    "file": "draft.md",
+    "line": 3,
+    "paragraph": 1,
+    "offset": 252
+   },
+   "quote": "We propose a unified analytical model that\npredicts latency within 8% error.",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "contribution",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E010",
+   "claim": "贡献 C002 的文本锚点",
+   "locator": {
+    "file": "draft.md",
+    "line": 4,
+    "paragraph": 1,
+    "offset": 329
+   },
+   "quote": "Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "contribution",
+   "page": 1,
+   "numeric_trace_ok": true
+  }
+ ],
+ "verification": {
+  "checks": [
+   {
+    "name": "parse_ok",
+    "passed": true,
+    "detail": "可处理文本 1 份"
+   },
+   {
+    "name": "claim_table_nonempty",
+    "passed": true,
+    "detail": "论断表 6 行"
+   },
+   {
+    "name": "gaps_derived",
+    "passed": true,
+    "detail": "空白 2 条，均带推导链"
+   },
+   {
+    "name": "contributions_anchored",
+    "passed": true,
+    "detail": "贡献 2 条，均带文本锚点（图表证据另行人工核对）"
+   },
+   {
+    "name": "groups_cover_claims",
+    "passed": true,
+    "detail": "分组覆盖 6/6 条论断"
+   },
+   {
+    "name": "evidence_nonempty",
+    "passed": true,
+    "detail": "evidence 10 条"
+   },
+   {
+    "name": "verbatim::E001",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E002",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E003",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E004",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E005",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E006",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E007",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E008",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E009",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "verbatim::E010",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中=True"
+   },
+   {
+    "name": "contract_filled",
+    "passed": true,
+    "detail": "合同字段回填 4/4"
+   },
+   {
+    "name": "mirror_matches",
+    "passed": true,
+    "detail": "result 镜像与根字段一致"
+   },
+   {
+    "name": "changes_recorded",
+    "passed": true,
+    "detail": "changes 5 条"
+   },
+   {
+    "name": "page_trace",
+    "passed": true,
+    "detail": "evidence 带可解析页码 10/10"
+   },
+   {
+    "name": "numeric_trace",
+    "passed": true,
+    "detail": "claim 数字均可在 quote 中溯源；异常 0 条"
+   }
+  ],
+  "summary": {
+   "total": 19,
+   "passed": 19,
+   "failed": 0
+  },
+  "all_pass": true
+ },
+ "sources": [
+  {
+   "path": "draft.md",
+   "sha256": "7992f43224f4cf2fbd985f8795d44f912b2a63d53b8bb0acd7b4fd66502f9463",
+   "role": "source-material"
+  }
+ ],
+ "uncertainty": [
+  "论断与分组基于输入初稿文本；引用编号 [n] 的作者/年份/题名需由文末参考文献核对，本次材料未含参考文献条目。",
+  "贡献句中的数值（如百分比、GPU 数量）只是初稿文本锚点，正文图表是否支撑需人工核对。",
+  "研究空白由限制表述与紧邻引文覆盖范围推导，非作者显式声明；推导链已逐条记录。"
+ ],
+ "changes": [
+  {
+   "before": "原始材料文本",
+   "after": "6 行论断表（逐句+file/line/paragraph/offset）",
+   "type": "extract",
+   "reason": "按句末标点切分并保留原文偏移，每条论断可逐字回查"
+  },
+  {
+   "before": "未分类的论断",
+   "after": "2 gaps + 2 contributions",
+   "type": "classify",
+   "reason": "用限制词/贡献词规则表标注角色，未从规则外补写内容"
+  },
+  {
+   "before": "零散论断",
+   "after": "数据与评价方式=2, 方法路线=2, 问题设定=2",
+   "type": "group",
+   "reason": "按问题/方法/数据三轴比较归档，未命中者标 axis_basis=fallback_no_cue"
+  },
+  {
+   "before": "隐式的研究空白",
+   "after": "2 条带推导链的空白候选",
+   "type": "derive",
+   "reason": "由限制句与紧邻前句引文覆盖范围推导，而非凭空声称"
+  },
+  {
+   "before": "合同字段为空",
+   "after": "claims, gaps, contributions, related_work_groups",
+   "type": "fill",
+   "reason": "用本轮真实投影结果回填 output_contract 并镜像到 result"
+  }
+ ],
+ "needs_human_confirmation": [
+  "核对每条转述是否与所引文献原文一致。",
+  "人工核实空白 G001 是否由已引文献共同限制推出：However, their inference cost remains high [1].",
+  "人工核实空白 G002 是否由已引文献共同限制推出：However, few studies isolate\nthe effect of batch size on communication overhead.",
+  "核对本条贡献是否在正文图表/实验中找到对应证据；找不到则降级或删除。（We propose a unified analytical model that\npredicts latency ）",
+  "核对本条贡献是否在正文图表/实验中找到对应证据；找不到则降级或删除。（Our contributions are: (1) a cost model for TP/PP/HB, and\n(2）",
+  "人工补全引用 [1][2][3] 的作者/年份/来源，输入中未找到参考文献条目。"
+ ],
+ "grouping_axis": [
+  "数据与评价方式",
+  "方法路线",
+  "问题设定"
+ ],
+ "domain_check": {
+  "name": "claim_table_projection",
+  "description": "论断表->分组/空白/贡献的三路投影",
+  "result": {
+   "claims": 6,
+   "gaps": 2,
+   "contributions": 2,
+   "axes": [
+    "数据与评价方式",
+    "方法路线",
+    "问题设定"
+   ]
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "A001",
+   "text": "Large language models have become essential tools.",
+   "source": "draft.md",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 0
+   },
+   "citations": [],
+   "role": "background",
+   "groups": [
+    "方法路线"
+   ]
+  },
+  {
+   "claim_id": "A002",
+   "text": "However, their inference cost remains high [1].",
+   "source": "draft.md",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 51
+   },
+   "citations": [
+    "[1]"
+   ],
+   "role": "gap",
+   "groups": [
+    "问题设定"
+   ]
+  },
+  {
+   "claim_id": "A003",
+   "text": "Prior work studies tensor parallelism [2] and pipeline parallelism [3].",
+   "source": "draft.md",
+   "locator": {
+    "file": "draft.md",
+    "line": 2,
+    "paragraph": 1,
+    "offset": 99
+   },
+   "citations": [
+    "[2]",
+    "[3]"
+   ],
+   "role": "background",
+   "groups": [
+    "方法路线"
+   ]
+  },
+  {
+   "claim_id": "A004",
+   "text": "However, few studies isolate\nthe effect of batch size on communication overhead.",
+   "source": "draft.md",
+   "locator": {
+    "file": "draft.md",
+    "line": 2,
+    "paragraph": 1,
+    "offset": 171
+   },
+   "citations": [],
+   "role": "gap",
+   "groups": [
+    "问题设定"
+   ]
+  },
+  {
+   "claim_id": "A005",
+   "text": "We propose a unified analytical model that\npredicts latency within 8% error.",
+   "source": "draft.md",
+   "locator": {
+    "file": "draft.md",
+    "line": 3,
+    "paragraph": 1,
+    "offset": 252
+   },
+   "citations": [],
+   "role": "contribution",
+   "groups": [
+    "数据与评价方式"
+   ]
+  },
+  {
+   "claim_id": "A006",
+   "text": "Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.",
+   "source": "draft.md",
+   "locator": {
+    "file": "draft.md",
+    "line": 4,
+    "paragraph": 1,
+    "offset": 329
+   },
+   "citations": [],
+   "role": "contribution",
+   "groups": [
+    "数据与评价方式"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "gap_id": "G001",
+   "claim_id": "A002",
+   "text": "However, their inference cost remains high [1].",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 51
+   },
+   "source": "draft.md",
+   "cue": "gap",
+   "direct_citations": [
+    "[1]"
+   ],
+   "context_citations": [],
+   "derivation": "本句限制表述 + 紧邻前句已引文献 （前句无引文） 的覆盖范围共同限制推出；非作者显式声明的研究空白。",
+   "status": "derived"
+  },
+  {
+   "gap_id": "G002",
+   "claim_id": "A004",
+   "text": "However, few studies isolate\nthe effect of batch size on communication overhead.",
+   "locator": {
+    "file": "draft.md",
+    "line": 2,
+    "paragraph": 1,
+    "offset": 171
+   },
+   "source": "draft.md",
+   "cue": "gap",
+   "direct_citations": [],
+   "context_citations": [
+    "[2]",
+    "[3]"
+   ],
+   "derivation": "本句限制表述 + 紧邻前句已引文献 [2], [3] 的覆盖范围共同限制推出；非作者显式声明的研究空白。",
+   "status": "derived"
+  }
+ ],
+ "contributions": [
+  {
+   "contribution_id": "C001",
+   "claim_id": "A005",
+   "text": "We propose a unified analytical model that\npredicts latency within 8% error.",
+   "locator": {
+    "file": "draft.md",
+    "line": 3,
+    "paragraph": 1,
+    "offset": 252
+   },
+   "source": "draft.md",
+   "evidence_tokens": [
+    "8%"
+   ],
+   "alignment": "draft_text_anchor_only",
+   "needs_human_check": "核对本条贡献是否在正文图表/实验中找到对应证据；找不到则降级或删除。",
+   "status": "pending_figure_check"
+  },
+  {
+   "contribution_id": "C002",
+   "claim_id": "A006",
+   "text": "Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.",
+   "locator": {
+    "file": "draft.md",
+    "line": 4,
+    "paragraph": 1,
+    "offset": 329
+   },
+   "source": "draft.md",
+   "evidence_tokens": [
+    "TP/PP/HB",
+    "8 A100"
+   ],
+   "alignment": "draft_text_anchor_only",
+   "needs_human_check": "核对本条贡献是否在正文图表/实验中找到对应证据；找不到则降级或删除。",
+   "status": "pending_figure_check"
+  }
+ ],
+ "related_work_groups": {
+  "数据与评价方式": [
+   {
+    "claim_id": "A005",
+    "text": "We propose a unified analytical model that\npredicts latency within 8% error.",
+    "citations": [],
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 3,
+     "paragraph": 1,
+     "offset": 252
+    },
+    "axis_basis": "cue",
+    "comparison_peers": [
+     "A006"
+    ]
+   },
+   {
+    "claim_id": "A006",
+    "text": "Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.",
+    "citations": [],
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 4,
+     "paragraph": 1,
+     "offset": 329
+    },
+    "axis_basis": "cue",
+    "comparison_peers": [
+     "A005"
+    ]
+   }
+  ],
+  "方法路线": [
+   {
+    "claim_id": "A001",
+    "text": "Large language models have become essential tools.",
+    "citations": [],
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 0
+    },
+    "axis_basis": "fallback_no_cue",
+    "comparison_peers": [
+     "A003"
+    ]
+   },
+   {
+    "claim_id": "A003",
+    "text": "Prior work studies tensor parallelism [2] and pipeline parallelism [3].",
+    "citations": [
+     "[2]",
+     "[3]"
+    ],
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 2,
+     "paragraph": 1,
+     "offset": 99
+    },
+    "axis_basis": "cue",
+    "comparison_peers": [
+     "A001"
+    ]
+   }
+  ],
+  "问题设定": [
+   {
+    "claim_id": "A002",
+    "text": "However, their inference cost remains high [1].",
+    "citations": [
+     "[1]"
+    ],
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 51
+    },
+    "axis_basis": "cue",
+    "comparison_peers": [
+     "A004"
+    ]
+   },
+   {
+    "claim_id": "A004",
+    "text": "However, few studies isolate\nthe effect of batch size on communication overhead.",
+    "citations": [],
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 2,
+     "paragraph": 1,
+     "offset": 171
+    },
+    "axis_basis": "cue",
+    "comparison_peers": [
+     "A002"
+    ]
+   }
+  ]
+ },
+ "result": {
+  "claims": [
+   {
+    "claim_id": "A001",
+    "text": "Large language models have become essential tools.",
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 0
+    },
+    "citations": [],
+    "role": "background",
+    "groups": [
+     "方法路线"
+    ]
+   },
+   {
+    "claim_id": "A002",
+    "text": "However, their inference cost remains high [1].",
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 51
+    },
+    "citations": [
+     "[1]"
+    ],
+    "role": "gap",
+    "groups": [
+     "问题设定"
+    ]
+   },
+   {
+    "claim_id": "A003",
+    "text": "Prior work studies tensor parallelism [2] and pipeline parallelism [3].",
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 2,
+     "paragraph": 1,
+     "offset": 99
+    },
+    "citations": [
+     "[2]",
+     "[3]"
+    ],
+    "role": "background",
+    "groups": [
+     "方法路线"
+    ]
+   },
+   {
+    "claim_id": "A004",
+    "text": "However, few studies isolate\nthe effect of batch size on communication overhead.",
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 2,
+     "paragraph": 1,
+     "offset": 171
+    },
+    "citations": [],
+    "role": "gap",
+    "groups": [
+     "问题设定"
+    ]
+   },
+   {
+    "claim_id": "A005",
+    "text": "We propose a unified analytical model that\npredicts latency within 8% error.",
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 3,
+     "paragraph": 1,
+     "offset": 252
+    },
+    "citations": [],
+    "role": "contribution",
+    "groups": [
+     "数据与评价方式"
+    ]
+   },
+   {
+    "claim_id": "A006",
+    "text": "Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.",
+    "source": "draft.md",
+    "locator": {
+     "file": "draft.md",
+     "line": 4,
+     "paragraph": 1,
+     "offset": 329
+    },
+    "citations": [],
+    "role": "contribution",
+    "groups": [
+     "数据与评价方式"
+    ]
+   }
+  ],
+  "gaps": [
+   {
+    "gap_id": "G001",
+    "claim_id": "A002",
+    "text": "However, their inference cost remains high [1].",
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 51
+    },
+    "source": "draft.md",
+    "cue": "gap",
+    "direct_citations": [
+     "[1]"
+    ],
+    "context_citations": [],
+    "derivation": "本句限制表述 + 紧邻前句已引文献 （前句无引文） 的覆盖范围共同限制推出；非作者显式声明的研究空白。",
+    "status": "derived"
+   },
+   {
+    "gap_id": "G002",
+    "claim_id": "A004",
+    "text": "However, few studies isolate\nthe effect of batch size on communication overhead.",
+    "locator": {
+     "file": "draft.md",
+     "line": 2,
+     "paragraph": 1,
+     "offset": 171
+    },
+    "source": "draft.md",
+    "cue": "gap",
+    "direct_citations": [],
+    "context_citations": [
+     "[2]",
+     "[3]"
+    ],
+    "derivation": "本句限制表述 + 紧邻前句已引文献 [2], [3] 的覆盖范围共同限制推出；非作者显式声明的研究空白。",
+    "status": "derived"
+   }
+  ],
+  "contributions": [
+   {
+    "contribution_id": "C001",
+    "claim_id": "A005",
+    "text": "We propose a unified analytical model that\npredicts latency within 8% error.",
+    "locator": {
+     "file": "draft.md",
+     "line": 3,
+     "paragraph": 1,
+     "offset": 252
+    },
+    "source": "draft.md",
+    "evidence_tokens": [
+     "8%"
+    ],
+    "alignment": "draft_text_anchor_only",
+    "needs_human_check": "核对本条贡献是否在正文图表/实验中找到对应证据；找不到则降级或删除。",
+    "status": "pending_figure_check"
+   },
+   {
+    "contribution_id": "C002",
+    "claim_id": "A006",
+    "text": "Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.",
+    "locator": {
+     "file": "draft.md",
+     "line": 4,
+     "paragraph": 1,
+     "offset": 329
+    },
+    "source": "draft.md",
+    "evidence_tokens": [
+     "TP/PP/HB",
+     "8 A100"
+    ],
+    "alignment": "draft_text_anchor_only",
+    "needs_human_check": "核对本条贡献是否在正文图表/实验中找到对应证据；找不到则降级或删除。",
+    "status": "pending_figure_check"
+   }
+  ],
+  "related_work_groups": {
+   "数据与评价方式": [
+    {
+     "claim_id": "A005",
+     "text": "We propose a unified analytical model that\npredicts latency within 8% error.",
+     "citations": [],
+     "source": "draft.md",
+     "locator": {
+      "file": "draft.md",
+      "line": 3,
+      "paragraph": 1,
+      "offset": 252
+     },
+     "axis_basis": "cue",
+     "comparison_peers": [
+      "A006"
+     ]
+    },
+    {
+     "claim_id": "A006",
+     "text": "Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.",
+     "citations": [],
+     "source": "draft.md",
+     "locator": {
+      "file": "draft.md",
+      "line": 4,
+      "paragraph": 1,
+      "offset": 329
+     },
+     "axis_basis": "cue",
+     "comparison_peers": [
+      "A005"
+     ]
+    }
+   ],
+   "方法路线": [
+    {
+     "claim_id": "A001",
+     "text": "Large language models have become essential tools.",
+     "citations": [],
+     "source": "draft.md",
+     "locator": {
+      "file": "draft.md",
+      "line": 1,
+      "paragraph": 1,
+      "offset": 0
+     },
+     "axis_basis": "fallback_no_cue",
+     "comparison_peers": [
+      "A003"
+     ]
+    },
+    {
+     "claim_id": "A003",
+     "text": "Prior work studies tensor parallelism [2] and pipeline parallelism [3].",
+     "citations": [
+      "[2]",
+      "[3]"
+     ],
+     "source": "draft.md",
+     "locator": {
+      "file": "draft.md",
+      "line": 2,
+      "paragraph": 1,
+      "offset": 99
+     },
+     "axis_basis": "cue",
+     "comparison_peers": [
+      "A001"
+     ]
+    }
+   ],
+   "问题设定": [
+    {
+     "claim_id": "A002",
+     "text": "However, their inference cost remains high [1].",
+     "citations": [
+      "[1]"
+     ],
+     "source": "draft.md",
+     "locator": {
+      "file": "draft.md",
+      "line": 1,
+      "paragraph": 1,
+      "offset": 51
+     },
+     "axis_basis": "cue",
+     "comparison_peers": [
+      "A004"
+     ]
+    },
+    {
+     "claim_id": "A004",
+     "text": "However, few studies isolate\nthe effect of batch size on communication overhead.",
+     "citations": [],
+     "source": "draft.md",
+     "locator": {
+      "file": "draft.md",
+      "line": 2,
+      "paragraph": 1,
+      "offset": 171
+     },
+     "axis_basis": "cue",
+     "comparison_peers": [
+      "A002"
+     ]
+    }
+   ]
+  }
+ },
+ "document_structure": {
+  "headings": [
+   {
+    "file": "source.md",
+    "line": 2,
+    "page": 1,
+    "quote": "Large language models have become essential tools. However, their inference cost remains high [1]. Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate the effect of batch size on communication overhead. We propose a unified analytical model that predi"
+   }
+  ],
+  "abstract": null,
+  "section_tree": [
+   {
+    "section_id": "SEC001",
+    "number": "",
+    "title": "Large language models have become essential tools. However, their inference cost remains high [1]. Prior work studies te",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 2,
+     "page": 1,
+     "quote": "Large language models have become essential tools. However, their inference cost remains high [1]. Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate the effect of batch size on communication overhead. We propose a unified analytical model that predi"
+    }
+   }
+  ],
+  "captions": [],
+  "figures": [],
+  "tables": [],
+  "formulas": [],
+  "references": [],
+  "page_basis": "manuscript: 60 lines per virtual page"
+ }
+}

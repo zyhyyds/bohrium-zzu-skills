@@ -1,0 +1,1366 @@
+{
+ "case_id": "percase-product-arena-05-64faa4a2",
+ "skill_id": "writing09-methods-experiments",
+ "status": "success",
+ "status_reason": "parse / 合同 / 逐字回查 / 全部检查项均通过",
+ "parse": {
+  "status": "success",
+  "readable": 1,
+  "total": 1,
+  "details": [
+   {
+    "file": "draft.md",
+    "readable": true,
+    "lines": 4
+   }
+  ]
+ },
+ "case_status": {
+  "status": "complete",
+  "required_fields": [
+   "parameters",
+   "missing_categories",
+   "followup_questions"
+  ],
+  "filled_fields": [
+   "parameters",
+   "missing_categories",
+   "followup_questions"
+  ],
+  "missing_fields": []
+ },
+ "generated_at": "2026-12-03T10:40:54.705167+00:00",
+ "evidence": [
+  {
+   "evidence_id": "E001",
+   "claim": "参数 document_count = 1.2M",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 22
+   },
+   "quote": "1.2M",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E002",
+   "claim": "参数 epochs = 3",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 41
+   },
+   "quote": "3",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E003",
+   "claim": "参数 batch_size = 256",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 71
+   },
+   "quote": "256",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E004",
+   "claim": "参数 learning_rate = 3e-4",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 93
+   },
+   "quote": "3e-4",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E005",
+   "claim": "参数 optimizer = AdamW",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 7
+   },
+   "quote": "AdamW",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E006",
+   "claim": "参数 weight_decay = 0.01",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 31
+   },
+   "quote": "0.01",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E007",
+   "claim": "参数 schedule = cosine",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 42
+   },
+   "quote": "cosine",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E008",
+   "claim": "参数 metric = nDCG@10",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 75
+   },
+   "quote": "nDCG@10",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E009",
+   "claim": "参数 dataset_count = three",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 86
+   },
+   "quote": "three",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E010",
+   "claim": "参数 gpu_count = 8",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 23
+   },
+   "quote": "8",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E011",
+   "claim": "参数 gpu_model = A100",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 25
+   },
+   "quote": "A100",
+   "source_id": "draft.md",
+   "strength": "direct",
+   "kind": "prose",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E012",
+   "claim": "参数 absence::seed = not reported",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   },
+   "quote": "do not report random seeds",
+   "source_id": "draft.md",
+   "strength": "negation",
+   "kind": "prose-negation",
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "evidence_id": "E013",
+   "claim": "参数 absence::confidence_interval = not reported",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   },
+   "quote": "do not report random seeds or confidence intervals",
+   "source_id": "draft.md",
+   "strength": "negation",
+   "kind": "prose-negation",
+   "page": 1,
+   "numeric_trace_ok": true
+  }
+ ],
+ "verification": {
+  "checks": [
+   {
+    "name": "parse_ok",
+    "passed": true,
+    "detail": "可处理文本 1 份"
+   },
+   {
+    "name": "params_extracted",
+    "passed": true,
+    "detail": "参数台账 13 条"
+   },
+   {
+    "name": "provenance_complete",
+    "passed": true,
+    "detail": "每条参数均带 source_file + line + quote"
+   },
+   {
+    "name": "no_fabricated_values",
+    "passed": true,
+    "detail": "参数值逐字出现在所标源行，未补造数值"
+   },
+   {
+    "name": "negation_detected",
+    "passed": true,
+    "detail": "已识别 2 处否定句：seed,confidence_interval"
+   },
+   {
+    "name": "categories_evaluated",
+    "passed": true,
+    "detail": "已评估 11/11 个要素类别"
+   },
+   {
+    "name": "checklist_states_valid",
+    "passed": true,
+    "detail": "复现清单 11 项，状态均为 reported/not_reported"
+   },
+   {
+    "name": "verbatim::E001",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E002",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E003",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E004",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E005",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E006",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E007",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E008",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E009",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E010",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E011",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E012",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "verbatim::E013",
+    "passed": true,
+    "detail": "draft.md 引文逐字命中"
+   },
+   {
+    "name": "contract_filled",
+    "passed": true,
+    "detail": "合同字段回填 3/3"
+   },
+   {
+    "name": "mirror_matches",
+    "passed": true,
+    "detail": "result 镜像与根字段一致"
+   },
+   {
+    "name": "changes_recorded",
+    "passed": true,
+    "detail": "changes 5 条"
+   },
+   {
+    "name": "page_trace",
+    "passed": true,
+    "detail": "evidence 带可解析页码 13/13"
+   },
+   {
+    "name": "numeric_trace",
+    "passed": true,
+    "detail": "claim 数字均可在 quote 中溯源；异常 0 条"
+   }
+  ],
+  "summary": {
+   "total": 23,
+   "passed": 23,
+   "failed": 0
+  },
+  "all_pass": true
+ },
+ "sources": [
+  {
+   "path": "draft.md",
+   "sha256": "9637c1abb0271f6121f3d10b9e4b099654bb588ed152d234fd8c3cddebd14916",
+   "role": "config-log-code"
+  }
+ ],
+ "uncertainty": [
+  "参数来自自然语言描述，未提供独立配置文件/日志；单位与作用对象需作者确认。",
+  "原文写 'We do not report random seeds or confidence intervals.'，脚本据此标 not reported，不推断任何数值。",
+  "数据集只有规模与数量描述，未给出数据集名称、基线、软件版本与重复次数，已列入 missing_categories 与追问清单。"
+ ],
+ "changes": [
+  {
+   "before": "实验叙述正文",
+   "after": "13 条带 file+line+quote 的参数",
+   "type": "extract",
+   "reason": "规则表逐行扫描自然语言参数，每条 value 在源行内逐字核对后才收录"
+  },
+  {
+   "before": "隐式的报告缺口",
+   "after": "6 个 not reported 类别（含 2 处否定句）",
+   "type": "flag_missing",
+   "reason": "否定句优先于普通线索；未见项一律标注，不推断数值"
+  },
+  {
+   "before": "无复现清单",
+   "after": "11 项复现清单",
+   "type": "checklist",
+   "reason": "逐项给出 reported/not_reported 与原文依据"
+  },
+  {
+   "before": "无追问",
+   "after": "8 条追问",
+   "type": "followup",
+   "reason": "追问只针对真实缺失项与已抽参数的歧义，不泛泛提问"
+  },
+  {
+   "before": "合同字段为空",
+   "after": "parameters, missing_categories, followup_questions",
+   "type": "fill",
+   "reason": "用本轮真实结果回填 output_contract 并镜像到 result"
+  }
+ ],
+ "needs_human_confirmation": [
+  "人工追问：请补充随机种子数值、固定方式，以及不同运行之间是否一致（原文明确写 do not report）。",
+  "人工追问：请补充置信区间/误差条的口径与重复次数（原文明确写 do not report）。",
+  "人工追问：请补充 PyTorch / CUDA / Python 与代码版本号。",
+  "人工追问：请补充基线方法、版本与同条件算力预算，否则无法做公平对比。",
+  "人工追问：请说明实验重复次数、取均值还是最佳值。",
+  "人工追问：请确认 batch_size=256 是全局批量还是单卡批量，以及梯度累积步数。",
+  "人工追问：请确认 document_count=1.2M 的计数单位（百万/千）与去重口径。",
+  "人工追问：请确认 8 A100 GPUs 的显存规格与并行策略（TP/PP/DP）。",
+  "逐条确认参数的作用对象（全局/单卡、训练集/评测集）与单位。"
+ ],
+ "parameter_table": [
+  {
+   "name": "document_count",
+   "value": "1.2M",
+   "unit": "documents",
+   "role": "scale",
+   "source_file": "draft.md",
+   "line": 1,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 22
+   },
+   "quote": "1.2M",
+   "source_type": "prose",
+   "rule": "document_count"
+  },
+  {
+   "name": "epochs",
+   "value": "3",
+   "unit": "epoch",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 1,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 41
+   },
+   "quote": "3",
+   "source_type": "prose",
+   "rule": "epochs"
+  },
+  {
+   "name": "batch_size",
+   "value": "256",
+   "unit": "samples",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 1,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 71
+   },
+   "quote": "256",
+   "source_type": "prose",
+   "rule": "batch_size"
+  },
+  {
+   "name": "learning_rate",
+   "value": "3e-4",
+   "unit": "",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 1,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 93
+   },
+   "quote": "3e-4",
+   "source_type": "prose",
+   "rule": "learning_rate"
+  },
+  {
+   "name": "optimizer",
+   "value": "AdamW",
+   "unit": "",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 7
+   },
+   "quote": "AdamW",
+   "source_type": "prose",
+   "rule": "optimizer"
+  },
+  {
+   "name": "weight_decay",
+   "value": "0.01",
+   "unit": "",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 31
+   },
+   "quote": "0.01",
+   "source_type": "prose",
+   "rule": "weight_decay"
+  },
+  {
+   "name": "schedule",
+   "value": "cosine",
+   "unit": "",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 42
+   },
+   "quote": "cosine",
+   "source_type": "prose",
+   "rule": "schedule"
+  },
+  {
+   "name": "metric",
+   "value": "nDCG@10",
+   "unit": "",
+   "role": "evaluation",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 75
+   },
+   "quote": "nDCG@10",
+   "source_type": "prose",
+   "rule": "metric"
+  },
+  {
+   "name": "dataset_count",
+   "value": "three",
+   "unit": "datasets",
+   "role": "data",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 86
+   },
+   "quote": "three",
+   "source_type": "prose",
+   "rule": "dataset_count"
+  },
+  {
+   "name": "gpu_count",
+   "value": "8",
+   "unit": "GPUs",
+   "role": "hardware",
+   "source_file": "draft.md",
+   "line": 3,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 23
+   },
+   "quote": "8",
+   "source_type": "prose",
+   "rule": "gpu_count"
+  },
+  {
+   "name": "gpu_model",
+   "value": "A100",
+   "unit": "",
+   "role": "hardware",
+   "source_file": "draft.md",
+   "line": 3,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 25
+   },
+   "quote": "A100",
+   "source_type": "prose",
+   "rule": "gpu_model"
+  },
+  {
+   "name": "absence::seed",
+   "value": "not reported",
+   "unit": "",
+   "role": "reproducibility-gap",
+   "source_file": "draft.md",
+   "line": 3,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   },
+   "quote": "do not report random seeds",
+   "source_type": "prose-negation",
+   "rule": "negation"
+  },
+  {
+   "name": "absence::confidence_interval",
+   "value": "not reported",
+   "unit": "",
+   "role": "reproducibility-gap",
+   "source_file": "draft.md",
+   "line": 3,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   },
+   "quote": "do not report random seeds or confidence intervals",
+   "source_type": "prose-negation",
+   "rule": "negation"
+  }
+ ],
+ "missing_category_details": [
+  {
+   "key": "procedure",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "we train the model on 1.2m documents for 3 epochs with a batch size of 256 and learning rate 3e-4.",
+   "line": 1,
+   "locator": null
+  },
+  {
+   "key": "data_scale",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "we train the model on 1.2m documents for 3 epochs with a batch size of 256 and learning rate 3e-4.",
+   "line": 1,
+   "locator": null
+  },
+  {
+   "key": "hardware",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "all experiments run on 8 a100 gpus. we do not report random seeds or confidence intervals.",
+   "line": 3,
+   "locator": null
+  },
+  {
+   "key": "optimizer",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "we train the model on 1.2m documents for 3 epochs with a batch size of 256 and learning rate 3e-4.",
+   "line": 1,
+   "locator": null
+  },
+  {
+   "key": "evaluation",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "we use adamw with weight decay 0.01 and a cosine schedule. evaluation uses ndcg@10 on three datasets.",
+   "line": 2,
+   "locator": null
+  },
+  {
+   "key": "data_split",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  },
+  {
+   "key": "seed",
+   "status": "not_reported",
+   "reason": "negation_detected",
+   "quote": "do not report random seeds",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   },
+   "source": "draft.md"
+  },
+  {
+   "key": "confidence_interval",
+   "status": "not_reported",
+   "reason": "negation_detected",
+   "quote": "do not report random seeds or confidence intervals",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   },
+   "source": "draft.md"
+  },
+  {
+   "key": "software_version",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  },
+  {
+   "key": "baseline",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  },
+  {
+   "key": "repeat_runs",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  }
+ ],
+ "reproducibility_checklist": [
+  {
+   "item": "代码实现",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  },
+  {
+   "item": "环境依赖与版本",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  },
+  {
+   "item": "随机种子",
+   "status": "not_reported",
+   "reason": "negation_detected",
+   "quote": "do not report random seeds",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   }
+  },
+  {
+   "item": "数据获取与规模",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "we train the model on 1.2m documents for 3 epochs with a batch size of 256 and learning rate 3e-4.",
+   "locator": null
+  },
+  {
+   "item": "数据划分",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  },
+  {
+   "item": "训练超参",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "we train the model on 1.2m documents for 3 epochs with a batch size of 256 and learning rate 3e-4.",
+   "locator": null
+  },
+  {
+   "item": "硬件",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "all experiments run on 8 a100 gpus. we do not report random seeds or confidence intervals.",
+   "locator": null
+  },
+  {
+   "item": "评价指标",
+   "status": "reported",
+   "reason": "cue_in_source",
+   "quote": "we use adamw with weight decay 0.01 and a cosine schedule. evaluation uses ndcg@10 on three datasets.",
+   "locator": null
+  },
+  {
+   "item": "重复次数与置信区间",
+   "status": "not_reported",
+   "reason": "negation_detected",
+   "quote": "do not report random seeds or confidence intervals",
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   }
+  },
+  {
+   "item": "基线对照",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  },
+  {
+   "item": "运行命令",
+   "status": "not_reported",
+   "reason": "absent_from_inputs",
+   "quote": null,
+   "locator": null
+  }
+ ],
+ "methods_draft": "## 实验设置\n\n以下数值均来自输入材料，逐条可回查来源文件与行号：\n- document_count = 1.2M documents（来源：draft.md 第 1 行）\n- epochs = 3 epoch（来源：draft.md 第 1 行）\n- batch_size = 256 samples（来源：draft.md 第 1 行）\n- learning_rate = 3e-4（来源：draft.md 第 1 行）\n- optimizer = AdamW（来源：draft.md 第 2 行）\n- weight_decay = 0.01（来源：draft.md 第 2 行）\n- schedule = cosine（来源：draft.md 第 2 行）\n- metric = nDCG@10（来源：draft.md 第 2 行）\n- dataset_count = three datasets（来源：draft.md 第 2 行）\n- gpu_count = 8 GPUs（来源：draft.md 第 3 行）\n- gpu_model = A100（来源：draft.md 第 3 行）\n\n## 复现条件\n以下要素在材料中未见或被明确否定，记为 not reported：data_split、seed、confidence_interval、software_version、baseline、repeat_runs。\n脚本不推断数值；请按追问清单确认后再定稿。",
+ "domain_check": {
+  "name": "param_ledger",
+  "description": "参数台账 vs 否定句标注一致性",
+  "result": {
+   "params": 13,
+   "negations": 2,
+   "missing": 6
+  }
+ },
+ "parameters": [
+  {
+   "name": "document_count",
+   "value": "1.2M",
+   "unit": "documents",
+   "role": "scale",
+   "source_file": "draft.md",
+   "line": 1,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 22
+   },
+   "quote": "1.2M",
+   "source_type": "prose",
+   "rule": "document_count"
+  },
+  {
+   "name": "epochs",
+   "value": "3",
+   "unit": "epoch",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 1,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 41
+   },
+   "quote": "3",
+   "source_type": "prose",
+   "rule": "epochs"
+  },
+  {
+   "name": "batch_size",
+   "value": "256",
+   "unit": "samples",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 1,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 71
+   },
+   "quote": "256",
+   "source_type": "prose",
+   "rule": "batch_size"
+  },
+  {
+   "name": "learning_rate",
+   "value": "3e-4",
+   "unit": "",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 1,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 93
+   },
+   "quote": "3e-4",
+   "source_type": "prose",
+   "rule": "learning_rate"
+  },
+  {
+   "name": "optimizer",
+   "value": "AdamW",
+   "unit": "",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 7
+   },
+   "quote": "AdamW",
+   "source_type": "prose",
+   "rule": "optimizer"
+  },
+  {
+   "name": "weight_decay",
+   "value": "0.01",
+   "unit": "",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 31
+   },
+   "quote": "0.01",
+   "source_type": "prose",
+   "rule": "weight_decay"
+  },
+  {
+   "name": "schedule",
+   "value": "cosine",
+   "unit": "",
+   "role": "training",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 42
+   },
+   "quote": "cosine",
+   "source_type": "prose",
+   "rule": "schedule"
+  },
+  {
+   "name": "metric",
+   "value": "nDCG@10",
+   "unit": "",
+   "role": "evaluation",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 75
+   },
+   "quote": "nDCG@10",
+   "source_type": "prose",
+   "rule": "metric"
+  },
+  {
+   "name": "dataset_count",
+   "value": "three",
+   "unit": "datasets",
+   "role": "data",
+   "source_file": "draft.md",
+   "line": 2,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 86
+   },
+   "quote": "three",
+   "source_type": "prose",
+   "rule": "dataset_count"
+  },
+  {
+   "name": "gpu_count",
+   "value": "8",
+   "unit": "GPUs",
+   "role": "hardware",
+   "source_file": "draft.md",
+   "line": 3,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 23
+   },
+   "quote": "8",
+   "source_type": "prose",
+   "rule": "gpu_count"
+  },
+  {
+   "name": "gpu_model",
+   "value": "A100",
+   "unit": "",
+   "role": "hardware",
+   "source_file": "draft.md",
+   "line": 3,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 25
+   },
+   "quote": "A100",
+   "source_type": "prose",
+   "rule": "gpu_model"
+  },
+  {
+   "name": "absence::seed",
+   "value": "not reported",
+   "unit": "",
+   "role": "reproducibility-gap",
+   "source_file": "draft.md",
+   "line": 3,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   },
+   "quote": "do not report random seeds",
+   "source_type": "prose-negation",
+   "rule": "negation"
+  },
+  {
+   "name": "absence::confidence_interval",
+   "value": "not reported",
+   "unit": "",
+   "role": "reproducibility-gap",
+   "source_file": "draft.md",
+   "line": 3,
+   "locator": {
+    "file": "draft.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 39
+   },
+   "quote": "do not report random seeds or confidence intervals",
+   "source_type": "prose-negation",
+   "rule": "negation"
+  }
+ ],
+ "missing_categories": [
+  "data_split",
+  "seed",
+  "confidence_interval",
+  "software_version",
+  "baseline",
+  "repeat_runs"
+ ],
+ "followup_questions": [
+  "请补充随机种子数值、固定方式，以及不同运行之间是否一致（原文明确写 do not report）。",
+  "请补充置信区间/误差条的口径与重复次数（原文明确写 do not report）。",
+  "请补充 PyTorch / CUDA / Python 与代码版本号。",
+  "请补充基线方法、版本与同条件算力预算，否则无法做公平对比。",
+  "请说明实验重复次数、取均值还是最佳值。",
+  "请确认 batch_size=256 是全局批量还是单卡批量，以及梯度累积步数。",
+  "请确认 document_count=1.2M 的计数单位（百万/千）与去重口径。",
+  "请确认 8 A100 GPUs 的显存规格与并行策略（TP/PP/DP）。"
+ ],
+ "result": {
+  "parameters": [
+   {
+    "name": "document_count",
+    "value": "1.2M",
+    "unit": "documents",
+    "role": "scale",
+    "source_file": "draft.md",
+    "line": 1,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 22
+    },
+    "quote": "1.2M",
+    "source_type": "prose",
+    "rule": "document_count"
+   },
+   {
+    "name": "epochs",
+    "value": "3",
+    "unit": "epoch",
+    "role": "training",
+    "source_file": "draft.md",
+    "line": 1,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 41
+    },
+    "quote": "3",
+    "source_type": "prose",
+    "rule": "epochs"
+   },
+   {
+    "name": "batch_size",
+    "value": "256",
+    "unit": "samples",
+    "role": "training",
+    "source_file": "draft.md",
+    "line": 1,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 71
+    },
+    "quote": "256",
+    "source_type": "prose",
+    "rule": "batch_size"
+   },
+   {
+    "name": "learning_rate",
+    "value": "3e-4",
+    "unit": "",
+    "role": "training",
+    "source_file": "draft.md",
+    "line": 1,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 93
+    },
+    "quote": "3e-4",
+    "source_type": "prose",
+    "rule": "learning_rate"
+   },
+   {
+    "name": "optimizer",
+    "value": "AdamW",
+    "unit": "",
+    "role": "training",
+    "source_file": "draft.md",
+    "line": 2,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 7
+    },
+    "quote": "AdamW",
+    "source_type": "prose",
+    "rule": "optimizer"
+   },
+   {
+    "name": "weight_decay",
+    "value": "0.01",
+    "unit": "",
+    "role": "training",
+    "source_file": "draft.md",
+    "line": 2,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 31
+    },
+    "quote": "0.01",
+    "source_type": "prose",
+    "rule": "weight_decay"
+   },
+   {
+    "name": "schedule",
+    "value": "cosine",
+    "unit": "",
+    "role": "training",
+    "source_file": "draft.md",
+    "line": 2,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 42
+    },
+    "quote": "cosine",
+    "source_type": "prose",
+    "rule": "schedule"
+   },
+   {
+    "name": "metric",
+    "value": "nDCG@10",
+    "unit": "",
+    "role": "evaluation",
+    "source_file": "draft.md",
+    "line": 2,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 75
+    },
+    "quote": "nDCG@10",
+    "source_type": "prose",
+    "rule": "metric"
+   },
+   {
+    "name": "dataset_count",
+    "value": "three",
+    "unit": "datasets",
+    "role": "data",
+    "source_file": "draft.md",
+    "line": 2,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 86
+    },
+    "quote": "three",
+    "source_type": "prose",
+    "rule": "dataset_count"
+   },
+   {
+    "name": "gpu_count",
+    "value": "8",
+    "unit": "GPUs",
+    "role": "hardware",
+    "source_file": "draft.md",
+    "line": 3,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 23
+    },
+    "quote": "8",
+    "source_type": "prose",
+    "rule": "gpu_count"
+   },
+   {
+    "name": "gpu_model",
+    "value": "A100",
+    "unit": "",
+    "role": "hardware",
+    "source_file": "draft.md",
+    "line": 3,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 25
+    },
+    "quote": "A100",
+    "source_type": "prose",
+    "rule": "gpu_model"
+   },
+   {
+    "name": "absence::seed",
+    "value": "not reported",
+    "unit": "",
+    "role": "reproducibility-gap",
+    "source_file": "draft.md",
+    "line": 3,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 39
+    },
+    "quote": "do not report random seeds",
+    "source_type": "prose-negation",
+    "rule": "negation"
+   },
+   {
+    "name": "absence::confidence_interval",
+    "value": "not reported",
+    "unit": "",
+    "role": "reproducibility-gap",
+    "source_file": "draft.md",
+    "line": 3,
+    "locator": {
+     "file": "draft.md",
+     "line": 1,
+     "paragraph": 1,
+     "offset": 39
+    },
+    "quote": "do not report random seeds or confidence intervals",
+    "source_type": "prose-negation",
+    "rule": "negation"
+   }
+  ],
+  "missing_categories": [
+   "data_split",
+   "seed",
+   "confidence_interval",
+   "software_version",
+   "baseline",
+   "repeat_runs"
+  ],
+  "followup_questions": [
+   "请补充随机种子数值、固定方式，以及不同运行之间是否一致（原文明确写 do not report）。",
+   "请补充置信区间/误差条的口径与重复次数（原文明确写 do not report）。",
+   "请补充 PyTorch / CUDA / Python 与代码版本号。",
+   "请补充基线方法、版本与同条件算力预算，否则无法做公平对比。",
+   "请说明实验重复次数、取均值还是最佳值。",
+   "请确认 batch_size=256 是全局批量还是单卡批量，以及梯度累积步数。",
+   "请确认 document_count=1.2M 的计数单位（百万/千）与去重口径。",
+   "请确认 8 A100 GPUs 的显存规格与并行策略（TP/PP/DP）。"
+  ]
+ },
+ "document_structure": {
+  "headings": [
+   {
+    "file": "source.md",
+    "line": 2,
+    "page": 1,
+    "quote": "We train the model on 1.2M documents for 3 epochs with a batch size of 256 and learning rate 3e-4. We use AdamW with weight decay 0.01 and a cosine schedule. Evaluation uses nDCG@10 on three datasets. All experiments run on 8 A100 GPUs. We do not report random seeds or confidence intervals."
+   }
+  ],
+  "abstract": null,
+  "section_tree": [
+   {
+    "section_id": "SEC001",
+    "number": "",
+    "title": "We train the model on 1.2M documents for 3 epochs with a batch size of 256 and learning rate 3e-4. We use AdamW with wei",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 2,
+     "page": 1,
+     "quote": "We train the model on 1.2M documents for 3 epochs with a batch size of 256 and learning rate 3e-4. We use AdamW with weight decay 0.01 and a cosine schedule. Evaluation uses nDCG@10 on three datasets. All experiments run on 8 A100 GPUs. We do not report random seeds or confidence intervals."
+    }
+   }
+  ],
+  "captions": [],
+  "figures": [],
+  "tables": [],
+  "formulas": [],
+  "references": [],
+  "page_basis": "report: 60 lines per virtual page"
+ }
+}

@@ -1,98 +1,72 @@
-# 阅读14｜Nanopublication
+# Nanopublication
 
-- 对应赛题 ID：`product-arena-09-0e8befd4`
-- 主攻方向：原子断言拆解、最小证据绑定与机器可读导出
-- 交付形态：可被 Agent 加载的 Skill（不是预写答案）
+把文献结论拆成可发布的 nanopublication 断言：主张、证据、来源三层分离，逐条带原文引用与质量规则。
 
-## 文件
-- `SKILL.md`：Skill 本体，含触发条件、硬规则、工作流、失败处理。
-- `scripts/evidence_core.py`：十题共用的确定性内核（输入盘点、锚点、不变量、结果构建）。
-- `scripts/solve.py`：本题专用检查与骨架生成脚本，Python 3 标准库即可运行。
-- `templates/result_template.json`：输出字段骨架；实际字段以 case.json 的 output_contract 为准。
-- `examples/mini_example.md`：格式示意，明确标注为示例，不是正式案例答案。
-- `GITHUB_URL.txt`：提交前必须替换为真实 GitHub 公开链接。
+## 目录
 
-## 本地试跑
-```bash
-python scripts/solve.py --input ./sample_input --output ./sample_output
 ```
-容器内默认读取 `/input`，写入 `/app/output`；也可用 `BOHRIUM_INPUT`、`BOHRIUM_OUTPUT` 环境变量覆盖。
+reading14/
+├── SKILL.md                  Skill 本体（触发条件、流程、评分维度对照）
+├── README.md                 本文件
+├── arm_manifest.json         ARM v1.1 清单：入口、环境、运行证据
+├── characterization.json     表征：量化偏差、适用包络、失效模式、敏感度
+├── src/
+│   ├── solver.py             求解器适配层（统一函数接口与异常边界）
+│   ├── legacy_solver.py      提取实现本体
+│   ├── baseline.py           baseline 条件（朴素对照）
+│   ├── metrics.py            客观指标（两条件同口径）
+│   └── reproduce.py          统一入口，一次跑出全部产物
+├── execution/
+│   ├── run.log               真实运行日志（非空）
+│   └── results/              result.json / baseline.json / compare.json
+├── docs/                     METHOD / BASELINE / ROBUSTNESS / REUSE
+├── examples/                 最小输入与示意输出（标注为示例）
+└── templates/                可直接套用的输出骨架
+```
 
-## 依赖与限制
-- Python 3.9+ 标准库；不需要第三方包。
-- 脚本只做确定性盘点和检查，不替代 Agent 对真实材料的阅读与判断。
-- 正式案例、白板与对照结果由平台提供，本目录不含也不应包含预写答案。
+## 依赖
 
-## 提交前检查
-1. `result.json` 保留 output_contract 全部字段并含 case_id。
-2. 每个关键结论有真实锚点；不确定项写进 uncertainty。
-3. README 的版本、依赖、适用范围、限制与自查方法与实际一致。
-4. 用未登录浏览器验证 GITHUB_URL.txt 的链接可见。
+- Python 3.9+
+- `pypdf`（仅处理 PDF 时需要）：`pip install pypdf`
+- 其余全部使用标准库，无网络依赖
 
-## 评分点对照与可复用资源
-- `docs/QUALITY_RUBRIC.md`：官方评分维度、本题对照维度与六步自查流程。
-- `docs/FIELD_DICTIONARY.md`：字段字典、锚点格式与状态约定。
-- `docs/INNOVATION.md`：新增能力、方法改进、价值边界与对照设计。
-- `templates/comparison_template.json`：使用增益证据的回填模板。
-- `examples/case_set.md`：三组格式演示（非官方案例答案）。
+## 调用
 
-## 确定性产物说明
-运行 `scripts/solve.py` 后，输出目录会多出三个文件：
-- `verification.json`：脚本可判定的检查项（passed=true/false/null）。
-- `comparison.json`：脚本从真实检查项与结果字段自动生成的对照证据初稿（auto_draft）；Agent 逐项确认后把 status 改为 confirmed，baseline 未观察到就保持 `not observed`。
-- `audit.json`：结果结构与锚点的审计结论；`passed=false` 时不得把 result.json 标为 success。
+```bash
+# 一次跑出 skill、baseline、指标对照与运行日志
+python src/reproduce.py --input input/case.json --material input/paper.pdf --workdir . --output output
+```
 
-## 评分点对照
-本题对照维度：断言原子化粒度、主体/关系方向准确率、最小充分证据命中率、来源元数据完整率、导出可直接解析率、人工拆分耗时。每项都要在 `comparison.json` 的 `skill_evidence` 中指向 `result.json` 的具体字段或证据锚点。
+只调用求解器：
 
-## 版本与维护
-- 版本：v2（2026-11-26）。
-- 依赖：Python 3.9+ 标准库；评测环境中的 pdf-text-tool / pdf-render-tool / ocr-tool / latex-compiler 按题面实际需要调用。
-- 已知限制：脚本只做确定性盘点与自检，不替代对真实材料的阅读、翻译、写作判断或真实编译。
-- 维护：更换学科/文体/模板时，优先更新术语表、字段模板与风格规则，锚点与审计机制保持不变。
+```python
+import sys; sys.path.insert(0, "src")
+import solver
+result = solver.solve(case, material_path="input/paper.pdf")
+```
 
-## 评分维度对照与证据索引
+## 输出
 
-下表把评分维度对应到仓库中可直接查看的证据，便于评审定位。
+`execution/results/result.json` 的关键字段：
 
-| 评分维度 | 本作品的对应证据 |
+| 字段 | 含义 |
 |---|---|
-| 实际效果（任务完成度 / 正确性 / 完整性 / 可核验性） | `scripts/solve.py` 产出的主结果文件；每条结果带来源锚点（文件 + 段落/页码/行号） |
-| 使用增益（质量 / 效率 / 可验证性） | 见下文“与基础 Agent 的对照”；`invariant_checks` / `audit.json` 为程序化核对记录 |
-| 创新增益（新增能力 / 方法改进 / 证据） | 见下文“方法与创新点”，每条均对应到具体代码路径 |
-| 可靠体验（易用性 / 稳定性 / 异常处理） | `SKILL.md` 的“异常处理矩阵”；仅依赖标准库，重复运行结果一致 |
-| 生态贡献（文档 / 可复用性 / 分享价值） | `SKILL.md` + `README.md` + `docs/` + `examples/`；`examples/mini_example.md` 给出可跑通的最小调用 |
+| `case_id` | 与输入一致 |
+| `assertions` … | output_contract 全部字段，根级平铺 |
+| `result` | 上述字段的镜像，兼容按 `result.xxx` 取值的评测器 |
+| `parse.status` | `success` / `partial` / `failed` |
+| `case_status` | 契约完成度，与 `parse.status` 独立判定 |
+| `evidence` | 每条带 `locator` 与 `quote` |
+| `uncertainty` | 无法判断、未命中、冲突项 |
 
-## 方法与创新点
+## 限制
 
-- **断言候选抽取**：从正文抽主谓宾式断言，记录来源、位置与原文引文（`assertion_candidates`）。
-- **固定导出 schema**：断言、证据、主张、限定条件字段固定（`export_schema`），可直接映射到纳米出版物结构。
-- **质量规则**：每条断言检查是否有证据、是否过度泛化、是否缺失限定（`quality_rules`）。
-- **不升级主张**：保留原文限定强度，不把相关写成因果。
+- 不替代人工判断：主张的学术价值、方法优劣不由本 Skill 评价。
+- 无文字层扫描件需先做 OCR，本 Skill 会标记 `failed` 而不是猜测内容。
+- 表格跨页续接合并仅在同一章节内生效，跨章节不自动合并。
 
-**边界（不做什么）**：不做实体链接到外部本体；断言正确性需领域专家复核。
+## 维护
 
-**主要产物**：`assertions`、`export_schema`、`quality_rules`
-
-## 与基础 Agent 的对照（如何验证使用增益）
-
-平台会用同一批固定案例分别运行“不加载 Skill 的基础 Agent”和“加载本 Skill 的 Agent”。本仓库不编造对照数字，只提供可复现的对照方法：
-
-1. **基线条件**：把原始材料直接交给模型，要求完成同一任务，不提供本 Skill 的脚本与规则。
-2. **Skill 条件**：按 `SKILL.md` 调用 `scripts/solve.py`，再按说明核对产物。
-3. **可观察差异**（可自行复现，不依赖主观打分）：
-   - 产物是否带可回查锚点（文件 + 段落/页码/行号）；
-   - 关键约束是否被程序化核对（数字守恒、引用编号、限定词强度）；
-   - 同一输入重复运行的结果是否一致；
-   - 缺失与不确定项是否被显式列出，而不是被补写成事实。
-4. **效率**：`audit.json` / `verification.json` 记录本次运行的检查项与耗时字段，可对比人工校对轮次。
-
-> 说明：官方对照与分数由平台生成，本仓库只提供方法与可核验产物，不声称任何基准分数。
-
-## 复用与维护
-
-- **依赖**：仅 Python 3 标准库（`README.md` 中逐题注明）；不依赖网络与第三方包，可在离线评测环境运行。
-- **路径约定**：`scripts/solve.py --input <输入目录> --output <输出目录>`；输入支持 `case.json` + `task.md` + 材料文件。
-- **适用范围与限制**：见上文“边界”与 `SKILL.md` 的“触发边界”。
-- **版本**：v4（脚本自动产出完整初稿，Agent 只做核对与修正）；改动记录见仓库提交历史。
-- **维护入口**：`SKILL.md`（调用约定）、`scripts/solve.py`（主流程）、`scripts/evidence_core.py`（结果构建与审计）。
+- 新增版式：在 `src/legacy_solver.py` 的版式分支扩展，并在 `characterization.json` 的 `envelope` 补一行。
+- 新增指标：在 `src/metrics.py` 的 `compare()` 中追加，baseline 与 skill 必须同口径。
+- 版本记录写在 `docs/METHOD.md` 末尾。

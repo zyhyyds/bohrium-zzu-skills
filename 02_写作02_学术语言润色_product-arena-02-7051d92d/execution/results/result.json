@@ -1,0 +1,301 @@
+{
+ "case_id": "percase-product-arena-02-7051d92d",
+ "skill_id": "writing02-language-polish",
+ "status": "success",
+ "parse": {
+  "status": "ok",
+  "files": 1,
+  "lines": 5,
+  "chars": 420
+ },
+ "case_status": "complete",
+ "polished_text": "To evaluate the proposed method, we conducted 24 experiments on three datasets.\nBecause the sample size is limited, the results should be interpreted with caution.\nWe obviously prove that our approach is significantly better than all baselines.\nThere are many parameters that require careful tuning in practice.\nNotably, the accuracy improves by 3.5% over the strongest baseline.\n",
+ "changes": [
+  {
+   "before": "In order to",
+   "after": "To",
+   "type": "wordy",
+   "reason": "冗余目的状语简化为不定式，语义不变",
+   "file": "manuscript.md",
+   "line": 1
+  },
+  {
+   "before": "Due to the fact that",
+   "after": "Because",
+   "type": "wordy",
+   "reason": "冗余原因从句简化为 because，因果方向不变",
+   "file": "manuscript.md",
+   "line": 2
+  },
+  {
+   "before": "a lot of",
+   "after": "many",
+   "type": "wordy",
+   "reason": "模糊量词改为 many，保持存在句结构，量词强度不增不减",
+   "file": "manuscript.md",
+   "line": 4
+  },
+  {
+   "before": "It is worth noting that",
+   "after": "Notably,",
+   "type": "wordy",
+   "reason": "冗余评价性引导语简化为 notably，保留提示语气",
+   "file": "manuscript.md",
+   "line": 5
+  }
+ ],
+ "result": {
+  "polished_text": "To evaluate the proposed method, we conducted 24 experiments on three datasets.\nBecause the sample size is limited, the results should be interpreted with caution.\nWe obviously prove that our approach is significantly better than all baselines.\nThere are many parameters that require careful tuning in practice.\nNotably, the accuracy improves by 3.5% over the strongest baseline.\n",
+  "changes": [
+   {
+    "before": "In order to",
+    "after": "To",
+    "type": "wordy",
+    "reason": "冗余目的状语简化为不定式，语义不变",
+    "file": "manuscript.md",
+    "line": 1
+   },
+   {
+    "before": "Due to the fact that",
+    "after": "Because",
+    "type": "wordy",
+    "reason": "冗余原因从句简化为 because，因果方向不变",
+    "file": "manuscript.md",
+    "line": 2
+   },
+   {
+    "before": "a lot of",
+    "after": "many",
+    "type": "wordy",
+    "reason": "模糊量词改为 many，保持存在句结构，量词强度不增不减",
+    "file": "manuscript.md",
+    "line": 4
+   },
+   {
+    "before": "It is worth noting that",
+    "after": "Notably,",
+    "type": "wordy",
+    "reason": "冗余评价性引导语简化为 notably，保留提示语气",
+    "file": "manuscript.md",
+    "line": 5
+   }
+  ]
+ },
+ "worklist": [
+  {
+   "file": "manuscript.md",
+   "line": 3,
+   "matched": "obviously prove",
+   "status": "proposed_only",
+   "reason": "断言强度/语气属语义级判断，脚本不自动替换，交作者确认",
+   "locator": {
+    "file": "manuscript.md",
+    "line": 3
+   },
+   "quote": "We obviously prove that our approach is significantly better than all baselines."
+  },
+  {
+   "file": "manuscript.md",
+   "line": 3,
+   "matched": "prove",
+   "status": "proposed_only",
+   "reason": "断言强度/语气属语义级判断，脚本不自动替换，交作者确认",
+   "locator": {
+    "file": "manuscript.md",
+    "line": 3
+   },
+   "quote": "We obviously prove that our approach is significantly better than all baselines."
+  }
+ ],
+ "invariant_checks": {
+  "ok": true,
+  "drift": {},
+  "categories": [
+   "citations",
+   "figures_tables",
+   "hedges",
+   "numbers",
+   "strengtheners",
+   "weakeners"
+  ]
+ },
+ "evidence": [
+  {
+   "claim": "In order to evaluate the proposed method, we conducted 24 experiments on three d",
+   "locator": {
+    "file": "manuscript.md",
+    "line": 1,
+    "paragraph": 1,
+    "offset": 0
+   },
+   "quote": "In order to evaluate the proposed method, we conducted 24 experiments on three datasets.",
+   "source_id": "manuscript.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "Due to the fact that the sample size is limited, the results should be interpret",
+   "locator": {
+    "file": "manuscript.md",
+    "line": 2,
+    "paragraph": 1,
+    "offset": 90
+   },
+   "quote": "Due to the fact that the sample size is limited, the results should be interpreted with caution.",
+   "source_id": "manuscript.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "We obviously prove that our approach is significantly better than all baselines.",
+   "locator": {
+    "file": "manuscript.md",
+    "line": 3,
+    "paragraph": 1,
+    "offset": 188
+   },
+   "quote": "We obviously prove that our approach is significantly better than all baselines.",
+   "source_id": "manuscript.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "There are a lot of parameters that require careful tuning in practice.",
+   "locator": {
+    "file": "manuscript.md",
+    "line": 4,
+    "paragraph": 1,
+    "offset": 270
+   },
+   "quote": "There are a lot of parameters that require careful tuning in practice.",
+   "source_id": "manuscript.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "It is worth noting that the accuracy improves by 3.5% over the strongest baselin",
+   "locator": {
+    "file": "manuscript.md",
+    "line": 5,
+    "paragraph": 1,
+    "offset": 342
+   },
+   "quote": "It is worth noting that the accuracy improves by 3.5% over the strongest baseline.",
+   "source_id": "manuscript.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  }
+ ],
+ "verification": [
+  {
+   "name": "sources_read",
+   "passed": true,
+   "detail": "读取 1 个稿件文件"
+  },
+  {
+   "name": "evidence_nonempty",
+   "passed": true,
+   "detail": "锚点 5 条"
+  },
+  {
+   "name": "evidence_verbatim_all",
+   "passed": true,
+   "detail": "逐字回查 5/5"
+  },
+  {
+   "name": "edits_applied",
+   "passed": true,
+   "detail": "安全替换 4 处"
+  },
+  {
+   "name": "invariants_conserved",
+   "passed": true,
+   "detail": "守恒类别 ['citations', 'figures_tables', 'hedges', 'numbers', 'strengtheners', 'weakeners']；漂移 {}"
+  },
+  {
+   "name": "changes_documented",
+   "passed": true,
+   "detail": "每处改动含 before/after/type/reason"
+  },
+  {
+   "name": "polished_text_differs",
+   "passed": true,
+   "detail": "润色文本与原文不同且为最小编辑结果"
+  },
+  {
+   "name": "contract_fields_present",
+   "passed": true,
+   "detail": "polished_text 非空、changes 为列表"
+  },
+  {
+   "name": "page_trace",
+   "passed": true,
+   "detail": "evidence 带可解析页码 5/5"
+  },
+  {
+   "name": "numeric_trace",
+   "passed": true,
+   "detail": "claim 数字均可在 quote 中溯源；异常 0 条"
+  }
+ ],
+ "sources": [
+  {
+   "path": "C:\\Users\\86155\\AppData\\Local\\Temp\\skillrun-f4eskdlr\\input\\manuscript.md",
+   "sha256": "a78a6a942ba8ca04ff89563c058334e89aa308a5a8701da0042f53c9f714ac36",
+   "role": "manuscript"
+  }
+ ],
+ "uncertainty": [
+  "目标期刊/语域未在任务中指定，语气贴合度需人工判断。",
+  "未检出重复用词或术语漂移时表示本轮真实未发现，不代表原稿无问题。"
+ ],
+ "changes_meta": [
+  {
+   "before": "raw manuscript",
+   "after": "4 minimal edits",
+   "reason": "逐字符首个规则命中即替换；语义级改写只列候选不落盘"
+  }
+ ],
+ "needs_human_confirmation": [
+  "请逐句确认断言强度（obviously prove）是否应由作者改写。",
+  "请逐句确认断言强度（prove）是否应由作者改写。",
+  "请确认目标期刊风格与专业术语译法。"
+ ],
+ "generated_at": "2026-12-03T10:40:49Z",
+ "document_structure": {
+  "headings": [
+   {
+    "file": "source.md",
+    "line": 2,
+    "page": 1,
+    "quote": "In order to evaluate the proposed method, we conducted 24 experiments on three datasets. Due to the fact that the sample size is limited, the results should be interpreted with caution. We obviously prove that our approach is significantly better than all baselines. There are a lot of parameters tha"
+   }
+  ],
+  "abstract": null,
+  "section_tree": [
+   {
+    "section_id": "SEC001",
+    "number": "",
+    "title": "In order to evaluate the proposed method, we conducted 24 experiments on three datasets. Due to the fact that the sample",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 2,
+     "page": 1,
+     "quote": "In order to evaluate the proposed method, we conducted 24 experiments on three datasets. Due to the fact that the sample size is limited, the results should be interpreted with caution. We obviously prove that our approach is significantly better than all baselines. There are a lot of parameters tha"
+    }
+   }
+  ],
+  "captions": [],
+  "figures": [],
+  "tables": [],
+  "formulas": [],
+  "references": [],
+  "page_basis": "manuscript: 60 lines per virtual page"
+ }
+}

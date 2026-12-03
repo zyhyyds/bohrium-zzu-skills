@@ -1,0 +1,12 @@
+{
+ "case_id": "percase-product-arena-04-4b82ad21",
+ "raw_text": "Large language models have become essential tools. However, their inference cost remains high [1].\nPrior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate\nthe effect of batch size on communication overhead. We propose a unified analytical model that\npredicts latency within 8% error. Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs.\n",
+ "paragraphs": [
+  "Large language models have become essential tools. However, their inference cost remains high [1].\nPrior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate\nthe effect of batch size on communication overhead. We propose a unified analytical model that\npredicts latency within 8% error. Our contributions are: (1) a cost model for TP/PP/HB, and\n(2) an empirical validation on 8 A100 GPUs."
+ ],
+ "structured_fields": 0,
+ "evidence": [],
+ "sections": [],
+ "tables": [],
+ "note": "baseline: no layout recovery, no anchoring, no structuring"
+}

@@ -1,0 +1,118 @@
+{
+ "deviations_from_paper": [
+  {
+   "metric": "contract_fill",
+   "target": "output_contract 全部字段均给出",
+   "actual_value": 2,
+   "reference_value": 0,
+   "tolerance": "0 字段缺失；空数组表示已检查未发现，计为已给出",
+   "score": 1.0,
+   "verifier_script": "src/metrics.py",
+   "evidence_artifact": "execution/results/compare.json",
+   "explanation": "present 统计字段是否给出，non_empty 统计是否有值；baseline 不结构化，因此对照值为 0。"
+  },
+  {
+   "metric": "evidence_items",
+   "target": "每条关键结论具备 locator 与 quote",
+   "actual_value": 1,
+   "reference_value": 0,
+   "tolerance": "0 条无锚点证据",
+   "score": 1.0,
+   "verifier_script": "src/metrics.py",
+   "evidence_artifact": "execution/results/result.json",
+   "explanation": "baseline 不产出锚点证据，对照值为 0。"
+  },
+  {
+   "metric": "sections_detected",
+   "target": "结构化输出含章节层级",
+   "actual_value": 0,
+   "reference_value": 0,
+   "tolerance": "允许漏检但不允许臆造",
+   "score": 0.0,
+   "verifier_script": "src/metrics.py",
+   "evidence_artifact": "execution/results/result.json",
+   "explanation": "章节数来自 skill 输出的 sections 数组实测计数。"
+  },
+  {
+   "metric": "table_rows",
+   "target": "表格按行还原",
+   "actual_value": 0,
+   "reference_value": 0,
+   "tolerance": "合并单元格按 span 记录不展开",
+   "score": 0.0,
+   "verifier_script": "src/metrics.py",
+   "evidence_artifact": "execution/results/result.json",
+   "explanation": "表格行数为还原出的行对象计数。"
+  },
+  {
+   "metric": "quote_hit_rate",
+   "target": "输出里的每条 quote 都能回原文逐字命中",
+   "actual_value": 1.0,
+   "reference_value": null,
+   "tolerance": "未命中项必须出现在 uncertainty，不得静默丢弃",
+   "score": 1.0,
+   "verifier_script": "src/metrics.py",
+   "evidence_artifact": "execution/results/compare.json",
+   "explanation": "取结果中长度>=12 的 quote，去空白后回源文本查找前缀；命中率低于 1 表示存在未被原文支撑的片段。"
+  },
+  {
+   "metric": "runtime_s",
+   "target": "效率不劣于 baseline 一个数量级",
+   "actual_value": 0.121,
+   "reference_value": 0.0,
+   "tolerance": "<= 10x baseline",
+   "score": 1.0,
+   "verifier_script": "src/metrics.py",
+   "evidence_artifact": "execution/run.log",
+   "explanation": "两条件在同一进程内先后计时，口径一致。"
+  }
+ ],
+ "envelope": [
+  {
+   "param": "input_format",
+   "min": 1,
+   "max": 1,
+   "unit": "pages/files",
+   "tested": "本地用例已跑通",
+   "note": "页码范围未做上限扫描"
+  },
+  {
+   "param": "page_count",
+   "min": 1,
+   "max": 60,
+   "unit": "pages",
+   "tested": "本地用例实测",
+   "note": "超出范围未验证，长文可能超时"
+  }
+ ],
+ "failure_modes": [
+  {
+   "condition": "文件编码非 UTF-8",
+   "symptom": "按 latin-1 回退读取并标 encoding_guess，不静默替换字符",
+   "evidence_artifact": "docs/ROBUSTNESS.md",
+   "evidence_trace": "execution/run.log"
+  },
+  {
+   "condition": "缺 .bib 或图片",
+   "symptom": "登记 missing_asset，继续完成其余诊断",
+   "evidence_artifact": "docs/ROBUSTNESS.md",
+   "evidence_trace": "execution/run.log"
+  },
+  {
+   "condition": "环境栈不平衡",
+   "symptom": "定位到最内层未闭合处，给出建议闭合位置",
+   "evidence_artifact": "docs/ROBUSTNESS.md",
+   "evidence_trace": "execution/run.log"
+  }
+ ],
+ "sensitivity": [
+  {
+   "param": "material_chars",
+   "range": "0 - 1521",
+   "outcome_metric": "evidence_items",
+   "outcome_range": "0 - 1",
+   "evidence_trace": "execution/run.log"
+  }
+ ],
+ "note": "本文件所有 actual_value 来自本地真实运行产物；reference_value 为 baseline 对照条件实测值，不是论文报告值，因为本题是文献处理任务而非论文复现。平台正式案例由组织方提供，本文件不冒充其结果。"
+}

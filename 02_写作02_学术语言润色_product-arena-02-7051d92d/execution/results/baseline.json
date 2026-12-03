@@ -1,0 +1,12 @@
+{
+ "case_id": "percase-product-arena-02-7051d92d",
+ "raw_text": "In order to evaluate the proposed method, we conducted 24 experiments on three datasets.\nDue to the fact that the sample size is limited, the results should be interpreted with caution.\nWe obviously prove that our approach is significantly better than all baselines.\nThere are a lot of parameters that require careful tuning in practice.\nIt is worth noting that the accuracy improves by 3.5% over the strongest baseline.\n",
+ "paragraphs": [
+  "In order to evaluate the proposed method, we conducted 24 experiments on three datasets.\nDue to the fact that the sample size is limited, the results should be interpreted with caution.\nWe obviously prove that our approach is significantly better than all baselines.\nThere are a lot of parameters that require careful tuning in practice.\nIt is worth noting that the accuracy improves by 3.5% over the strongest baseline."
+ ],
+ "structured_fields": 0,
+ "evidence": [],
+ "sections": [],
+ "tables": [],
+ "note": "baseline: no layout recovery, no anchoring, no structuring"
+}

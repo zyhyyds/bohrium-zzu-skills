@@ -1,0 +1,619 @@
+{
+ "case_id": "percase-product-arena-03-429cc14d",
+ "skill_id": "writing04-citation-management",
+ "status": "success",
+ "parse": {
+  "status": "ok",
+  "files": 1,
+  "entries": 2,
+  "markers": 3
+ },
+ "case_status": "complete",
+ "references": [
+  {
+   "old_number": 1,
+   "raw": "Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.",
+   "doi": "",
+   "authors": "Robertson, S",
+   "year": "2009",
+   "title": "The Probabilistic Relevance Framework",
+   "venue": "Foundations and Trends in IR.",
+   "normalized_key": "theprobabilisticrelevanceframework",
+   "file": "draft.md",
+   "line": 28,
+   "locator": {
+    "file": "draft.md",
+    "line": 28
+   },
+   "quote": "Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.",
+   "verbatim_hit": true,
+   "cited_by": [
+    "M001"
+   ],
+   "new_number": 1
+  },
+  {
+   "old_number": 2,
+   "raw": "Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+   "doi": "",
+   "authors": "Karpukhin, V. et al",
+   "year": "2020",
+   "title": "Dense Passage Retrieval for Open-Domain QA",
+   "venue": "EMNLP.",
+   "normalized_key": "densepassageretrievalforopendomainqa",
+   "file": "draft.md",
+   "line": 29,
+   "locator": {
+    "file": "draft.md",
+    "line": 29
+   },
+   "quote": "Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+   "verbatim_hit": true,
+   "cited_by": [
+    "M002"
+   ],
+   "new_number": 2
+  }
+ ],
+ "citations": [
+  {
+   "marker_id": "M001",
+   "number": 1,
+   "file": "draft.md",
+   "line": 1,
+   "sentence": "Large language models have become essential tools. However, their inference cost remains high [1].",
+   "locator": {
+    "file": "draft.md",
+    "line": 1
+   },
+   "quote": "Large language models have become essential tools. However, their inference cost remains high [1].",
+   "verbatim_hit": true,
+   "linked_entry": 1,
+   "status": "linked",
+   "new_number": 1
+  },
+  {
+   "marker_id": "M002",
+   "number": 2,
+   "file": "draft.md",
+   "line": 2,
+   "sentence": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+   "locator": {
+    "file": "draft.md",
+    "line": 2
+   },
+   "quote": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+   "verbatim_hit": true,
+   "linked_entry": 2,
+   "status": "linked",
+   "new_number": 2
+  },
+  {
+   "marker_id": "M003",
+   "number": 3,
+   "file": "draft.md",
+   "line": 2,
+   "sentence": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+   "locator": {
+    "file": "draft.md",
+    "line": 2
+   },
+   "quote": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+   "verbatim_hit": true,
+   "linked_entry": null,
+   "status": "unresolved",
+   "new_number": 3
+  }
+ ],
+ "numbering_map": [
+  {
+   "old": 1,
+   "new": 1,
+   "type": "identity",
+   "resolved": true,
+   "reason": "条目存在，按首次出现顺序重排"
+  },
+  {
+   "old": 2,
+   "new": 2,
+   "type": "identity",
+   "resolved": true,
+   "reason": "条目存在，按首次出现顺序重排"
+  },
+  {
+   "old": 3,
+   "new": 3,
+   "type": "identity",
+   "resolved": false,
+   "reason": "正文引用但无文末条目：保留编号槽位，不补造元数据"
+  }
+ ],
+ "duplicates": [],
+ "result": {
+  "references": [
+   {
+    "old_number": 1,
+    "raw": "Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.",
+    "doi": "",
+    "authors": "Robertson, S",
+    "year": "2009",
+    "title": "The Probabilistic Relevance Framework",
+    "venue": "Foundations and Trends in IR.",
+    "normalized_key": "theprobabilisticrelevanceframework",
+    "file": "draft.md",
+    "line": 28,
+    "locator": {
+     "file": "draft.md",
+     "line": 28
+    },
+    "quote": "Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.",
+    "verbatim_hit": true,
+    "cited_by": [
+     "M001"
+    ],
+    "new_number": 1
+   },
+   {
+    "old_number": 2,
+    "raw": "Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "doi": "",
+    "authors": "Karpukhin, V. et al",
+    "year": "2020",
+    "title": "Dense Passage Retrieval for Open-Domain QA",
+    "venue": "EMNLP.",
+    "normalized_key": "densepassageretrievalforopendomainqa",
+    "file": "draft.md",
+    "line": 29,
+    "locator": {
+     "file": "draft.md",
+     "line": 29
+    },
+    "quote": "Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "verbatim_hit": true,
+    "cited_by": [
+     "M002"
+    ],
+    "new_number": 2
+   }
+  ],
+  "citations": [
+   {
+    "marker_id": "M001",
+    "number": 1,
+    "file": "draft.md",
+    "line": 1,
+    "sentence": "Large language models have become essential tools. However, their inference cost remains high [1].",
+    "locator": {
+     "file": "draft.md",
+     "line": 1
+    },
+    "quote": "Large language models have become essential tools. However, their inference cost remains high [1].",
+    "verbatim_hit": true,
+    "linked_entry": 1,
+    "status": "linked",
+    "new_number": 1
+   },
+   {
+    "marker_id": "M002",
+    "number": 2,
+    "file": "draft.md",
+    "line": 2,
+    "sentence": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+    "locator": {
+     "file": "draft.md",
+     "line": 2
+    },
+    "quote": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+    "verbatim_hit": true,
+    "linked_entry": 2,
+    "status": "linked",
+    "new_number": 2
+   },
+   {
+    "marker_id": "M003",
+    "number": 3,
+    "file": "draft.md",
+    "line": 2,
+    "sentence": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+    "locator": {
+     "file": "draft.md",
+     "line": 2
+    },
+    "quote": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+    "verbatim_hit": true,
+    "linked_entry": null,
+    "status": "unresolved",
+    "new_number": 3
+   }
+  ],
+  "numbering_map": [
+   {
+    "old": 1,
+    "new": 1,
+    "type": "identity",
+    "resolved": true,
+    "reason": "条目存在，按首次出现顺序重排"
+   },
+   {
+    "old": 2,
+    "new": 2,
+    "type": "identity",
+    "resolved": true,
+    "reason": "条目存在，按首次出现顺序重排"
+   },
+   {
+    "old": 3,
+    "new": 3,
+    "type": "identity",
+    "resolved": false,
+    "reason": "正文引用但无文末条目：保留编号槽位，不补造元数据"
+   }
+  ],
+  "duplicates": []
+ },
+ "link_audit": {
+  "forward": {
+   "1": [
+    "M001"
+   ],
+   "2": [
+    "M002"
+   ]
+  },
+  "inverse": {
+   "M001": 1,
+   "M002": 2,
+   "M003": null
+  },
+  "orphan_markers": [
+   "M003"
+  ],
+  "unreferenced_entries": [],
+  "numbering_gaps": []
+ },
+ "missing_entries": [
+  3
+ ],
+ "unused_entries": [],
+ "check_results": {
+  "duplicates": {
+   "count": 0,
+   "result": "未检出重复条目（已按 DOI/题名归一化比对）"
+  },
+  "missing_entries": {
+   "count": 1,
+   "result": "正文引用但文末缺失 1 条"
+  },
+  "unused_entries": {
+   "count": 0,
+   "result": "条目均被引用"
+  },
+  "numbering_gaps": {
+   "count": 0,
+   "result": "编号连续"
+  }
+ },
+ "evidence": [
+  {
+   "claim": "The Probabilistic Relevance Framework",
+   "locator": {
+    "file": "draft.md",
+    "line": 28
+   },
+   "quote": "Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.",
+   "source_id": "draft.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "Dense Passage Retrieval for Open-Domain QA",
+   "locator": {
+    "file": "draft.md",
+    "line": 29
+   },
+   "quote": "Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+   "source_id": "draft.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "citation marker [1]",
+   "locator": {
+    "file": "draft.md",
+    "line": 1
+   },
+   "quote": "Large language models have become essential tools. However, their inference cost remains high [1].",
+   "source_id": "draft.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "citation marker [2]",
+   "locator": {
+    "file": "draft.md",
+    "line": 2
+   },
+   "quote": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+   "source_id": "draft.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "citation marker [3]",
+   "locator": {
+    "file": "draft.md",
+    "line": 2
+   },
+   "quote": "Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate",
+   "source_id": "draft.md",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  }
+ ],
+ "verification": [
+  {
+   "name": "entries_parsed",
+   "passed": true,
+   "detail": "解析文末条目 2 条"
+  },
+  {
+   "name": "markers_parsed",
+   "passed": true,
+   "detail": "解析正文引用点 3 处"
+  },
+  {
+   "name": "verbatim_all",
+   "passed": true,
+   "detail": "逐字回查 5/5"
+  },
+  {
+   "name": "bidirectional_consistency",
+   "passed": true,
+   "detail": "forward={1: ['M001'], 2: ['M002']} inverse={'M001': 1, 'M002': 2, 'M003': None}"
+  },
+  {
+   "name": "dedup_basis",
+   "passed": true,
+   "detail": "重复组 0 个，每组带归一化判据（0 组为真实未检出）"
+  },
+  {
+   "name": "chain_bijection",
+   "passed": true,
+   "detail": "编号连锁 {1: 1, 2: 2, 3: 3} 为双射"
+  },
+  {
+   "name": "chain_covers_all",
+   "passed": true,
+   "detail": "连锁覆盖 3 个旧编号"
+  },
+  {
+   "name": "missing_flagged",
+   "passed": true,
+   "detail": "未解析引用点 1 个，全部进入 missing_entries"
+  },
+  {
+   "name": "contract_fields_present",
+   "passed": true,
+   "detail": "四个合同字段齐备且类型正确"
+  },
+  {
+   "name": "page_trace",
+   "passed": true,
+   "detail": "evidence 带可解析页码 5/5"
+  },
+  {
+   "name": "numeric_trace",
+   "passed": true,
+   "detail": "claim 数字均可在 quote 中溯源；异常 0 条"
+  }
+ ],
+ "sources": [
+  {
+   "path": "C:\\Users\\86155\\AppData\\Local\\Temp\\skillrun-el2o3wlp\\input\\draft.md",
+   "sha256": "87fc022118db9e9a1a26a7e075afdc7b9affc8d6323429c32a1294870de9f2fa",
+   "role": "manuscript-or-library"
+  }
+ ],
+ "uncertainty": [
+  "duplicates=[] 为本轮真实未检出，不代表全库无重复；判据为 DOI 优先、题名归一化兜底。",
+  "正文论断与所引文献主题是否匹配需人工逐句判断，脚本只做位置与编号核验。"
+ ],
+ "changes": [
+  {
+   "before": "citation markers [1, 2, 3]",
+   "after": "first-occurrence chain {1: 1, 2: 2, 3: 3}",
+   "type": "renumber",
+   "reason": "按正文首次出现顺序建立编号连锁；无断档故为恒等映射"
+  },
+  {
+   "before": "unresolved markers [3]",
+   "after": "flagged in missing_entries, slots reserved in chain",
+   "type": "flag_missing",
+   "reason": "不补造条目元数据，保留编号槽位供作者补录"
+  }
+ ],
+ "needs_human_confirmation": [
+  "请为正文引用 3 补充文末条目；脚本未编造作者、年份或题名。",
+  "请逐句确认引用是否真正支撑所在论断，并核验 DOI 等元数据。"
+ ],
+ "generated_at": "2026-12-03T10:40:52Z",
+ "document_structure": {
+  "headings": [
+   {
+    "file": "source.md",
+    "line": 8,
+    "page": 1,
+    "quote": "# Scaling Laws for Sparse Retrieval"
+   },
+   {
+    "file": "source.md",
+    "line": 10,
+    "page": 1,
+    "quote": "## Abstract"
+   },
+   {
+    "file": "source.md",
+    "line": 13,
+    "page": 1,
+    "quote": "## 1 Introduction"
+   },
+   {
+    "file": "source.md",
+    "line": 17,
+    "page": 1,
+    "quote": "## 2 Method"
+   },
+   {
+    "file": "source.md",
+    "line": 21,
+    "page": 1,
+    "quote": "## 3 Results"
+   },
+   {
+    "file": "source.md",
+    "line": 25,
+    "page": 1,
+    "quote": "## 4 Limitations"
+   },
+   {
+    "file": "source.md",
+    "line": 28,
+    "page": 1,
+    "quote": "## References"
+   }
+  ],
+  "abstract": null,
+  "section_tree": [
+   {
+    "section_id": "SEC001",
+    "number": "",
+    "title": "# Scaling Laws for Sparse Retrieval",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 8,
+     "page": 1,
+     "quote": "# Scaling Laws for Sparse Retrieval"
+    }
+   },
+   {
+    "section_id": "SEC002",
+    "number": "",
+    "title": "## Abstract",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 10,
+     "page": 1,
+     "quote": "## Abstract"
+    }
+   },
+   {
+    "section_id": "SEC003",
+    "number": "",
+    "title": "## 1 Introduction",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 13,
+     "page": 1,
+     "quote": "## 1 Introduction"
+    }
+   },
+   {
+    "section_id": "SEC004",
+    "number": "",
+    "title": "## 2 Method",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 17,
+     "page": 1,
+     "quote": "## 2 Method"
+    }
+   },
+   {
+    "section_id": "SEC005",
+    "number": "",
+    "title": "## 3 Results",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 21,
+     "page": 1,
+     "quote": "## 3 Results"
+    }
+   },
+   {
+    "section_id": "SEC006",
+    "number": "",
+    "title": "## 4 Limitations",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 25,
+     "page": 1,
+     "quote": "## 4 Limitations"
+    }
+   },
+   {
+    "section_id": "SEC007",
+    "number": "",
+    "title": "## References",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 28,
+     "page": 1,
+     "quote": "## References"
+    }
+   }
+  ],
+  "captions": [
+   {
+    "caption": "Table 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "anchor": {
+     "file": "source.md",
+     "line": 23,
+     "page": 1,
+     "quote": "Table 1: Retrieval quality across three datasets. Latency stays below 40 ms."
+    },
+    "kind": "table"
+   }
+  ],
+  "figures": [],
+  "tables": [
+   {
+    "caption": "Table 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "anchor": {
+     "file": "source.md",
+     "line": 23,
+     "page": 1,
+     "quote": "Table 1: Retrieval quality across three datasets. Latency stays below 40 ms."
+    },
+    "kind": "table"
+   }
+  ],
+  "formulas": [],
+  "references": [
+   {
+    "file": "source.md",
+    "line": 29,
+    "page": 1,
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR."
+   },
+   {
+    "file": "source.md",
+    "line": 30,
+    "page": 1,
+    "quote": "[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP."
+   }
+  ],
+  "page_basis": "manuscript: 60 lines per virtual page"
+ }
+}

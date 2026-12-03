@@ -1,0 +1,18 @@
+{
+ "case_id": "percase-product-arena-06-6d8cf72b",
+ "raw_text": "# Scaling Laws for Sparse Retrieval\n\n## Abstract\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.\n\n## 1 Introduction\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.\n\n## 2 Method\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.\n\n## 3 Results\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.\n\n## 4 Limitations\nWe only evaluate English corpora and do not test multilingual transfer.\n\n## References\n[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.\n",
+ "paragraphs": [
+  "# Scaling Laws for Sparse Retrieval",
+  "## Abstract\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+  "## 1 Introduction\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+  "## 2 Method\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+  "## 3 Results\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+  "## 4 Limitations\nWe only evaluate English corpora and do not test multilingual transfer.",
+  "## References\n[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP."
+ ],
+ "structured_fields": 0,
+ "evidence": [],
+ "sections": [],
+ "tables": [],
+ "note": "baseline: no layout recovery, no anchoring, no structuring"
+}

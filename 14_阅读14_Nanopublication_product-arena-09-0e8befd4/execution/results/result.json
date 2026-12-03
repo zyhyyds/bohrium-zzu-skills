@@ -1,0 +1,1043 @@
+{
+ "case_id": "percase-product-arena-09-0e8befd4",
+ "skill_id": "reading14-nanopublication",
+ "status": "success",
+ "parse": {
+  "status": "ok",
+  "assertion_count": 11,
+  "file_count": 1
+ },
+ "case_status": "complete",
+ "result": {
+  "assertions": [
+   {
+    "assertion_id": "A001",
+    "text": "We study sparse retrieval at scale",
+    "subject": "this work",
+    "relation": "study",
+    "object": "sparse retrieval at scale",
+    "qualifier": "at scale",
+    "subject_type": "author_claim",
+    "source_id": "paper.md",
+    "line": 4,
+    "offset": 0,
+    "evidence_quote": "We study sparse retrieval at scale",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A002",
+    "text": "report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "subject": "this work",
+    "relation": "report",
+    "object": "a 12.5% nDCG gain over BM25 on three benchmarks",
+    "qualifier": "over BM25 on three benchmarks",
+    "subject_type": "author_claim",
+    "source_id": "paper.md",
+    "line": 4,
+    "offset": 39,
+    "evidence_quote": "report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A003",
+    "text": "Retrieval quality degrades as corpora grow.",
+    "subject": "Retrieval quality",
+    "relation": "degrades",
+    "object": "as corpora grow",
+    "qualifier": "",
+    "subject_type": "named",
+    "source_id": "paper.md",
+    "line": 7,
+    "offset": 0,
+    "evidence_quote": "Retrieval quality degrades as corpora grow.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A004",
+    "text": "However, prior work has not isolated the effect of",
+    "subject": "prior work",
+    "relation": "isolated",
+    "object": "the effect of",
+    "qualifier": "",
+    "subject_type": "named",
+    "source_id": "paper.md",
+    "line": 7,
+    "offset": 44,
+    "evidence_quote": "However, prior work has not isolated the effect of",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A005",
+    "text": "We propose a sparse-dense hybrid",
+    "subject": "this work",
+    "relation": "propose",
+    "object": "a sparse-dense hybrid",
+    "qualifier": "",
+    "subject_type": "author_claim",
+    "source_id": "paper.md",
+    "line": 8,
+    "offset": 17,
+    "evidence_quote": "We propose a sparse-dense hybrid",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A006",
+    "text": "keeps latency under 40 ms per query.",
+    "subject": "this work",
+    "relation": "keeps",
+    "object": "latency under 40 ms per query",
+    "qualifier": "under 40 ms per query",
+    "subject_type": "author_claim",
+    "source_id": "paper.md",
+    "line": 8,
+    "offset": 55,
+    "evidence_quote": "keeps latency under 40 ms per query.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A007",
+    "text": "The mixing weight is tuned on a",
+    "subject": "The mixing weight",
+    "relation": "tuned",
+    "object": "on a",
+    "qualifier": "",
+    "subject_type": "named",
+    "source_id": "paper.md",
+    "line": 11,
+    "offset": 61,
+    "evidence_quote": "The mixing weight is tuned on a",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A008",
+    "text": "All experiments run on 8 A100 GPUs for 3 days.",
+    "subject": "All experiments",
+    "relation": "run",
+    "object": "on 8 A100 GPUs for 3 days",
+    "qualifier": "on 8 A100 GPUs for 3 days",
+    "subject_type": "named",
+    "source_id": "paper.md",
+    "line": 12,
+    "offset": 31,
+    "evidence_quote": "All experiments run on 8 A100 GPUs for 3 days.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A009",
+    "text": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+    "subject": "this work's method",
+    "relation": "reaches",
+    "object": "nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement",
+    "qualifier": "for BM25",
+    "subject_type": "author_claim",
+    "source_id": "paper.md",
+    "line": 15,
+    "offset": 0,
+    "evidence_quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A010",
+    "text": "We only evaluate English corpora",
+    "subject": "this work",
+    "relation": "evaluate",
+    "object": "English corpora",
+    "qualifier": "",
+    "subject_type": "author_claim",
+    "source_id": "paper.md",
+    "line": 19,
+    "offset": 0,
+    "evidence_quote": "We only evaluate English corpora",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   },
+   {
+    "assertion_id": "A011",
+    "text": "do not test multilingual transfer.",
+    "subject": "this work",
+    "relation": "test",
+    "object": "multilingual transfer",
+    "qualifier": "",
+    "subject_type": "author_claim",
+    "source_id": "paper.md",
+    "line": 19,
+    "offset": 37,
+    "evidence_quote": "do not test multilingual transfer.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "status": "success",
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    }
+   }
+  ],
+  "export_schema": [
+   "assertion_id",
+   "text",
+   "subject",
+   "relation",
+   "object",
+   "qualifier",
+   "subject_type",
+   "source_id",
+   "line",
+   "offset",
+   "evidence_quote",
+   "evidence_strength",
+   "spo_complete",
+   "paper_meta"
+  ],
+  "quality_rules": [
+   "一条断言只表达一个可独立判真的命题，保留条件与限定范围。",
+   "证据取能支撑该命题的最小充分原文片段，逐字来自输入材料。",
+   "主体、关系方向、作者、年份、版本与 DOI 必须来自输入，不从常识补全。",
+   "We/Our 等作者自述归一为 this work，并记 subject_type=author_claim。",
+   "SPO 不可靠时保留原文并标 pending，不伪造三元组。"
+  ]
+ },
+ "assertions": [
+  {
+   "assertion_id": "A001",
+   "text": "We study sparse retrieval at scale",
+   "subject": "this work",
+   "relation": "study",
+   "object": "sparse retrieval at scale",
+   "qualifier": "at scale",
+   "subject_type": "author_claim",
+   "source_id": "paper.md",
+   "line": 4,
+   "offset": 0,
+   "evidence_quote": "We study sparse retrieval at scale",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A002",
+   "text": "report a 12.5% nDCG gain over BM25 on three benchmarks.",
+   "subject": "this work",
+   "relation": "report",
+   "object": "a 12.5% nDCG gain over BM25 on three benchmarks",
+   "qualifier": "over BM25 on three benchmarks",
+   "subject_type": "author_claim",
+   "source_id": "paper.md",
+   "line": 4,
+   "offset": 39,
+   "evidence_quote": "report a 12.5% nDCG gain over BM25 on three benchmarks.",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A003",
+   "text": "Retrieval quality degrades as corpora grow.",
+   "subject": "Retrieval quality",
+   "relation": "degrades",
+   "object": "as corpora grow",
+   "qualifier": "",
+   "subject_type": "named",
+   "source_id": "paper.md",
+   "line": 7,
+   "offset": 0,
+   "evidence_quote": "Retrieval quality degrades as corpora grow.",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A004",
+   "text": "However, prior work has not isolated the effect of",
+   "subject": "prior work",
+   "relation": "isolated",
+   "object": "the effect of",
+   "qualifier": "",
+   "subject_type": "named",
+   "source_id": "paper.md",
+   "line": 7,
+   "offset": 44,
+   "evidence_quote": "However, prior work has not isolated the effect of",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A005",
+   "text": "We propose a sparse-dense hybrid",
+   "subject": "this work",
+   "relation": "propose",
+   "object": "a sparse-dense hybrid",
+   "qualifier": "",
+   "subject_type": "author_claim",
+   "source_id": "paper.md",
+   "line": 8,
+   "offset": 17,
+   "evidence_quote": "We propose a sparse-dense hybrid",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A006",
+   "text": "keeps latency under 40 ms per query.",
+   "subject": "this work",
+   "relation": "keeps",
+   "object": "latency under 40 ms per query",
+   "qualifier": "under 40 ms per query",
+   "subject_type": "author_claim",
+   "source_id": "paper.md",
+   "line": 8,
+   "offset": 55,
+   "evidence_quote": "keeps latency under 40 ms per query.",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A007",
+   "text": "The mixing weight is tuned on a",
+   "subject": "The mixing weight",
+   "relation": "tuned",
+   "object": "on a",
+   "qualifier": "",
+   "subject_type": "named",
+   "source_id": "paper.md",
+   "line": 11,
+   "offset": 61,
+   "evidence_quote": "The mixing weight is tuned on a",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A008",
+   "text": "All experiments run on 8 A100 GPUs for 3 days.",
+   "subject": "All experiments",
+   "relation": "run",
+   "object": "on 8 A100 GPUs for 3 days",
+   "qualifier": "on 8 A100 GPUs for 3 days",
+   "subject_type": "named",
+   "source_id": "paper.md",
+   "line": 12,
+   "offset": 31,
+   "evidence_quote": "All experiments run on 8 A100 GPUs for 3 days.",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A009",
+   "text": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+   "subject": "this work's method",
+   "relation": "reaches",
+   "object": "nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement",
+   "qualifier": "for BM25",
+   "subject_type": "author_claim",
+   "source_id": "paper.md",
+   "line": 15,
+   "offset": 0,
+   "evidence_quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A010",
+   "text": "We only evaluate English corpora",
+   "subject": "this work",
+   "relation": "evaluate",
+   "object": "English corpora",
+   "qualifier": "",
+   "subject_type": "author_claim",
+   "source_id": "paper.md",
+   "line": 19,
+   "offset": 0,
+   "evidence_quote": "We only evaluate English corpora",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  },
+  {
+   "assertion_id": "A011",
+   "text": "do not test multilingual transfer.",
+   "subject": "this work",
+   "relation": "test",
+   "object": "multilingual transfer",
+   "qualifier": "",
+   "subject_type": "author_claim",
+   "source_id": "paper.md",
+   "line": 19,
+   "offset": 37,
+   "evidence_quote": "do not test multilingual transfer.",
+   "evidence_strength": "direct",
+   "spo_complete": true,
+   "status": "success",
+   "paper_meta": {
+    "paper_id": "paper",
+    "title": "Scaling Laws for Sparse Retrieval",
+    "authors": [
+     "not reported"
+    ],
+    "year": "not reported",
+    "version": "not reported",
+    "identifier": "not reported"
+   }
+  }
+ ],
+ "export_schema": [
+  "assertion_id",
+  "text",
+  "subject",
+  "relation",
+  "object",
+  "qualifier",
+  "subject_type",
+  "source_id",
+  "line",
+  "offset",
+  "evidence_quote",
+  "evidence_strength",
+  "spo_complete",
+  "paper_meta"
+ ],
+ "quality_rules": [
+  "一条断言只表达一个可独立判真的命题，保留条件与限定范围。",
+  "证据取能支撑该命题的最小充分原文片段，逐字来自输入材料。",
+  "主体、关系方向、作者、年份、版本与 DOI 必须来自输入，不从常识补全。",
+  "We/Our 等作者自述归一为 this work，并记 subject_type=author_claim。",
+  "SPO 不可靠时保留原文并标 pending，不伪造三元组。"
+ ],
+ "evidence": [
+  {
+   "claim": "We study sparse retrieval at scale",
+   "locator": {
+    "file": "paper.md",
+    "line": 4,
+    "offset": 0
+   },
+   "quote": "We study sparse retrieval at scale",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "report a 12.5% nDCG gain over BM25 on three benchmarks.",
+   "locator": {
+    "file": "paper.md",
+    "line": 4,
+    "offset": 39
+   },
+   "quote": "report a 12.5% nDCG gain over BM25 on three benchmarks.",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "Retrieval quality degrades as corpora grow.",
+   "locator": {
+    "file": "paper.md",
+    "line": 7,
+    "offset": 0
+   },
+   "quote": "Retrieval quality degrades as corpora grow.",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "However, prior work has not isolated the effect of",
+   "locator": {
+    "file": "paper.md",
+    "line": 7,
+    "offset": 44
+   },
+   "quote": "However, prior work has not isolated the effect of",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "We propose a sparse-dense hybrid",
+   "locator": {
+    "file": "paper.md",
+    "line": 8,
+    "offset": 17
+   },
+   "quote": "We propose a sparse-dense hybrid",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "keeps latency under 40 ms per query.",
+   "locator": {
+    "file": "paper.md",
+    "line": 8,
+    "offset": 55
+   },
+   "quote": "keeps latency under 40 ms per query.",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "The mixing weight is tuned on a",
+   "locator": {
+    "file": "paper.md",
+    "line": 11,
+    "offset": 61
+   },
+   "quote": "The mixing weight is tuned on a",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "All experiments run on 8 A100 GPUs for 3 days.",
+   "locator": {
+    "file": "paper.md",
+    "line": 12,
+    "offset": 31
+   },
+   "quote": "All experiments run on 8 A100 GPUs for 3 days.",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+   "locator": {
+    "file": "paper.md",
+    "line": 15,
+    "offset": 0
+   },
+   "quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "We only evaluate English corpora",
+   "locator": {
+    "file": "paper.md",
+    "line": 19,
+    "offset": 0
+   },
+   "quote": "We only evaluate English corpora",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  },
+  {
+   "claim": "do not test multilingual transfer.",
+   "locator": {
+    "file": "paper.md",
+    "line": 19,
+    "offset": 37
+   },
+   "quote": "do not test multilingual transfer.",
+   "source_id": "paper.md",
+   "strength": "direct",
+   "verbatim_hit": true,
+   "page": 1,
+   "numeric_trace_ok": true
+  }
+ ],
+ "verification": [
+  {
+   "name": "assertions_nonempty",
+   "passed": true,
+   "detail": "原子断言 11 条"
+  },
+  {
+   "name": "verbatim_all",
+   "passed": true,
+   "detail": "最小证据逐字命中 11/11"
+  },
+  {
+   "name": "spo_coverage",
+   "passed": true,
+   "detail": "SPO 完整 11/11 = 1.000"
+  },
+  {
+   "name": "export_schema",
+   "passed": true,
+   "detail": "导出字段 14 项，逐条一致"
+  },
+  {
+   "name": "quality_rules",
+   "passed": true,
+   "detail": "质量规则 5 条"
+  },
+  {
+   "name": "source_registered",
+   "passed": true,
+   "detail": "登记来源 1 篇"
+  },
+  {
+   "name": "page_trace",
+   "passed": true,
+   "detail": "evidence 带可解析页码 11/11"
+  },
+  {
+   "name": "numeric_trace",
+   "passed": true,
+   "detail": "claim 数字均可在 quote 中溯源；异常 0 条"
+  }
+ ],
+ "sources": [
+  {
+   "path": "C:\\Users\\86155\\AppData\\Local\\Temp\\skillrun-3_57fo9c\\input\\paper.md",
+   "sha256": "5201c35f9ca022025caa014e070404e8ff9e93fe6fbc8d351fce4939685a145d",
+   "role": "source-paper"
+  }
+ ],
+ "uncertainty": [
+  "来源材料未报告作者、年份、DOI 或版本时，相应字段写 not reported，不据常识补全。",
+  "SPO 不完整的小句保留原文并标 pending，需人工补主体/关系方向。"
+ ],
+ "changes": [
+  {
+   "before": "原始句子",
+   "after": "11 条原子断言",
+   "type": "atomize",
+   "reason": "仅在多动词句按连接词拆小句，每片仍逐字存在于原文"
+  },
+  {
+   "before": "We/Our 主语",
+   "after": "this work / this work's method",
+   "type": "author_norm",
+   "reason": "作者自述是可引用主体，归一后标 author_claim，不丢弃"
+  },
+  {
+   "before": "无元数据的断言",
+   "after": "1 篇论文的标题/作者/年份/版本/标识",
+   "type": "metadata",
+   "reason": "从输入抽元数据；缺项写 not reported，不编造"
+  }
+ ],
+ "needs_human_confirmation": [
+  "逐条确认原子断言粒度、主体与关系方向；重点复核 subject_type=author_claim 的归一结果。",
+  "核对每条最小证据是否确为支撑该命题的最短充分片段。"
+ ],
+ "generated_at": "2026-12-03T10:40:58Z",
+ "document_structure": {
+  "headings": [
+   {
+    "file": "source.md",
+    "line": 2,
+    "page": 1,
+    "quote": "# Scaling Laws for Sparse Retrieval"
+   },
+   {
+    "file": "source.md",
+    "line": 4,
+    "page": 1,
+    "quote": "## Abstract"
+   },
+   {
+    "file": "source.md",
+    "line": 7,
+    "page": 1,
+    "quote": "## 1 Introduction"
+   },
+   {
+    "file": "source.md",
+    "line": 11,
+    "page": 1,
+    "quote": "## 2 Method"
+   },
+   {
+    "file": "source.md",
+    "line": 15,
+    "page": 1,
+    "quote": "## 3 Results"
+   },
+   {
+    "file": "source.md",
+    "line": 19,
+    "page": 1,
+    "quote": "## 4 Limitations"
+   },
+   {
+    "file": "source.md",
+    "line": 22,
+    "page": 1,
+    "quote": "## References"
+   }
+  ],
+  "abstract": null,
+  "section_tree": [
+   {
+    "section_id": "SEC001",
+    "number": "",
+    "title": "# Scaling Laws for Sparse Retrieval",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 2,
+     "page": 1,
+     "quote": "# Scaling Laws for Sparse Retrieval"
+    }
+   },
+   {
+    "section_id": "SEC002",
+    "number": "",
+    "title": "## Abstract",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 4,
+     "page": 1,
+     "quote": "## Abstract"
+    }
+   },
+   {
+    "section_id": "SEC003",
+    "number": "",
+    "title": "## 1 Introduction",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 7,
+     "page": 1,
+     "quote": "## 1 Introduction"
+    }
+   },
+   {
+    "section_id": "SEC004",
+    "number": "",
+    "title": "## 2 Method",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 11,
+     "page": 1,
+     "quote": "## 2 Method"
+    }
+   },
+   {
+    "section_id": "SEC005",
+    "number": "",
+    "title": "## 3 Results",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 15,
+     "page": 1,
+     "quote": "## 3 Results"
+    }
+   },
+   {
+    "section_id": "SEC006",
+    "number": "",
+    "title": "## 4 Limitations",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 19,
+     "page": 1,
+     "quote": "## 4 Limitations"
+    }
+   },
+   {
+    "section_id": "SEC007",
+    "number": "",
+    "title": "## References",
+    "level": 1,
+    "anchor": {
+     "file": "source.md",
+     "line": 22,
+     "page": 1,
+     "quote": "## References"
+    }
+   }
+  ],
+  "captions": [
+   {
+    "caption": "Table 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "anchor": {
+     "file": "source.md",
+     "line": 17,
+     "page": 1,
+     "quote": "Table 1: Retrieval quality across three datasets. Latency stays below 40 ms."
+    },
+    "kind": "table"
+   }
+  ],
+  "figures": [],
+  "tables": [
+   {
+    "caption": "Table 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "anchor": {
+     "file": "source.md",
+     "line": 17,
+     "page": 1,
+     "quote": "Table 1: Retrieval quality across three datasets. Latency stays below 40 ms."
+    },
+    "kind": "table"
+   }
+  ],
+  "formulas": [],
+  "references": [
+   {
+    "file": "source.md",
+    "line": 23,
+    "page": 1,
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR."
+   },
+   {
+    "file": "source.md",
+    "line": 24,
+    "page": 1,
+    "quote": "[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP."
+   }
+  ],
+  "page_basis": "paper: 60 lines per virtual page"
+ }
+}

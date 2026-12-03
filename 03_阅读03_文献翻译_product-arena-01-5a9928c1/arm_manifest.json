@@ -1,0 +1,65 @@
+{
+ "arm_version": "1.1",
+ "paper": {
+  "challenge_id": "product-arena-01-5a9928c1",
+  "title": "文献翻译"
+ },
+ "entrypoint": "src/reproduce.py",
+ "entrypoint_args": [
+  "--input",
+  "input/case.json",
+  "--workdir",
+  ".",
+  "--output",
+  "output"
+ ],
+ "environment": {
+  "python_version": "3.9+",
+  "dependencies": "pypdf (optional, PDF only); stdlib otherwise",
+  "extra_packages": [
+   "pypdf"
+  ],
+  "gpu_required": false,
+  "estimated_runtime_minutes": 0.2
+ },
+ "execution": {
+  "ran_at": "2026-12-03T18:40:51",
+  "ran_by": "agent:workbuddy",
+  "wall_time_s": 0.255,
+  "exit_code": 0,
+  "log_path": "execution/run.log",
+  "artifacts": [
+   "execution/results/result.json",
+   "execution/results/baseline.json",
+   "execution/results/compare.json"
+  ]
+ },
+ "characterization": {
+  "path": "characterization.json"
+ },
+ "expected_outputs": [
+  {
+   "id": "result",
+   "path": "execution/results/result.json",
+   "produced_by": "src/reproduce.py"
+  },
+  {
+   "id": "baseline",
+   "path": "execution/results/baseline.json",
+   "produced_by": "src/reproduce.py"
+  },
+  {
+   "id": "compare",
+   "path": "execution/results/compare.json",
+   "produced_by": "src/reproduce.py"
+  }
+ ],
+ "handoff": {
+  "status": "ready",
+  "modality_notes": {
+   "skills": "SKILL.md + src/ 实现",
+   "execution": "execution/run.log 与 execution/results/ 为真实运行产物",
+   "characterization": "characterization.json 记录量化偏差与失效模式"
+  }
+ }
+}
