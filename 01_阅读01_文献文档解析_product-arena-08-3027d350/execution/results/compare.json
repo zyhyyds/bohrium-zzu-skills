@@ -1,0 +1,38 @@
+{
+ "contract_fill": {
+  "skill": {
+   "present": 5,
+   "non_empty": 5,
+   "total": 5
+  },
+  "baseline": {
+   "present": 2,
+   "non_empty": 0,
+   "total": 5
+  }
+ },
+ "evidence_items": {
+  "skill": 40,
+  "baseline": 0
+ },
+ "structure": {
+  "skill": {
+   "sections": 19,
+   "tables": 2,
+   "table_rows": 39
+  },
+  "baseline": {
+   "sections": 0,
+   "tables": 0,
+   "table_rows": 0
+  }
+ },
+ "quote_hit_rate": {
+  "skill": 1.0
+ },
+ "runtime_s": {
+  "skill": 0.961,
+  "baseline": 0.001
+ },
+ "note": "同一输入、同一机器、同一口径；baseline 不做结构化，结构化计数为 0 属预期。"
+}
