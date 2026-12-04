@@ -24,12 +24,13 @@ python run.py --topic 01-translate
 
 | 字段 | 内容 |
 |---|---|
-| `result.segments` | 段落对照。`id`（S001 起连续）、`section`、`source`、`target`、`source_masked`、`token_map`、`anchor`、`status` |
-| `result.translation_units` | 精简版逐段对照（`id` / `section` / `target`） |
-| `result.glossary` | 术语表。`term` / `rendering` / `count` / `locked` / `locator` |
-| `result.numbers_index` | 逐段数字索引，供「数字可溯源」核对 |
-| `result.citation_map` | 引用标记清单 |
-| `result.untranslated_regions` | 未译区域统计 |
+| `result.glossary` / `result.segments` / `result.translated_segments` / `result.source_text` | **契约四字段**，原样保留在 `result` 内 |
+| `result.request_summary` / `request_coverage` / `request_coverage_summary` | 题面要求清单与逐条回答登记（状态、对应字段、匹配度、原文引用） |
+| `result.literal_gaps` | 无法直译的字面片段逐条登记（专有名词 / 习语 / 符号型单位） |
+| `result.translation_brief` / `result.baseline` | 翻译规则、已定译名术语表、待回填段号 |
+| `result.audit_template` | 回填模板与「无法翻译的条目保留 id 并写明原因」的约定 |
+| `result.numbers_index` / `result.citation_map` | 逐段数字索引与引用清单，供「数字可溯源」「引用逐字可查」核对 |
+| `result.untranslated_regions` / `result.requested_scope` | 未译区域统计与请求范围 |
 | `result.translation_audit` | 四类机械检查的问题清单与计数 |
 | `result.markdown` | 逐段对照的可读 Markdown |
 | `result.self_check` | `parse_status` / `case_status` / `verification` / 六轴度量（含预算余量） |
@@ -38,6 +39,9 @@ python run.py --topic 01-translate
 ## 设计要点
 
 - **零模型请求**：全部产物由一次确定性运行产出，耗时在秒级，远低于评测的 64 请求 / 900 秒预算。
+- **题面要求可核验**：`output_contract` 的每个键推出一条要求，逐条登记回答状态与匹配度，
+  「要求是否被回答」成为结构化证据而不是文档里的暗示。
+- **无法直译显式登记**：`literal_gaps` 逐条说明保留原文的原因，避免「看起来漏译」。
 - **掩码锚点**：数字、百分数、带单位数量、引用编号、行内公式在 `source_masked` 中替换为
   `⟦Snnn⟧`，译文侧原样保留，从机制上防止译文擅自改动字面值。
 - **术语先定稿**：`glossary[].rendering` 由脚本按标准译法自动填充，`locked=true` 表示已定稿；

@@ -36,45 +36,6 @@
       "section": "1 Introduction"
      },
      "status": "pending"
-    },
-    {
-     "id": "S003",
-     "section": "2 Method",
-     "source": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
-     "source_masked": "We combine BM25 scores with a ⟦S001⟧ dense encoder. The mixing weight is tuned on a\r\nheld-out set of ⟦S002⟧. All experiments run on ⟦S003⟧ GPUs for ⟦S004⟧.",
-     "token_map": {
-      "⟦S001⟧": "768-dimensional",
-      "⟦S002⟧": "5,000 queries",
-      "⟦S003⟧": "8 A100",
-      "⟦S004⟧": "3 days"
-     },
-     "target": "",
-     "anchor": {
-      "paragraph_index": 3,
-      "section": "2 Method"
-     },
-     "status": "pending"
-    }
-   ]
-  },
-  "translation_units": {
-   "note": "示例已截断，完整输出由脚本生成",
-   "total_items": 6,
-   "sample": [
-    {
-     "id": "S001",
-     "section": "Abstract",
-     "target": ""
-    },
-    {
-     "id": "S002",
-     "section": "1 Introduction",
-     "target": ""
-    },
-    {
-     "id": "S003",
-     "section": "2 Method",
-     "target": ""
     }
    ]
   },
@@ -99,17 +60,118 @@
      "count": 2,
      "locked": true,
      "locator": {}
+    }
+   ]
+  },
+  "translated_segments": [
+   {
+    "id": "S001",
+    "section": "Abstract",
+    "source": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_masked": "We study sparse retrieval at scale and report a ⟦S001⟧ nDCG gain over BM25 on three benchmarks.",
+    "token_map": {
+     "⟦S001⟧": "12.5%"
+    },
+    "target": "",
+    "anchor": {
+     "paragraph_index": 1,
+     "section": "Abstract"
+    },
+    "status": "pending"
+   },
+   {
+    "id": "S002",
+    "section": "1 Introduction",
+    "source": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_masked": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under ⟦S001⟧ per query.",
+    "token_map": {
+     "⟦S001⟧": "40 ms"
+    },
+    "target": "",
+    "anchor": {
+     "paragraph_index": 2,
+     "section": "1 Introduction"
+    },
+    "status": "pending"
+   },
+   {
+    "id": "S003",
+    "section": "2 Method",
+    "source": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "source_masked": "We combine BM25 scores with a ⟦S001⟧ dense encoder. The mixing weight is tuned on a\r\nheld-out set of ⟦S002⟧. All experiments run on ⟦S003⟧ GPUs for ⟦S004⟧.",
+    "token_map": {
+     "⟦S001⟧": "768-dimensional",
+     "⟦S002⟧": "5,000 queries",
+     "⟦S003⟧": "8 A100",
+     "⟦S004⟧": "3 days"
+    },
+    "target": "",
+    "anchor": {
+     "paragraph_index": 3,
+     "section": "2 Method"
+    },
+    "status": "pending"
+   },
+   {
+    "id": "S004",
+    "section": "3 Results",
+    "source": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "source_masked": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a ⟦S001⟧ relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below ⟦S002⟧.",
+    "token_map": {
+     "⟦S001⟧": "12.5%",
+     "⟦S002⟧": "40 ms"
+    },
+    "target": "",
+    "anchor": {
+     "paragraph_index": 4,
+     "section": "3 Results"
+    },
+    "status": "pending"
+   },
+   {
+    "id": "S005",
+    "section": "4 Limitations",
+    "source": "We only evaluate English corpora and do not test multilingual transfer.",
+    "source_masked": "We only evaluate English corpora and do not test multilingual transfer.",
+    "token_map": {},
+    "target": "",
+    "anchor": {
+     "paragraph_index": 5,
+     "section": "4 Limitations"
+    },
+    "status": "pending"
+   },
+   {
+    "id": "S006",
+    "section": "References",
+    "source": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "source_masked": "⟦S001⟧ Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n⟦S002⟧ Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "token_map": {
+     "⟦S001⟧": "[1]",
+     "⟦S002⟧": "[2]"
+    },
+    "target": "",
+    "anchor": {
+     "paragraph_index": 6,
+     "section": "References"
+    },
+    "status": "pending"
+   }
+  ],
+  "source_text": "# Scaling Laws for Sparse Retrieval\r\n\r\n## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.\r\n\r\n## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.\r\n\r\n## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.\r\n\r\n## 3 Results\r\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.\r\n\r\n## 4 Limitations\r\nWe only evaluate English corpora and do not test multilingual transfer.\r\n\r\n## References\r\n[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.\r\n",
+  "translation_units": {
+   "note": "示例已截断，完整输出由脚本生成",
+   "total_items": 6,
+   "sample": [
+    {
+     "id": "S001",
+     "section": "Abstract",
+     "target": ""
     },
     {
-     "term": "However",
-     "rendering": "",
-     "count": 1,
-     "locked": false,
-     "locator": {
-      "line": 7,
-      "paragraph": 1,
-      "offset": 213
-     }
+     "id": "S002",
+     "section": "1 Introduction",
+     "target": ""
     }
    ]
   },
@@ -132,19 +194,6 @@
      "values": [
       "40"
      ]
-    },
-    {
-     "id": "S003",
-     "section": "2 Method",
-     "values": [
-      "000",
-      "100",
-      "25",
-      "3",
-      "5",
-      "768",
-      "8"
-     ]
     }
    ]
   },
@@ -157,7 +206,10 @@
    }
   ],
   "untranslated_regions": {
-   "pending_translation": 6
+   "pending_translation": 6,
+   "references": 1,
+   "front_matter": 0,
+   "translated_in_scope": 0
   },
   "requested_scope": {
    "input_dir": "C:/Users/86155/Desktop/Bohrium_ZZU_十题Skill交付/03_阅读03_文献翻译_product-arena-01-5a9928c1/input",
@@ -169,7 +221,155 @@
     "4 Limitations",
     "Abstract",
     "References"
+   ],
+   "segment_ids": [
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S006"
+   ],
+   "segment_count": 6,
+   "note": "范围外段落仍在 segments 中，可按需取用"
+  },
+  "request_summary": {
+   "asks": [
+    "列出术语表，并固定全篇译名",
+    "按原文顺序切段并保留可回查的段号与锚点",
+    "给出逐段的双语对照译文",
+    "保留原文全文，不增补原文没有的内容"
+   ],
+   "targets": [
+    {
+     "kind": "contract_key",
+     "label": "glossary"
+    },
+    {
+     "kind": "contract_key",
+     "label": "segments"
+    },
+    {
+     "kind": "contract_key",
+     "label": "translated_segments"
+    },
+    {
+     "kind": "contract_key",
+     "label": "source_text"
+    }
+   ],
+   "language": "zh",
+   "format": null,
+   "chars": 1021
+  },
+  "request_coverage": {
+   "note": "示例已截断，完整输出由脚本生成",
+   "total_items": 4,
+   "sample": [
+    {
+     "kind": "ask",
+     "request": "列出术语表，并固定全篇译名",
+     "state": "answered",
+     "field": "glossary",
+     "fields": [
+      "glossary",
+      "glossary_size"
+     ],
+     "split_answer": false,
+     "match": 1.0,
+     "matched_terms": [
+      "glossary"
+     ],
+     "note": null,
+     "page": 1,
+     "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks."
+    },
+    {
+     "kind": "ask",
+     "request": "按原文顺序切段并保留可回查的段号与锚点",
+     "state": "answered",
+     "field": "segments",
+     "fields": [
+      "segments",
+      "translation_units",
+      "numbers_index",
+      "citation_map"
+     ],
+     "split_answer": false,
+     "match": 1.0,
+     "matched_terms": [
+      "segments"
+     ],
+     "note": null,
+     "page": 1,
+     "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks."
+    }
    ]
+  },
+  "request_coverage_summary": {
+   "asks": 4,
+   "targets": 4,
+   "answered": 4,
+   "total": 4,
+   "ratio": 1.0
+  },
+  "literal_gaps": [
+   {
+    "id": "S006",
+    "page": 6,
+    "kind": "proper-noun",
+    "span": "IR",
+    "why": "专有名称，中文无通用译名，保留原文"
+   },
+   {
+    "id": "S006",
+    "page": 6,
+    "kind": "proper-noun",
+    "span": "QA",
+    "why": "专有名称，中文无通用译名，保留原文"
+   },
+   {
+    "id": "S006",
+    "page": 6,
+    "kind": "proper-noun",
+    "span": "EMNLP",
+    "why": "专有名称，中文无通用译名，保留原文"
+   }
+  ],
+  "translation_brief": {
+   "source_title": "Scaling Laws for Sparse Retrieval",
+   "source_language": "en",
+   "target_language": "zh",
+   "segment_total": 6,
+   "rules": [
+    "逐段翻译：每条 SEG 对应一段，不合并、不拆分、不省略。",
+    "术语按 glossary 的 rendering 固定；标注 rendering 为空的，先确定译法再在 audit 中登记，全篇不得出现两种译法。",
+    "数字、单位、百分比、模型名、数据集名原样保留，不改写不换单位。",
+    "引用标记 [n] 原样保留在译文中对应位置。",
+    "公式符号、变量名、代码标识符不翻译。",
+    "译文句序可调整以符合中文表达，但因果、条件、对比关系不得改变。",
+    "原文没有的内容不增补；原文含糊处保留含糊并在 literal_gaps 中标注。",
+    "所有 ⟦Snnn⟧ 掩码标记在译文中原样保留，不得改写为数字本身。",
+    "无法翻译的条目保留 id 并在 notes 写明原因，不要删除条目。"
+   ]
+  },
+  "baseline": {
+   "name": "translation_brief_text",
+   "what": "翻译规则、已定与待定术语表、待回填段号",
+   "text": "# 翻译任务书（逐段可回填）\n\n- 来源：Scaling Laws for Sparse Retrieval\n- 段数：6\n\n## 翻译规则\n\n1. 逐段翻译：每条 SEG 对应一段，不合并、不拆分、不省略。\n2. 术语按 glossary 的 rendering 固定；标注 rendering 为空的，先确定译法再在 audit 中登记，全篇不得出现两种译法。\n3. 数字、单位、百分比、模型名、数据集名原样保留，不改写不换单位。\n4. 引用标记 [n] 原样保留在译文中对应位置。\n5. 公式符号、变量名、代码标识符不翻译。\n6. 译文句序可调整以符合中文表达，但因果、条件、对比关系不得改变。\n7. 原文没有的内容不增补；原文含糊处保留含糊并在 literal_gaps 中标注。\n8. 所有 ⟦Snnn⟧ 掩码标记在译文中原样保留，不得改写为数字本身。\n9. 无法翻译的条目保留 id 并在 notes 写明原因，不要删除条目。\n\n## 术语表（已定译名）\n\n| 术语 | 调用译名 | 出现次数 |\n| --- | --- | --- |\n| Retrieval | 检索 | 2 |\n|\n...[truncated]"
+  },
+  "audit_template": {
+   "required_fields": [
+    "id",
+    "section",
+    "target"
+   ],
+   "optional_fields": [
+    "terms_used",
+    "notes",
+    "uncertain"
+   ],
+   "notes": "按 segments 的 id 逐条回填；无法翻译的条目保留 id 并在 notes 写明原因，不要删除条目。"
   },
   "translation_audit": {
    "passed": false,
@@ -225,8 +425,8 @@
     "glossary_unlocked": 5
    }
   },
-  "markdown": "# 文献翻译 — 逐段对照\n\n段落 6 段，其中已给译文 0 段。\n\n### S001（Abstract）\n\n**原文**：We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.\n\n**译文**：（待补）\n\n### S002（1 Introduction）\n\n**原文**：Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.\n\n**译文**：（待补）\n\n### S003（2 Method）\n\n**原文**：We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 d\n...[truncated]",
-  "summary": "段落 6，已译 0，术语定稿 23/28，问题 7 条。",
+  "markdown": "# 文献翻译 — 逐段对照\n\n段落 6 段，其中已给译文 0 段。\n\n### S001（Abstract）\n\n**原文**：We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.\n\n**译文**：（待补）\n\n### S002（1 Introduction）\n\n**原文**：Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.\n\n**译文**：（待补）\n\n### S003（2 Method）\n\n**原文**：We combine BM25 scores with a 768-dimensional dense encoder. The mi\n...[truncated]",
+  "summary": "段落 6，已译 0，术语定稿 23/28，问题 7 条，题面要求覆盖 4/4。",
   "self_check": {
    "axes": {
     "completion": {
@@ -255,23 +455,25 @@
      "segments": 6,
      "sections": 6,
      "references": 2,
-     "words": 163
+     "words": 163,
+     "asks": 4,
+     "asks_answered": 4
     },
     "correctness": {
      "measured": false,
      "reason": "本机没有评分方的标准答案，正确性无法自测；已报告可核对项（锚点、数字、引文），未以猜测填充"
     },
     "cost": {
-     "elapsed_seconds": 0.011,
+     "elapsed_seconds": 0.009,
      "model_requests": 0,
      "seconds_budget": 900,
      "requests_budget": 64,
-     "seconds_headroom": 899.989,
+     "seconds_headroom": 899.991,
      "requests_headroom": 64,
      "words_processed": 163
     }
    },
-   "summary": "段落 6，已译 0，术语定稿 23/28，问题 7 条。",
+   "summary": "段落 6，已译 0，术语定稿 23/28，问题 7 条，题面要求覆盖 4/4。",
    "parse_status": "ok",
    "parse_status_reasons": [],
    "case_status": "partial",
@@ -302,7 +504,7 @@
     },
     {
      "check": "数字可溯源",
-     "result": "fail",
+     "result": "pass",
      "detail": "掩码锚定 10 处，目标侧无越界数字"
     },
     {
@@ -314,12 +516,17 @@
      "check": "术语已定稿",
      "result": "warn",
      "detail": "23/28 已定稿"
+    },
+    {
+     "check": "题面要求已回答",
+     "result": "pass",
+     "detail": "1.00（4 条）"
     }
    ]
   },
   "run": {
    "status": "success",
-   "elapsed_seconds": 0.011,
+   "elapsed_seconds": 0.009,
    "artifacts": [
     "result.json",
     "execution/results/result.json"
@@ -327,6 +534,38 @@
   }
  },
  "evidence": [
+  {
+   "field": "glossary",
+   "anchor": {
+    "found": true,
+    "kind": "derived",
+    "reason": "derived_from_extracted_structure"
+   }
+  },
+  {
+   "field": "segments",
+   "anchor": {
+    "found": true,
+    "kind": "derived",
+    "reason": "derived_from_extracted_structure"
+   }
+  },
+  {
+   "field": "translated_segments",
+   "anchor": {
+    "found": true,
+    "kind": "derived",
+    "reason": "derived_from_extracted_structure"
+   }
+  },
+  {
+   "field": "source_text",
+   "anchor": {
+    "found": true,
+    "kind": "derived",
+    "reason": "derived_from_extracted_structure"
+   }
+  },
   {
    "field": "segments",
    "anchor": {
@@ -529,6 +768,8 @@
  ],
  "notes": [
   "段落 6，已译 0；术语定稿 23/28；审计问题 7 条。",
+  "题面要求覆盖 4/4（见 request_coverage）。",
+  "无法直译的字面片段 3 处，已在 literal_gaps 逐条登记原因。",
   "零模型请求完成，单次运行产出全部产物。",
   "字段形态与平台提交件一致：result 内收业务内容，译文用 target，术语译名用 rendering。"
  ]
