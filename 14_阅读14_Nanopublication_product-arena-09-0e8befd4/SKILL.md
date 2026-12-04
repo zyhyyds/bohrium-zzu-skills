@@ -1,80 +1,103 @@
 ---
-name: reading14-assertion-pipeline
-description: 把文献结论拆成可发布的 nanopublication 断言：主张、证据、来源三层分离，逐条带原文引用与质量规则。
+name: reading14-nanopublication
+description: 把论文结论拆成可独立判真的原子断言，绑定最小充分证据与来源元数据，导出机器可读结构。
 ---
 
-# Nanopublication
-
-面向「Nanopublication」的 Agent Skill。输入文献全文与 case.json 的 output_contract，输出带锚点、可复核的结构化结果。
+# 阅读14｜Nanopublication
 
 ## 何时使用
+需要把一段科研结论转成断言—证据—来源三元组结构时使用。可只做断言拆解、证据绑定、来源元数据、质量检查或结构化导出之一。
 
-- 需要把原始材料整理成 `assertions/export_schema/quality_rules` 这类结构化结果时。
-- 结论必须能回到原文位置、并且允许标注"无法判断"时。
-- 需要在同一次运行里同时取得 baseline 与 skill 的对照数据时（`src/reproduce.py` 一次跑完）。
+## 自动产出优先（v4）
+本 Skill 的分工是明确的：
 
-## 输入 / 输出
+- **脚本自动完成**：断言候选（完整句子）、SPO 候选、质量规则、导出 schema；
+- **必须由 Agent 完成**：`status=unstructured` 的断言需 Agent 拆分主谓宾；脚本只在三元组完全可靠时才标 `structured`，避免碎片化。
 
-| 项 | 说明 |
-|---|---|
-| 输入 | 文献全文与 case.json 的 output_contract |
-| 契约 | `case.json` 的 `output_contract`，字段为 `assertions`, `export_schema`, `quality_rules` |
-| 输出 | `result.json`：`case_id` + 全部契约字段 + `parse` + `case_status` + `result` 镜像 + `evidence` |
-| 状态 | `parse.status` 表示能否解析，`case_status` 表示契约是否答完，两者独立 |
+脚本产物是**可核验的骨架**，不是最终答案。只跑脚本不回填，等于交付半成品。自动产出的部分如下：
+- 阅读类：块/章节/题注/表格/公式/引用位置直接从真实文件抽取，附页码与 block_id 锚点；
+- 写作类：可安全自动化的改写（冗余表达、术语统一、编号连锁更新）直接落到成品文本；
+- 结构化类：实体、关系、断言、参数、笔记卡片等由脚本按规则抽取并绑定来源。
+Agent 的职责是**核对、修正与回填**：抽查脚本产物与原文是否一致、补齐脚本无法判断的部分（语义、专业译名、作者主张强度、译文）、把不确定项写入 `uncertainty`。
+执行顺序按平台建议的**先落盘、再增量**：
 
-## Workflow
+1. 先跑脚本，把可交付的 `result.json` 与配套 json 写入 `/app/output`（此时已可提交）；
+2. 再按缺口清单逐项回填，每完成一批就重跑脚本或 `--validate`，保证磁盘上始终有一份完整结果；
+3. 预算（64 次请求 / 900 秒）不足时**停止回填并保留当前产物**，把未完成项写进 `uncertainty` 与 `needs_human_confirmation`，不要为了做完而导致运行中断或输出为空。
 
-1. 读 `case.json`，按 `output_contract` 逐项确认必需字段，缺项先登记再处理。
-2. 用 `src/solver.py` 解析材料，按本题方法产出结构化结果：
-   - 用命名元组固定断言三元组（主张/证据/来源），生成器逐段产出，避免一次性构造大对象。
-   - 每条断言必须有原文引用与定位，无引用的主张降级为 hypothesis 而非 assertion。
-   - 质量规则显式化：主张强度、证据类型、是否可复现，逐条打分而不合并成总分。
-   - export_schema 给出可导出格式与字段映射，保证结果可被外部系统消费。
-3. 每条证据写 `locator`（page/line/section）与 `quote`，回原文逐字核验。
-4. 未命中、缺字段、相互冲突的条目写入 `uncertainty`，不删除、不猜测。
-5. 依据校验结果决定 `parse.status` 与 `case_status`，不预设 `success`。
-6. 运行 `python src/reproduce.py --input input/case.json --material <材料> --workdir . --output output` 复核全套产物。
+**必须由 Agent 完成的部分仍然要做**，但要按上面的顺序做，而不是一次性做完再落盘。
 
-## 评分维度对照
+## 单次运行的工作量上限
 
-本题评分维度与分值来自题面，下表中每一项都能落到具体文件，评审可直接核对。
+评测预算有限（64 次请求 / 900 秒 / 单响应 16384 tokens）。按以下上限执行：
 
-| 评分维度（题面） | 本作品证据 | 位置 |
+- 拆分主谓宾**最多前 8 条**断言；其余保持 `pending` 并保留原文；
+- 每条断言只做一次抽取尝试，不做多轮改写；
+- 任何单步操作失败后**只重试 1 次**，仍失败就写入 `uncertainty` 并继续；
+- 达到上限后立即输出结果。
+
+## 硬性规则
+1. 一条断言只表达一个可判真假的命题，保留原始条件与限定范围。
+2. 证据取最小充分片段，必须能回到原文位置；区分直接证据与间接推论。
+3. 主体、关系方向、年份、版本、DOI 来自输入材料，不凭常识补全。
+4. 找不到支撑片段的断言保留并标 unsupported，不删改原文。
+5. 导出字段与序列化形态固定，下游无需人工清洗。
+
+## 工作流
+1. 运行 `python scripts/solve.py --input /input --output /app/output`，得到 `assertion_candidates` 与 `export_schema`。
+2. 逐条判定粒度：含并列、因果、转折的候选继续拆分，直到每条只有一个主体和一个关系。
+3. 为每条断言填 subject、relation、qualifier；关系类型用受控词表（support / improve / use / compare / contradict）。
+4. 绑定最小证据片段：必须是原文连续短引 + source_id + 位置；间接推论标 indirect。
+5. 补来源元数据：论文标识、作者、年份、版本、DOI，只取输入里真实存在的值。
+6. 跑质量检查：断言过宽、证据不足、主体混淆、关系方向错误、来源缺失，逐条写判定依据。
+7. 回填 result.json 全部字段与 status。
+
+## 脚本输出
+`assertion_candidates`：候选断言、来源、位置。`export_schema`：固定导出字段。`quality_rules`：检查规则。
+
+## 限制
+
+断言以**完整句子**为最小单位，不按连接词切分（切分会产生缺主语的碎片）。SPO 只在 claim 动词明确、主宾非空且主语不是裸代词时填写，否则整条标 `pending`，不伪造三元组。作者、年份、版本、标识符只在文首前 15 行检索，缺失标 `not reported`；不把参考文献里的年份当作本文年份。
+
+## 失败处理
+- 无文本层：status=unknown，不生成断言。
+- 证据跨图表：标 indirect 并列入人工确认。
+- 源内冲突：两条都保留，不合并。
+
+## 触发边界
+- 触发：输入目录存在真实科研材料（论文文本、PDF、稿件、文献库、配置/日志或 LaTeX 工程），且任务要求产出本次运行的结构化结果并能回到原文/源码定位。
+- 不触发：用户只要段落摘要或泛泛结论时不触发；无文本层时不得凭常识生成断言。
+- 触发后先运行脚本建立锚点与候选清单，再由 Agent 读取真实材料逐条核对与回填；不得跳过后一步直接交付脚本骨架。
+
+## 增益证据与自检闸门
+1. 脚本会在输出目录同时生成 `result.json`、`verification.json`、`comparison.json`、`audit.json`、`run.log`、`change_log.md`。
+2. 检查 `audit.json`：`passed=false` 时禁止把 `result.json` 的 `status` 写成 `success`；先修复或写入 `uncertainty`，再重跑脚本。
+3. 打开 `comparison.json`：脚本已自动从本次真实检查项与结果字段生成各维度的 `skill_evidence` 初稿（标记为 auto_draft）。逐项确认或补充，让它准确指向 `result.json` 的具体字段或 `evidence[].locator`；确认后把 `status` 改为 confirmed。脚本无法观测的维度（如耗时）标记为 not_observable，需人工补充或保留 not observed，不得编造。对照维度：断言原子化粒度、主体/关系方向准确率、最小充分证据命中率、来源元数据完整率、导出可直接解析率、人工拆分耗时。
+4. `baseline_observation` 保持 `not observed`，除非本次输入中确实包含基础 Agent 的可观察结果；平台会独立运行基础 Agent 对照，不得编造对照数值或分数。
+5. 在 `change_log.md` 中说明本次相对"直接按题目自由发挥"多做了哪些可核验动作（锚点、守恒检查、编号同步、追问清单等）。
+6. 回填完成后运行 `python scripts/solve.py --validate --output /app/output`。它会重审 `result.json` 与 `comparison.json`，更新 `audit.json` 和 `validation_report.json`；只有 `passed=true` 且 `status` 与审计结论一致时才算完成。
+
+
+## 交付清单（对应评分点）
+- 任务完成度：题目要求的全部动作与全部输入文件都已处理，输出不是候选骨架。
+- 结果正确性：数字、单位、引用/图表编号、限定强度、主体关系方向逐项核对通过。
+- 结果完整性：output_contract 全部字段保留；缺失项写 not reported 而不是留空或臆造。
+- 结果可核验性：每条关键结论有 `evidence[].locator`，可回到文件/行号/段落/块 ID。
+- 增益可验证性：`verification.json` 已通过，`comparison.json` 已用本次真实证据回填。
+- 可靠体验：异常情形已在 `uncertainty` / `needs_human_confirmation` 中分类说明。
+
+## 交付检查
+- [ ] 20 条以上断言样例或题集可复用
+- [ ] 每条断言有主体、关系、限定、证据、来源
+- [ ] 受控词表与字段字典齐全
+
+## 异常处理矩阵
+
+| 情况 | 处置 | 输出的 status |
 |---|---|---|
-| 实际效果 · 任务完成度 15 | 求解器按 output_contract 逐字段产出结构化结果 | `execution/results/result.json` |
-| 实际效果 · 结果正确性 15 | 逐字回查：每条 quote 回原文比对，未命中进 uncertainty | `execution/results/result.json → verification` |
-| 实际效果 · 结果完整性 5 | 合同字段填充率经同一口径统计 | `execution/results/compare.json → contract_fill` |
-| 实际效果 · 结果可核验性 5 | 证据带 page/line 锚点与原文片段 | `result.json → evidence` |
-| 使用增益 · 质量增益 15 | 同一输入下 baseline 与 skill 的同口径对照 | `docs/BASELINE.md、compare.json` |
-| 使用增益 · 效率增益 5 | 两者运行耗时并列记录 | `compare.json → runtime_s` |
-| 使用增益 · 增益可验证性 5 | 对照可一键复现，产物全部落盘 | `src/reproduce.py` |
-| 创新增益 · 新增能力 5 | 基础 Agent 纯文本提取无法完成的能力 | `docs/METHOD.md` |
-| 创新增益 · 方法改进 5 | 具体算法改动与取舍 | `docs/METHOD.md` |
-| 创新增益 · 创新证据 5 | 相对参照实现的量化偏差与验证脚本 | `characterization.json → deviations_from_paper` |
-| 可靠体验 · 调用与易用性 3 | 安装、调用、示例齐全 | `README.md、examples/` |
-| 可靠体验 · 运行稳定性 4 | 已验证的参数与版式范围 | `characterization.json → envelope` |
-| 可靠体验 · 异常处理 3 | 每类异常的条件、症状与处置 | `docs/ROBUSTNESS.md、characterization.json → failure_modes` |
-| 生态贡献 · 文档完整性 3 | 用途/依赖/调用/限制/维护 | `README.md、docs/` |
-| 生态贡献 · 资源可复用性 4 | 脚本与模板可被他人直接复用 | `docs/REUSE.md、templates/` |
-| 生态贡献 · 分享推广价值 3 | 最小示例与可直接套用的骨架 | `examples/` |
-
-## Validation
-
-1. `result.json` 存在，`case_id` 与 `case.json` 一致。
-2. `output_contract` 每个字段在根级有值，并在 `result` 中镜像一份。
-3. 每条 evidence 带 locator 与 quote，且 quote 能在材料中逐字找到。
-4. `verification` 逐条列出 pass/fail；任一条为 false 时 `case_status` 不得为 `success`。
-5. `execution/results/compare.json` 中 baseline 与 skill 使用同一口径。
-6. `python -m py_compile src/*.py` 无语法错误。
-
-## Failure modes
-
-| 条件 | 处置 | case_status |
-|---|---|---|
-| 主张无原文支撑 | 降级为 hypothesis 并在 quality_rules 标记 | `partial` |
-| 同一主张多来源冲突 | 拆成多条断言各自带来源，不合并 | `partial` |
-| 文献非英文 | 保留原文引用并给译文，标注 language | `partial` |
-
-## Budget
-
-单次运行预算：64 次模型请求 / 900 秒 / 单响应 16384 tokens。`reproduce.py` 先落盘结果再增量改进，任何阶段失败都保留可诊断产物。
+| 输入目录为空 / 找不到材料 | 不编造内容，输出空结果并说明缺失项 | `unknown` |
+| 文件编码异常（GBK/GB18030/乱码） | 多编码探测后读取；仍失败则记录文件名与失败原因 | `partial` |
+| PDF 无文字层 / 扫描件 | 明确标注需 OCR，不把空文本当解析结果 | `partial` |
+| 加密或权限受限文件 | 不做解密尝试，说明无法读取的具体原因 | `refuse` |
+| 材料超长 / 超出预算 | 先落盘已完成部分，标注截断位置 | `partial` |
+| 重复运行 | 覆盖同名产物，结果确定可复现 | 同上次 |

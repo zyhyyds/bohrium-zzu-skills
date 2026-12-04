@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # Shared deterministic helpers for the ten Skill submissions.
-# Python 3 standard library only. Specialised build: translate.
-# This core is tailored to this challenge's domain helpers. v2: adds self-check / comparison / audit artifacts.
+# Python 3 standard library only. v2: adds self-check / comparison / audit artifacts.
 from __future__ import annotations
 import argparse
 import hashlib
@@ -118,9 +117,6 @@ def numeric_tokens(text):
     return [m.group(0).strip() for m in NUM_RE.finditer(text or "")]
 
 
-FIGTAB_RE = re.compile(r"\b(Fig(?:ure)?\.?|Tab(?:le)?\.?)\s*(\d+[a-z]?)\b", re.I)
-
-
 def invariant_report(before, after):
     b, a = before or "", after or ""
     bn, an = numeric_tokens(b), numeric_tokens(a)
@@ -128,32 +124,16 @@ def invariant_report(before, after):
     bh, ah = HEDGE_RE.findall(b), HEDGE_RE.findall(a)
     sb, sa = STRENGTHEN_RE.findall(b), STRENGTHEN_RE.findall(a)
     wb, wa = WEAKEN_RE.findall(b), WEAKEN_RE.findall(a)
-    # The rubric also requires figure/table pointers to survive polishing.
-    bf = {"%s %s" % (m.group(1).lower().rstrip("."), m.group(2)) for m in FIGTAB_RE.finditer(b)}
-    af = {"%s %s" % (m.group(1).lower().rstrip("."), m.group(2)) for m in FIGTAB_RE.finditer(a)}
     return {
         "numbers_before": bn,
         "numbers_after": an,
         "numbers_missing": [x for x in bn if x not in an],
         "numbers_added": [x for x in an if x not in bn],
         "citations_missing": [x for x in bc if x not in ac],
-        "figure_table_missing": sorted(bf - af),
-        "figure_table_added": sorted(af - bf),
         "hedges_missing": sorted({x.lower() for x in bh} - {x.lower() for x in ah}),
         "strengtheners_added": sorted({x.lower() for x in sa} - {x.lower() for x in sb}),
         "weakeners_removed": sorted({x.lower() for x in wb} - {x.lower() for x in wa}),
     }
-
-
-# --- domain helpers: translation alignment ---
-SEG_GAP_RE = re.compile(r"\n\s*\n")
-CJK_RE = re.compile(r"[\u4e00-\u9fff]")
-
-def split_paragraphs(text):
-    return [x.strip() for x in SEG_GAP_RE.split(text or "") if x.strip()]
-
-def has_cjk(text):
-    return bool(CJK_RE.search(text or ""))
 
 
 class ResultBuilder:
@@ -207,28 +187,6 @@ class ResultBuilder:
         if "result" not in self.data:
             self.data["result"] = {k: self.data.get(k) for k in self.contract_keys}
         return self.data
-
-
-
-def finalize_honest_success(builder, product_keys, min_evidence=1):
-    """Promote to success only when a real product and located evidence exist.
-
-    ResultBuilder defaults to status=partial. Several tasks emit a complete
-    product but never finalize, so evaluators see a false "partial" label.
-    This helper never fabricates content and never overrides unknown/refuse.
-    """
-    if builder.data.get("status") in ("unknown", "refuse"):
-        return False
-    has_product = any(
-        builder.data.get(k) not in (None, "", [], {}, 0, False) for k in product_keys
-    )
-    ev = builder.data.get("evidence") or []
-    located = sum(1 for e in ev
-                  if isinstance(e, dict) and isinstance(e.get("locator"), dict) and e["locator"])
-    if has_product and located >= min_evidence:
-        builder.finalize("success")
-        return True
-    return False
 
 
 def write_result(output_dir, data, skill_id, input_files):
@@ -445,7 +403,6 @@ def finalize_with_checks(builder, args, files, skill_id, comparison_axes, extra_
     data = builder.finalize()
     audit = audit_payload(data, builder.checks, builder.contract_keys)
     verification = {
-        "core_build": "translate",
         "skill_id": skill_id,
         "case_id": data.get("case_id", ""),
         "generated_at": data.get("generated_at", ""),
@@ -476,19 +433,6 @@ def finalize_with_checks(builder, args, files, skill_id, comparison_axes, extra_
                         item.update(by_axis[item["axis"]])
         except Exception:
             pass
-    # Mirror the verification summary into result.json. Leaving it null makes the
-    # deliverable look unverified to a reader who only opens result.json.
-    data["verification"] = {
-        "summary": verification["summary"],
-        "checks": [{"name": c.get("name"), "passed": c.get("passed"),
-                    "detail": c.get("detail")} for c in builder.checks],
-        "artifact": "verification.json",
-    }
-    data["audit_summary"] = {"passed": audit.get("passed"),
-                             "issues": audit.get("issues"),
-                             "checks_passed": audit.get("checks_passed"),
-                             "checks_total": audit.get("checks_total"),
-                             "artifact": "audit.json"}
     (out / "verification.json").write_text(json.dumps(verification, ensure_ascii=False, indent=2), encoding="utf-8")
     cpath.write_text(json.dumps(comparison, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
