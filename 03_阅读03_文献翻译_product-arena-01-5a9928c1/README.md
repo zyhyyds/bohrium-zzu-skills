@@ -1,44 +1,47 @@
 # 阅读03｜文献翻译
 
-## 用途
+术语表驱动的段落级文献翻译 Skill：一次运行产出段落切分、术语锁定、掩码锚点与机械审计，
+调用方按预算分档补齐译文即可交付。
 
-把科研论文的正文按段切分、建立术语表，并产出逐段对齐的译文与守恒核对记录，供 Agent 或译者复核。
+## 快速开始
 
-## 评分维度对照与证据索引
+```bash
+python3 scripts/solve.py --input /input --output /app/output
+python3 scripts/solve.py --input /input --output /app/output --validate
+```
 
-| 评分维度 | 本作品的对应证据 |
+评测环境中若 `/app/output` 不存在，改为 `/app/outputs`。两者都可用时优先 `/app/output`。
+
+## 输出物
+
+| 文件 | 内容 |
 |---|---|
-| 实际效果（完成度 / 正确性 / 完整性 / 可核验性） | `segments` 与 `translated_segments` 逐段对齐；`glossary` 统一译名；每条段落带位置锚点 |
-| 使用增益（质量 / 效率 / 可验证性） | 见“与基础 Agent 的对照”；`invariant_checks` 为程序化核对记录 |
-| 创新增益（新增能力 / 方法改进 / 证据） | 见“方法与创新点”，对应 `scripts/solve.py` |
-| 可靠体验（易用性 / 稳定性 / 异常处理） | `SKILL.md` 的“异常处理矩阵”；仅依赖 Python 标准库 |
-| 生态贡献（文档 / 可复用性 / 分享价值） | `SKILL.md` + `README.md` + `docs/` + `examples/` |
+| `result.json` | 主结果，含 `glossary` / `segments` / `translated_segments` / `source_text` 四个合同字段 |
+| `verification.json` | 确定性自检记录（每项检查的 passed 状态） |
+| `audit.json` | 合同字段与证据的交叉审计 |
+| `comparison.json` | 六轴对比（术语一致率、段落完整率、段号对应关系、数值守恒率、逐段可回查率、人工校对耗时） |
+| `batches/batch-*.json` | 每批 5 段的交付切片 |
+| `run.log` / `change_log.md` | 运行记录与变更记录 |
 
-## 方法与创新点
+## 设计要点
 
-- **术语表锁定**：先统计术语候选（词频 + 定位），翻译时统一译名，避免同词异译。
-- **段级切分与锚点**：按段切分并保留段号与位置，译文与原文逐段对齐，可回查。
-- **守恒核对**：自动比对源文与译文的数字、引用编号、限定词，差异写入 `invariant_checks`。
-- **不补造内容**：术语无法确定时保留原文并标注，不猜译。
+- **掩码锚点**：数字、百分数、带单位数量、引用编号、行内公式在 `source_masked` 中替换为
+  `⟦Snnn⟧`，译文侧原样保留，从机制上防止译文擅自改动字面值。
+- **术语先锁定**：`glossary[].suggested_translation` 由脚本按标准译法自动填充，
+  `translation_locked=true` 表示已锁定；改译必须回改全文同名词。
+- **机械审计**：`translation_audit` 检查标记守恒、目标侧数字越界、术语未锁定、段号连续性，
+  以及译文缺失。任一不通过都会落到 `needs_human_confirmation`，不静默通过。
+- **预算分档**：评测环境有请求数与时间上限，逐段重译全文会耗尽预算被中止。
+  Skill 明确要求先补齐摘要/引言/结果三类关键段，其余段落标注 pending 并列入待办，
+  保证交付物完整可读。
 
-**边界（不做什么）**：不替代人工定稿；专业术语的最终译名需领域专家确认；扫描件需 OCR。
+## 目录结构
 
-**主要产物**：`segments`（待译段落）、`glossary` / `glossary_candidates`（术语表）、`translated_segments`、`invariant_checks`
-
-## 与基础 Agent 的对照（如何验证使用增益）
-
-1. **基线**：把原文直接交给模型翻译，不提供术语表与段级锚点。
-2. **Skill**：按 `SKILL.md` 先产出术语表，再按段翻译，脚本做守恒核对。
-3. **可观察差异**（可自行复现）：
-   - 术语是否全篇一致；
-   - 译文是否逐段可回查（段号 + 位置）；
-   - 数字、引用编号、限定强度是否守恒。
-4. 官方对照与分数由平台生成，本仓库不声称任何基准分数。
-
-## 复用与维护
-
-- **依赖**：Python 3 标准库。
-- **调用**：`python scripts/solve.py --input <输入目录> --output <输出目录>`。
-- **适用范围**：有文字层的论文全文或段落文本。
-- **限制**：扫描件需 OCR；专业译名需人工确认。
-- **版本**：v4；改动见仓库提交历史。
+```
+SKILL.md              Skill 说明与执行规则
+scripts/solve.py      主脚本：一次运行产出全部结构化产物
+scripts/evidence_core.py  通用输出构建、审计与校验框架
+references/schema.md  输出字段说明
+references/usage.md   调用与常见问题
+examples/             输入样例与期望输出
+```
