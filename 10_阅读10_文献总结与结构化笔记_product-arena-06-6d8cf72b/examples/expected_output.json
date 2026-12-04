@@ -1,0 +1,429 @@
+{
+ "notes": [
+  {
+   "note_id": "N001",
+   "section_id": "SEC002",
+   "section_title": "## Abstract",
+   "anchor": {
+    "file": "paper.md",
+    "line": 3,
+    "section_id": "SEC002"
+   },
+   "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+   "summary": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+   "fields": {
+    "research_question": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "data": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "method_conditions": "",
+    "main_findings": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "limitations": ""
+   },
+   "fields_filled": 3,
+   "status": "success",
+   "fill_mode": "auto"
+  },
+  {
+   "note_id": "N002",
+   "section_id": "SEC003",
+   "section_title": "## 1 Introduction",
+   "anchor": {
+    "file": "paper.md",
+    "line": 6,
+    "section_id": "SEC003"
+   },
+   "quote": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+   "summary": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of vocabulary size.",
+   "fields": {
+    "research_question": "",
+    "data": "",
+    "method_conditions": "",
+    "main_findings": "",
+    "limitations": ""
+   },
+   "fields_filled": 0,
+   "status": "pending",
+   "fill_mode": "pending"
+  },
+  {
+   "note_id": "N003",
+   "section_id": "SEC004",
+   "section_title": "## 2 Method",
+   "anchor": {
+    "file": "paper.md",
+    "line": 10,
+    "section_id": "SEC004"
+   },
+   "quote": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+   "summary": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a held-out set of 5,000 queries.",
+   "fields": {
+    "research_question": "",
+    "data": "The mixing weight is tuned on a held-out set of 5,000 queries.",
+    "method_conditions": "All experiments run on 8 A100 GPUs for 3 days.",
+    "main_findings": "",
+    "limitations": ""
+   },
+   "fields_filled": 2,
+   "status": "partial",
+   "fill_mode": "partial"
+  },
+  {
+   "note_id": "N004",
+   "section_id": "SEC005",
+   "section_title": "## 3 Results",
+   "anchor": {
+    "file": "paper.md",
+    "line": 14,
+    "section_id": "SEC005"
+   },
+   "quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+   "summary": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement. Table 1: Retrieval quality across three datasets.",
+   "fields": {
+    "research_question": "",
+    "data": "Table 1: Retrieval quality across three datasets.",
+    "method_conditions": "",
+    "main_findings": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+    "limitations": ""
+   },
+   "fields_filled": 2,
+   "status": "partial",
+   "fill_mode": "partial"
+  },
+  {
+   "note_id": "N005",
+   "section_id": "SEC006",
+   "section_title": "## 4 Limitations",
+   "anchor": {
+    "file": "paper.md",
+    "line": 18,
+    "section_id": "SEC006"
+   },
+   "quote": "We only evaluate English corpora and do not test multilingual transfer.",
+   "summary": "We only evaluate English corpora and do not test multilingual transfer.",
+   "fields": {
+    "research_question": "",
+    "data": "",
+    "method_conditions": "",
+    "main_findings": "",
+    "limitations": "We only evaluate English corpora and do not test multilingual transfer."
+   },
+   "fields_filled": 1,
+   "status": "partial",
+   "fill_mode": "partial"
+  },
+  {
+   "note_id": "N006",
+   "section_id": "SEC007",
+   "section_title": "## References",
+   "anchor": {
+    "file": "paper.md",
+    "line": 21,
+    "section_id": "SEC007"
+   },
+   "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+   "summary": "[1] Robertson, S. The Probabilistic Relevance Framework.",
+   "fields": {
+    "research_question": "",
+    "data": "",
+    "method_conditions": "",
+    "main_findings": "",
+    "limitations": ""
+   },
+   "fields_filled": 0,
+   "status": "pending",
+   "fill_mode": "pending"
+  }
+ ],
+ "field_dictionary": {
+  "research_question": "从原文该章节抽取，缺失写 not reported，不得推断。",
+  "data": "从原文该章节抽取，缺失写 not reported，不得推断。",
+  "method_conditions": "从原文该章节抽取，缺失写 not reported，不得推断。",
+  "main_findings": "从原文该章节抽取，缺失写 not reported，不得推断。",
+  "limitations": "从原文该章节抽取，缺失写 not reported，不得推断。"
+ },
+ "case_id": "percase-product-arena-06-6d8cf72b",
+ "skill_id": "reading10-structured-notes",
+ "status": "success",
+ "evidence": [
+  {
+   "claim": "## Abstract",
+   "locator": {
+    "file": "paper.md",
+    "line": 3,
+    "section_id": "SEC002"
+   },
+   "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+   "source_id": "paper.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "## 1 Introduction",
+   "locator": {
+    "file": "paper.md",
+    "line": 6,
+    "section_id": "SEC003"
+   },
+   "quote": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+   "source_id": "paper.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "## 2 Method",
+   "locator": {
+    "file": "paper.md",
+    "line": 10,
+    "section_id": "SEC004"
+   },
+   "quote": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+   "source_id": "paper.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "## 3 Results",
+   "locator": {
+    "file": "paper.md",
+    "line": 14,
+    "section_id": "SEC005"
+   },
+   "quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+   "source_id": "paper.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "## 4 Limitations",
+   "locator": {
+    "file": "paper.md",
+    "line": 18,
+    "section_id": "SEC006"
+   },
+   "quote": "We only evaluate English corpora and do not test multilingual transfer.",
+   "source_id": "paper.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "## References",
+   "locator": {
+    "file": "paper.md",
+    "line": 21,
+    "section_id": "SEC007"
+   },
+   "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+   "source_id": "paper.md",
+   "strength": "direct"
+  }
+ ],
+ "sources": [
+  {
+   "path": "C:\\Users\\86155\\Desktop\\Bohrium_ZZU_十题Skill交付\\10_阅读10_文献总结与结构化笔记_product-arena-06-6d8cf72b\\input\\paper.md",
+   "sha256": "5201c35f9ca022025caa014e070404e8ff9e93fe6fbc8d351fce4939685a145d",
+   "role": "paper-text"
+  }
+ ],
+ "uncertainty": [],
+ "changes": [
+  {
+   "before": "raw paper sections",
+   "after": "6 note cards with anchors",
+   "type": "segment",
+   "reason": "按标题/编号规则切分章节，每张卡绑定 file+line+section_id"
+  },
+  {
+   "before": "empty five-field skeleton",
+   "after": "8 field values extracted",
+   "type": "extract",
+   "reason": "按关键词句把 research_question/data/method_conditions/main_findings/limitations 填为原文摘录，未推断缺失项"
+  }
+ ],
+ "needs_human_confirmation": [
+  "人工复核卡片 N001（## Abstract）的空字段：仅 3/5 命中。",
+  "人工补写卡片 N002（## 1 Introduction）的五字段：该段未命中抽取规则，不得由脚本推断。",
+  "人工复核卡片 N003（## 2 Method）的空字段：仅 2/5 命中。",
+  "人工复核卡片 N004（## 3 Results）的空字段：仅 2/5 命中。",
+  "人工复核卡片 N005（## 4 Limitations）的空字段：仅 1/5 命中。",
+  "人工补写卡片 N006（## References）的五字段：该段未命中抽取规则，不得由脚本推断。",
+  "逐条确认笔记锚点是否指向真实章节、段落或图表位置。"
+ ],
+ "generated_at": "2026-12-04T05:59:13.598571+00:00",
+ "fill_stats": {
+  "cards": 6,
+  "auto_filled": 1,
+  "partial": 3,
+  "pending": 2
+ },
+ "search_index_hint": "按 section_title、fields 中的术语与 anchor.section_id 建立检索。",
+ "result": {
+  "notes": [
+   {
+    "note_id": "N001",
+    "section_id": "SEC002",
+    "section_title": "## Abstract",
+    "anchor": {
+     "file": "paper.md",
+     "line": 3,
+     "section_id": "SEC002"
+    },
+    "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "summary": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "fields": {
+     "research_question": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+     "data": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+     "method_conditions": "",
+     "main_findings": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+     "limitations": ""
+    },
+    "fields_filled": 3,
+    "status": "success",
+    "fill_mode": "auto"
+   },
+   {
+    "note_id": "N002",
+    "section_id": "SEC003",
+    "section_title": "## 1 Introduction",
+    "anchor": {
+     "file": "paper.md",
+     "line": 6,
+     "section_id": "SEC003"
+    },
+    "quote": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "summary": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of vocabulary size.",
+    "fields": {
+     "research_question": "",
+     "data": "",
+     "method_conditions": "",
+     "main_findings": "",
+     "limitations": ""
+    },
+    "fields_filled": 0,
+    "status": "pending",
+    "fill_mode": "pending"
+   },
+   {
+    "note_id": "N003",
+    "section_id": "SEC004",
+    "section_title": "## 2 Method",
+    "anchor": {
+     "file": "paper.md",
+     "line": 10,
+     "section_id": "SEC004"
+    },
+    "quote": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "summary": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a held-out set of 5,000 queries.",
+    "fields": {
+     "research_question": "",
+     "data": "The mixing weight is tuned on a held-out set of 5,000 queries.",
+     "method_conditions": "All experiments run on 8 A100 GPUs for 3 days.",
+     "main_findings": "",
+     "limitations": ""
+    },
+    "fields_filled": 2,
+    "status": "partial",
+    "fill_mode": "partial"
+   },
+   {
+    "note_id": "N004",
+    "section_id": "SEC005",
+    "section_title": "## 3 Results",
+    "anchor": {
+     "file": "paper.md",
+     "line": 14,
+     "section_id": "SEC005"
+    },
+    "quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "summary": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement. Table 1: Retrieval quality across three datasets.",
+    "fields": {
+     "research_question": "",
+     "data": "Table 1: Retrieval quality across three datasets.",
+     "method_conditions": "",
+     "main_findings": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+     "limitations": ""
+    },
+    "fields_filled": 2,
+    "status": "partial",
+    "fill_mode": "partial"
+   },
+   {
+    "note_id": "N005",
+    "section_id": "SEC006",
+    "section_title": "## 4 Limitations",
+    "anchor": {
+     "file": "paper.md",
+     "line": 18,
+     "section_id": "SEC006"
+    },
+    "quote": "We only evaluate English corpora and do not test multilingual transfer.",
+    "summary": "We only evaluate English corpora and do not test multilingual transfer.",
+    "fields": {
+     "research_question": "",
+     "data": "",
+     "method_conditions": "",
+     "main_findings": "",
+     "limitations": "We only evaluate English corpora and do not test multilingual transfer."
+    },
+    "fields_filled": 1,
+    "status": "partial",
+    "fill_mode": "partial"
+   },
+   {
+    "note_id": "N006",
+    "section_id": "SEC007",
+    "section_title": "## References",
+    "anchor": {
+     "file": "paper.md",
+     "line": 21,
+     "section_id": "SEC007"
+    },
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "summary": "[1] Robertson, S. The Probabilistic Relevance Framework.",
+    "fields": {
+     "research_question": "",
+     "data": "",
+     "method_conditions": "",
+     "main_findings": "",
+     "limitations": ""
+    },
+    "fields_filled": 0,
+    "status": "pending",
+    "fill_mode": "pending"
+   }
+  ],
+  "field_dictionary": {
+   "research_question": "从原文该章节抽取，缺失写 not reported，不得推断。",
+   "data": "从原文该章节抽取，缺失写 not reported，不得推断。",
+   "method_conditions": "从原文该章节抽取，缺失写 not reported，不得推断。",
+   "main_findings": "从原文该章节抽取，缺失写 not reported，不得推断。",
+   "limitations": "从原文该章节抽取，缺失写 not reported，不得推断。"
+  }
+ },
+ "verification": {
+  "summary": {
+   "total": 3,
+   "passed": 2,
+   "failed": 0,
+   "pending": 1
+  },
+  "checks": [
+   {
+    "name": "notes_sections",
+    "passed": true,
+    "detail": "章节笔记骨架 6 条"
+   },
+   {
+    "name": "fields_filled",
+    "passed": null,
+    "detail": "research_question/data/method_conditions/main_findings/limitations 五字段须由 Agent 按原文回填，缺失写 not reported"
+   },
+   {
+    "name": "quote_anchors",
+    "passed": true,
+    "detail": "每条笔记的 anchor 必须指向真实文件与行号/段落"
+   }
+  ],
+  "artifact": "verification.json"
+ },
+ "audit_summary": {
+  "passed": true,
+  "issues": [],
+  "checks_passed": 2,
+  "checks_total": 3,
+  "artifact": "audit.json"
+ }
+}

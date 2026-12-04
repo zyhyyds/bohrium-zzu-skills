@@ -1,8 +1,0 @@
-{
- "case_id": "EXAMPLE-NOT-A-FORMAL-CASE",
- "output_contract": {
-  "issues": [],
-  "compile_plan": [],
-  "environment_record": {}
- }
-}

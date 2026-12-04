@@ -1,80 +1,142 @@
 ---
-name: writing09-parameter-provenance-ledger
-description: 为方法与实验章节建参数溯源账本：每个数值标明出处与置信度，缺失类别单独列出而不是补默认值。
+name: method-experiment-provenance
+description: 为方法与实验章节建参数溯源账本：每个数值标明出处（原文句或表格单元格）与单位，缺失类别单独列出并转成可执行追问。用于方法章节起草、实验复现检查、审稿意见准备。无溯源的数值不进结果，不用“常见默认值”填补；不推断未报告的超参与随机性设置。
 ---
 
 # 方法与实验章节写作
 
-面向「方法与实验章节写作」的 Agent Skill。输入方法描述与实验记录材料，以及 case.json 的 output_contract，输出带锚点、可复核的结构化结果。
+主结果由脚本生成，定向补写由调用方 Agent 阅读**当前材料**后完成。不要从材料名、领域标签或记忆里猜补数据。
 
-## 何时使用
+## 路径约定
 
-- 需要把原始材料整理成 `parameters/missing_categories/followup_questions` 这类结构化结果时。
-- 结论必须能回到原文位置、并且允许标注"无法判断"时。
-- 需要在同一次运行里同时取得 baseline 与 skill 的对照数据时（`src/reproduce.py` 一次跑完）。
+| 变量 | 含义 | 默认值 |
+|---|---|---|
+| `$S` | Skill 安装目录，由调用方显式指定 | `/skills/weekly-skill` |
+| `$I` | 输入目录，含 `case.json`、`task.md` 与材料 | `/input` |
+| `$W` | 工作目录 | `/app/work` |
+| `$O` | 输出目录，最终 `result.json` 写在这里 | `/app/output` |
 
-## 输入 / 输出
+本地调试时用环境变量覆盖三个目录，所有步骤保持一致。全程把关键动作追加到 `$W/changes.jsonl`，每行一个 JSON：
 
-| 项 | 说明 |
+```json
+{"step": "parse", "action": "run solve.py", "output": "$O/result.json"}
+```
+
+## 流程（目标：≤ 20 次工具调用、≤ 12 分钟）
+
+### 1. 看清输入（1 次调用）
+
+```bash
+cat "$I/case.json"
+ls -la "$I"
+```
+
+确认 `output_contract` 字段：`parameters`、`missing_categories`、`followup_questions`。字段名以 `case.json` 为准，不要按记忆里的名字填。
+
+### 2. 生成主结果（1 次调用）
+
+```bash
+python3 "$S/scripts/solve.py" --input "$I" --output "$O"
+```
+
+写出 `$O/result.json`。这一步结束时磁盘上已经有一份可提交的结果，后续只做增量补写。
+
+### 3. 按字段核对与补写（3–8 次调用）
+
+1. 扫描全文抽取参数：名称、数值、单位、出现位置，四元组缺一即标 incomplete。
+2. 每个参数绑定溯源（原文句或表格单元格），无溯源的数值不写入 parameters。
+3. 按类别盘点缺失（数据划分、超参、硬件、随机性、评价协议），逐类给影响。
+
+补写时只读 `$I` 里的真实材料；某字段确实无法确定时写 `not_reported` 并说明缺什么，不要留空。
+
+### 4. 校验与修复（1–3 次调用）
+
+```bash
+python3 "$S/scripts/solve.py" --input "$I" --output "$O" --validate
+```
+
+看 `verification` 逐条 pass/fail。任一为 false 时按 `uncertainty` 的提示修复后重跑，修不了就保留 fail 状态，不要改判为 pass。
+
+### 5. 收尾自查（1 次调用）
+
+确认三件事：`output_contract` 全部字段非空；每条 evidence 带 locator 与 quote；`case_id` 与输入一致。
+
+## 输出字段
+
+| 字段 | 说明 |
 |---|---|
-| 输入 | 方法描述与实验记录材料，以及 case.json 的 output_contract |
-| 契约 | `case.json` 的 `output_contract`，字段为 `parameters`, `missing_categories`, `followup_questions` |
-| 输出 | `result.json`：`case_id` + 全部契约字段 + `parse` + `case_status` + `result` 镜像 + `evidence` |
-| 状态 | `parse.status` 表示能否解析，`case_status` 表示契约是否答完，两者独立 |
+| `parameters` | output_contract 声明的第 1 个字段，见 references/schema.md |
+| `missing_categories` | output_contract 声明的第 2 个字段，见 references/schema.md |
+| `followup_questions` | output_contract 声明的第 3 个字段，见 references/schema.md |
+| `evidence` | 每条含 `locator`（page/line/section）与 `quote`（原文逐字片段） |
+| `uncertainty` | 无法判断、未命中、相互冲突的条目 |
+| `verification` | 逐条检查项的 pass/fail 与说明 |
+| `status` | 本次运行状态；`success` 只在全部检查通过时使用 |
 
-## Workflow
+详细字段定义见 `references/schema.md`，调用方式见 `references/usage.md`。
 
-1. 读 `case.json`，按 `output_contract` 逐项确认必需字段，缺项先登记再处理。
-2. 用 `src/solver.py` 解析材料，按本题方法产出结构化结果：
-   - 扫描全文抽取参数：名称、数值、单位、出现位置，四元组缺一即标 incomplete。
-   - 每个参数绑定溯源（原文句或表格单元格），无溯源的数值不写入 parameters。
-   - 按类别盘点缺失（数据划分、超参、硬件、随机性、评价协议），逐类给影响。
-   - 缺失项转成可执行的 followup_questions，问题必须指向具体参数而非泛泛而问。
-3. 每条证据写 `locator`（page/line/section）与 `quote`，回原文逐字核验。
-4. 未命中、缺字段、相互冲突的条目写入 `uncertainty`，不删除、不猜测。
-5. 依据校验结果决定 `parse.status` 与 `case_status`，不预设 `success`。
-6. 运行 `python src/reproduce.py --input input/case.json --material <材料> --workdir . --output output` 复核全套产物。
+## 字段填写规则
 
-## 评分维度对照
+| 字段 | 必填 | 允许空值 | 常见错误 |
+|---|---|---|---|
+| `parameters` | 是 | `[]` 或 `{}`，并在 `uncertainty` 说明缺什么 | 用通用模板填充、丢失材料自身结构 |
+| `missing_categories` | 是 | `[]` 或 `{}`，并在 `uncertainty` 说明缺什么 | 用通用模板填充、丢失材料自身结构 |
+| `followup_questions` | 是 | `[]` 或 `{}`，并在 `uncertainty` 说明缺什么 | 用通用模板填充、丢失材料自身结构 |
 
-本题评分维度与分值来自题面，下表中每一项都能落到具体文件，评审可直接核对。
+## 多材料与超长文档
 
-| 评分维度（题面） | 本作品证据 | 位置 |
+- 输入目录有多份文件时，先 `ls` 确认哪些是正文、哪些是附件；主材料的选择依据写进 `$W/changes.jsonl`。
+- 同一结论来自多份材料时，各自保留 locator，不做去重合并；冲突时按异常处置表处理。
+- 单份材料超过 60 页或超出预算时，只覆盖能处理的部分，并在 `uncertainty` 写明已覆盖的页码范围，不假装覆盖全文。
+- 材料含多语言时保留原文引文，译文另存字段，不把译文当 quote。
+
+## 预算分配
+
+| 阶段 | 建议调用次数 | 说明 |
 |---|---|---|
-| 实际效果 · 任务完成度 15 | 求解器按 output_contract 逐字段产出结构化结果 | `execution/results/result.json` |
-| 实际效果 · 结果正确性 15 | 逐字回查：每条 quote 回原文比对，未命中进 uncertainty | `execution/results/result.json → verification` |
-| 实际效果 · 结果完整性 5 | 合同字段填充率经同一口径统计 | `execution/results/compare.json → contract_fill` |
-| 实际效果 · 结果可核验性 5 | 证据带 page/line 锚点与原文片段 | `result.json → evidence` |
-| 使用增益 · 质量增益 15 | 同一输入下 baseline 与 skill 的同口径对照 | `docs/BASELINE.md、compare.json` |
-| 使用增益 · 效率增益 5 | 两者运行耗时并列记录 | `compare.json → runtime_s` |
-| 使用增益 · 增益可验证性 5 | 对照可一键复现，产物全部落盘 | `src/reproduce.py` |
-| 创新增益 · 新增能力 5 | 基础 Agent 纯文本提取无法完成的能力 | `docs/METHOD.md` |
-| 创新增益 · 方法改进 5 | 具体算法改动与取舍 | `docs/METHOD.md` |
-| 创新增益 · 创新证据 5 | 相对参照实现的量化偏差与验证脚本 | `characterization.json → deviations_from_paper` |
-| 可靠体验 · 调用与易用性 3 | 安装、调用、示例齐全 | `README.md、examples/` |
-| 可靠体验 · 运行稳定性 4 | 已验证的参数与版式范围 | `characterization.json → envelope` |
-| 可靠体验 · 异常处理 3 | 每类异常的条件、症状与处置 | `docs/ROBUSTNESS.md、characterization.json → failure_modes` |
-| 生态贡献 · 文档完整性 3 | 用途/依赖/调用/限制/维护 | `README.md、docs/` |
-| 生态贡献 · 资源可复用性 4 | 脚本与模板可被他人直接复用 | `docs/REUSE.md、templates/` |
-| 生态贡献 · 分享推广价值 3 | 最小示例与可直接套用的骨架 | `examples/` |
+| 看清输入 | 1 | 只读 `case.json` 与目录列表 |
+| 生成主结果 | 1 | 跑一次脚本，确保磁盘上先有产物 |
+| 字段核对与补写 | 3–8 | 按字段推进，每完成一批就重跑校验 |
+| 校验与修复 | 1–3 | 只修 `verification` 明确指出的问题 |
+| 收尾自查 | 1 | 核对字段非空、evidence 带 locator |
 
-## Validation
+总预算 64 次模型请求 / 900 秒。任何阶段超预算时，**保留当前产物并写 `uncertainty`**，不要为了做完导致运行中断或输出为空。
 
-1. `result.json` 存在，`case_id` 与 `case.json` 一致。
-2. `output_contract` 每个字段在根级有值，并在 `result` 中镜像一份。
-3. 每条 evidence 带 locator 与 quote，且 quote 能在材料中逐字找到。
-4. `verification` 逐条列出 pass/fail；任一条为 false 时 `case_status` 不得为 `success`。
-5. `execution/results/compare.json` 中 baseline 与 skill 使用同一口径。
-6. `python -m py_compile src/*.py` 无语法错误。
+## 常见错误
 
-## Failure modes
+1. 把无法判断的字段留成空字符串 —— 应写 `not_reported` 并在 `uncertainty` 说明缺什么。
+2. 用材料名或领域标签推测内容 —— 只读真实文件。
+3. `quote` 写成自己转述的句子 —— 必须是原文逐字片段。
+4. 校验失败时把 `fail` 改判成 `pass` 以求「全部通过」—— 保留真实状态。
+5. 只跑脚本不做补写就提交 —— 脚本产物是可核验的骨架，未补写的字段仍是半成品。
 
-| 条件 | 处置 | case_status |
-|---|---|---|
-| 参数无出处 | 不写入 parameters，转入 missing_categories 并生成追问 | `partial` |
-| 单位缺失 | 保留数值并标 unit=null，不猜量纲 | `partial` |
-| 同一参数多处取值冲突 | 全部保留并标 conflict，按位置列出 | `partial` |
+## 规则
 
-## Budget
+1. 所有结论必须能回到原文位置（页码/行号/区块 ID），不能回链的结论不进结果。
+2. 读不出的内容写进 uncertainty 并说明原因，不用上下文猜测补全。
+3. 同一字段出现相互矛盾的取值时，双方并存并标 conflict，不擅自择一。
+4. 运行失败要早期落盘带原因的 failed 结果，不要跑到一半才发现没有产物。
+5. 单次运行控制在 64 次模型请求 / 900 秒内，预算不足时保留当前产物并标注未完成项。
 
-单次运行预算：64 次模型请求 / 900 秒 / 单响应 16384 tokens。`reproduce.py` 先落盘结果再增量改进，任何阶段失败都保留可诊断产物。
+## 异常处置
+
+| 症状 | 处置 |
+|---|---|
+| 参数无出处 | 不写入 parameters，转入 missing_categories 并生成追问 |
+| 单位缺失 | 保留数值并标 unit=null，不猜量纲 |
+| 同一参数多处取值冲突 | 全部保留并标 conflict，按位置列出 |
+| 输入为空目录 | `status=failed`，写明缺失项，不生成占位内容 |
+| 脚本抛异常 | 查看 stderr；修不了则输出带 traceback 摘要的 failed 结果 |
+
+## 最小调用示例
+
+```bash
+# 1) 单次生成
+python3 "$S/scripts/solve.py" --input /input --output /app/output
+
+# 2) 复核已有结果
+python3 "$S/scripts/solve.py" --input /input --output /app/output --validate
+
+# 3) 查看产出
+python3 -c "import json;d=json.load(open('/app/output/result.json'));print(sorted(d))"
+```

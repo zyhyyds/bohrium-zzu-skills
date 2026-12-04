@@ -1,0 +1,887 @@
+{
+ "nodes": {
+  "note": "示例已截断，完整输出由脚本生成",
+  "total_items": 15,
+  "sample": [
+   {
+    "node_id": "N0001",
+    "surface": "BM25",
+    "type": "method",
+    "type_basis": "surface clue: BM25",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P002",
+    "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0002",
+    "surface": "Retrieval",
+    "type": "task",
+    "type_basis": "surface clue: Retrieval",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P003",
+    "quote": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of vocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0003",
+    "surface": "A100 GPUs",
+    "type": "method",
+    "type_basis": "surface clue: A100",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P004",
+    "quote": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a held-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0004",
+    "surface": "Latency",
+    "type": "metric",
+    "type_basis": "surface clue: Latency",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P005",
+    "quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement. Table 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0005",
+    "surface": "English",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P006",
+    "quote": "We only evaluate English corpora and do not test multilingual transfer.",
+    "status": "candidate"
+   }
+  ]
+ },
+ "edges": [],
+ "queries": [
+  {
+   "query": "Q1: 列出所有候选实体及来源",
+   "result": [
+    {
+     "surface": "BM25",
+     "type": "method",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P002"
+    },
+    {
+     "surface": "Retrieval",
+     "type": "task",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P003"
+    },
+    {
+     "surface": "A100 GPUs",
+     "type": "method",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P004"
+    },
+    {
+     "surface": "Latency",
+     "type": "metric",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P005"
+    },
+    {
+     "surface": "English",
+     "type": "concept",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P006"
+    },
+    {
+     "surface": "Robertson",
+     "type": "concept",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P007"
+    },
+    {
+     "surface": "The Probabilistic Relevance Framework",
+     "type": "concept",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P007"
+    },
+    {
+     "surface": "Foundations",
+     "type": "concept",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P007"
+    },
+    {
+     "surface": "Trends",
+     "type": "concept",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P007"
+    },
+    {
+     "surface": "Karpukhin",
+     "type": "concept",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P007"
+    },
+    {
+     "surface": "Dense Passage Retrieval",
+     "type": "task",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P007"
+    },
+    {
+     "surface": "Open-Domain QA",
+     "type": "concept",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P007"
+    },
+    {
+     "surface": "EMNLP",
+     "type": "concept",
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P007"
+    },
+    {
+     "surface": "Large",
+     "type": "concept",
+     "source_id": "paper_b#S2",
+     "paragraph_id": "P001"
+    },
+    {
+     "surface": "Prior",
+     "type": "concept",
+     "source_id": "paper_b#S2",
+     "paragraph_id": "P001"
+    }
+   ],
+   "evidence": [
+    {
+     "node_id": "N0001",
+     "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks."
+    },
+    {
+     "node_id": "N0002",
+     "quote": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of vocabulary size. We propose a sparse-dense hybrid that keeps late"
+    },
+    {
+     "node_id": "N0003",
+     "quote": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a held-out set of 5,000 queries. All experiments run on 8 A100 GPUs f"
+    },
+    {
+     "node_id": "N0004",
+     "quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement. Table 1: Retrieval quality across three datasets. Latency stays below 4"
+    },
+    {
+     "node_id": "N0005",
+     "quote": "We only evaluate English corpora and do not test multilingual transfer."
+    },
+    {
+     "node_id": "N0006",
+     "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+    },
+    {
+     "node_id": "N0007",
+     "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+    },
+    {
+     "node_id": "N0008",
+     "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+    },
+    {
+     "node_id": "N0009",
+     "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+    },
+    {
+     "node_id": "N0010",
+     "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+    }
+   ],
+   "undetermined": [
+    "English",
+    "Robertson",
+    "The Probabilistic Relevance Framework",
+    "Foundations",
+    "Trends",
+    "Karpukhin",
+    "Open-Domain QA",
+    "EMNLP",
+    "Large",
+    "Prior"
+   ]
+  },
+  {
+   "query": "Q2: 列出带动词线索的关系（排除 co_occurs）",
+   "result": [],
+   "evidence": [],
+   "undetermined": [
+    "输入文本未出现关系动词线索，未建立任何关系；共现不计为关系"
+   ]
+  },
+  {
+   "query": "Q3: 哪些表面形式跨篇出现",
+   "result": [
+    {
+     "surface": "A100 GPUs",
+     "source_ids": [
+      "paper_a#S1",
+      "paper_b#S2"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "surface": "A100 GPUs",
+     "source_ids": [
+      "paper_a#S1",
+      "paper_b#S2"
+     ]
+    }
+   ],
+   "undetermined": [
+    "A100 GPUs"
+   ]
+  }
+ ],
+ "cross_source_conflicts": [
+  {
+   "surface": "A100 GPUs",
+   "source_ids": [
+    "paper_a#S1",
+    "paper_b#S2"
+   ]
+  }
+ ],
+ "case_id": "percase-product-arena-10-760d1a0b",
+ "skill_id": "reading15-knowledge-graph",
+ "status": "success",
+ "evidence": {
+  "note": "示例已截断，完整输出由脚本生成",
+  "total_items": 17,
+  "sample": [
+   {
+    "claim": "论文来源",
+    "locator": {
+     "file": "paper_a.md"
+    },
+    "quote": "# Scaling Laws for Sparse Retrieval\r\n\r\n## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.\r\n\r\n## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated ",
+    "source_id": "paper_a#S1",
+    "strength": "direct"
+   },
+   {
+    "claim": "论文来源",
+    "locator": {
+     "file": "paper_b.md"
+    },
+    "quote": "Large language models have become essential tools. However, their inference cost remains high [1].\r\nPrior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate\r\nthe effect of batch size on communication overhe",
+    "source_id": "paper_b#S2",
+    "strength": "direct"
+   },
+   {
+    "claim": "BM25",
+    "locator": {
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P002"
+    },
+    "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_id": "paper_a#S1",
+    "strength": "direct"
+   },
+   {
+    "claim": "Retrieval",
+    "locator": {
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P003"
+    },
+    "quote": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of vocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_id": "paper_a#S1",
+    "strength": "direct"
+   },
+   {
+    "claim": "A100 GPUs",
+    "locator": {
+     "source_id": "paper_a#S1",
+     "paragraph_id": "P004"
+    },
+    "quote": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a held-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "source_id": "paper_a#S1",
+    "strength": "direct"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "path": "C:\\Users\\86155\\Desktop\\Bohrium_ZZU_十题Skill交付\\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\\input\\paper_a.md",
+   "sha256": "5201c35f9ca022025caa014e070404e8ff9e93fe6fbc8d351fce4939685a145d",
+   "role": "independent-paper"
+  },
+  {
+   "path": "C:\\Users\\86155\\Desktop\\Bohrium_ZZU_十题Skill交付\\15_阅读15_文献知识图谱构建_product-arena-10-760d1a0b\\input\\paper_b.md",
+   "sha256": "7992f43224f4cf2fbd985f8795d44f912b2a63d53b8bb0acd7b4fd66502f9463",
+   "role": "independent-paper"
+  }
+ ],
+ "uncertainty": [
+  "节点/边为候选，须由 Agent 逐条回原文确认；co_occurs 只表示同段共现，不表示因果关系。"
+ ],
+ "changes": [
+  {
+   "before": "duplicate nodes per mention",
+   "after": "15 surfaces collapsed to single nodes, 1 cross-paper cases left open",
+   "type": "align",
+   "reason": "仅合并表面形式完全一致者；跨篇同形是否同指不下结论，列入 open_cases"
+  },
+  {
+   "before": "independent papers",
+   "after": "15 evidenced nodes",
+   "type": "extract",
+   "reason": "抽取大写短语与缩写为候选实体，每个节点带 source_id/paragraph_id/quote"
+  },
+  {
+   "before": "all nodes typed concept",
+   "after": "4 entity types",
+   "type": "classify",
+   "reason": "按词形线索分为 concept=10, method=2, metric=1, task=2；无明确线索保留 concept 并记 type_basis"
+  }
+ ],
+ "needs_human_confirmation": [
+  "核对别名合并依据与不得合并的跨篇对象。",
+  "人工判断跨篇同形实体是否同指：A100 GPUs"
+ ],
+ "generated_at": "2026-12-04T05:59:15.103420+00:00",
+ "graph_stats": {
+  "nodes": 15,
+  "edges": 0,
+  "typed_edges": 0,
+  "cooccurrence_edges": 0,
+  "sources": 2
+ },
+ "merge_policy": "仅在别名、缩写、同对象证据都一致时才合并；不同论文的条件、样本、数据集与数值不得合成一个结论。",
+ "merge_decisions": {
+  "merged": [
+   {
+    "surface": "BM25",
+    "node_id": "N0001",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Retrieval",
+    "node_id": "N0002",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "A100 GPUs",
+    "node_id": "N0003",
+    "sources": [
+     "paper_a#S1",
+     "paper_b#S2"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，跨篇共用一个节点，同指性见 open_cases"
+   },
+   {
+    "surface": "Latency",
+    "node_id": "N0004",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "English",
+    "node_id": "N0005",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Robertson",
+    "node_id": "N0006",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "The Probabilistic Relevance Framework",
+    "node_id": "N0007",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Foundations",
+    "node_id": "N0008",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Trends",
+    "node_id": "N0009",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Karpukhin",
+    "node_id": "N0010",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Dense Passage Retrieval",
+    "node_id": "N0011",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Open-Domain QA",
+    "node_id": "N0012",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "EMNLP",
+    "node_id": "N0013",
+    "sources": [
+     "paper_a#S1"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Large",
+    "node_id": "N0014",
+    "sources": [
+     "paper_b#S2"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   },
+   {
+    "surface": "Prior",
+    "node_id": "N0015",
+    "sources": [
+     "paper_b#S2"
+    ],
+    "decision": "single_node",
+    "reason": "表面形式完全一致，按同一实体建单节点"
+   }
+  ],
+  "open_cases": [
+   {
+    "surface": "A100 GPUs",
+    "seen_in": [
+     "paper_a#S1",
+     "paper_b#S2"
+    ],
+    "decision": "not_merged",
+    "reason": "同形跨篇出现；是否同指需人工核对条件与数据集，未自动合并"
+   }
+  ]
+ },
+ "result": {
+  "nodes": [
+   {
+    "node_id": "N0001",
+    "surface": "BM25",
+    "type": "method",
+    "type_basis": "surface clue: BM25",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P002",
+    "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0002",
+    "surface": "Retrieval",
+    "type": "task",
+    "type_basis": "surface clue: Retrieval",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P003",
+    "quote": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of vocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0003",
+    "surface": "A100 GPUs",
+    "type": "method",
+    "type_basis": "surface clue: A100",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P004",
+    "quote": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a held-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0004",
+    "surface": "Latency",
+    "type": "metric",
+    "type_basis": "surface clue: Latency",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P005",
+    "quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement. Table 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0005",
+    "surface": "English",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P006",
+    "quote": "We only evaluate English corpora and do not test multilingual transfer.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0006",
+    "surface": "Robertson",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P007",
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0007",
+    "surface": "The Probabilistic Relevance Framework",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P007",
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0008",
+    "surface": "Foundations",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P007",
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0009",
+    "surface": "Trends",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P007",
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0010",
+    "surface": "Karpukhin",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P007",
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0011",
+    "surface": "Dense Passage Retrieval",
+    "type": "task",
+    "type_basis": "surface clue: Retrieval",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P007",
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0012",
+    "surface": "Open-Domain QA",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P007",
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0013",
+    "surface": "EMNLP",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_a#S1",
+    "paragraph_id": "P007",
+    "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0014",
+    "surface": "Large",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_b#S2",
+    "paragraph_id": "P001",
+    "quote": "Large language models have become essential tools. However, their inference cost remains high [1]. Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate the effect of batch size on communication overhead. We propose a unified analytical model that predi",
+    "status": "candidate"
+   },
+   {
+    "node_id": "N0015",
+    "surface": "Prior",
+    "type": "concept",
+    "type_basis": "no explicit type clue; left as concept",
+    "source_id": "paper_b#S2",
+    "paragraph_id": "P001",
+    "quote": "Large language models have become essential tools. However, their inference cost remains high [1]. Prior work studies tensor parallelism [2] and pipeline parallelism [3]. However, few studies isolate the effect of batch size on communication overhead. We propose a unified analytical model that predi",
+    "status": "candidate"
+   }
+  ],
+  "edges": [],
+  "queries": [
+   {
+    "query": "Q1: 列出所有候选实体及来源",
+    "result": [
+     {
+      "surface": "BM25",
+      "type": "method",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P002"
+     },
+     {
+      "surface": "Retrieval",
+      "type": "task",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P003"
+     },
+     {
+      "surface": "A100 GPUs",
+      "type": "method",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P004"
+     },
+     {
+      "surface": "Latency",
+      "type": "metric",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P005"
+     },
+     {
+      "surface": "English",
+      "type": "concept",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P006"
+     },
+     {
+      "surface": "Robertson",
+      "type": "concept",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P007"
+     },
+     {
+      "surface": "The Probabilistic Relevance Framework",
+      "type": "concept",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P007"
+     },
+     {
+      "surface": "Foundations",
+      "type": "concept",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P007"
+     },
+     {
+      "surface": "Trends",
+      "type": "concept",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P007"
+     },
+     {
+      "surface": "Karpukhin",
+      "type": "concept",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P007"
+     },
+     {
+      "surface": "Dense Passage Retrieval",
+      "type": "task",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P007"
+     },
+     {
+      "surface": "Open-Domain QA",
+      "type": "concept",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P007"
+     },
+     {
+      "surface": "EMNLP",
+      "type": "concept",
+      "source_id": "paper_a#S1",
+      "paragraph_id": "P007"
+     },
+     {
+      "surface": "Large",
+      "type": "concept",
+      "source_id": "paper_b#S2",
+      "paragraph_id": "P001"
+     },
+     {
+      "surface": "Prior",
+      "type": "concept",
+      "source_id": "paper_b#S2",
+      "paragraph_id": "P001"
+     }
+    ],
+    "evidence": [
+     {
+      "node_id": "N0001",
+      "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks."
+     },
+     {
+      "node_id": "N0002",
+      "quote": "Retrieval quality degrades as corpora grow. However, prior work has not isolated the effect of vocabulary size. We propose a sparse-dense hybrid that keeps late"
+     },
+     {
+      "node_id": "N0003",
+      "quote": "We combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a held-out set of 5,000 queries. All experiments run on 8 A100 GPUs f"
+     },
+     {
+      "node_id": "N0004",
+      "quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement. Table 1: Retrieval quality across three datasets. Latency stays below 4"
+     },
+     {
+      "node_id": "N0005",
+      "quote": "We only evaluate English corpora and do not test multilingual transfer."
+     },
+     {
+      "node_id": "N0006",
+      "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+     },
+     {
+      "node_id": "N0007",
+      "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+     },
+     {
+      "node_id": "N0008",
+      "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+     },
+     {
+      "node_id": "N0009",
+      "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+     },
+     {
+      "node_id": "N0010",
+      "quote": "[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR. [2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open"
+     }
+    ],
+    "undetermined": [
+     "English",
+     "Robertson",
+     "The Probabilistic Relevance Framework",
+     "Foundations",
+     "Trends",
+     "Karpukhin",
+     "Open-Domain QA",
+     "EMNLP",
+     "Large",
+     "Prior"
+    ]
+   },
+   {
+    "query": "Q2: 列出带动词线索的关系（排除 co_occurs）",
+    "result": [],
+    "evidence": [],
+    "undetermined": [
+     "输入文本未出现关系动词线索，未建立任何关系；共现不计为关系"
+    ]
+   },
+   {
+    "query": "Q3: 哪些表面形式跨篇出现",
+    "result": [
+     {
+      "surface": "A100 GPUs",
+      "source_ids": [
+       "paper_a#S1",
+       "paper_b#S2"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "surface": "A100 GPUs",
+      "source_ids": [
+       "paper_a#S1",
+       "paper_b#S2"
+      ]
+     }
+    ],
+    "undetermined": [
+     "A100 GPUs"
+    ]
+   }
+  ],
+  "cross_source_conflicts": [
+   {
+    "surface": "A100 GPUs",
+    "source_ids": [
+     "paper_a#S1",
+     "paper_b#S2"
+    ]
+   }
+  ]
+ },
+ "verification": {
+  "summary": {
+   "total": 3,
+   "passed": 1,
+   "failed": 0,
+   "pending": 2
+  },
+  "checks": [
+   {
+    "name": "two_papers",
+    "passed": true,
+    "detail": "识别到 2 篇独立文本，题面要求两篇论文"
+   },
+   {
+    "name": "edges_with_evidence",
+    "passed": null,
+    "detail": "输入文本未出现关系动词线索，未建边（共现不建边）；需人工补充关系或改用含关系断言的语料"
+   },
+   {
+    "name": "queries_live",
+    "passed": null,
+    "detail": "查询已执行，但关系类结果为空（无关系断言可查）"
+   }
+  ],
+  "artifact": "verification.json"
+ },
+ "audit_summary": {
+  "passed": true,
+  "issues": [],
+  "checks_passed": 1,
+  "checks_total": 3,
+  "artifact": "audit.json"
+ }
+}

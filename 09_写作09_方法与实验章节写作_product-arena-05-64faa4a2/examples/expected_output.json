@@ -1,0 +1,295 @@
+{
+ "parameters": [
+  {
+   "name": "batch_size",
+   "value": "256",
+   "source_file": "draft.md",
+   "line": 1,
+   "source_type": "prose",
+   "unit": "",
+   "role": ""
+  },
+  {
+   "name": "learning_rate",
+   "value": "3e-4",
+   "source_file": "draft.md",
+   "line": 1,
+   "source_type": "prose",
+   "unit": "",
+   "role": ""
+  },
+  {
+   "name": "epochs",
+   "value": "3",
+   "source_file": "draft.md",
+   "line": 1,
+   "source_type": "prose",
+   "unit": "epoch",
+   "role": ""
+  },
+  {
+   "name": "document_count",
+   "value": "1.2M",
+   "source_file": "draft.md",
+   "line": 1,
+   "source_type": "prose",
+   "unit": "",
+   "role": "item"
+  },
+  {
+   "name": "weight_decay",
+   "value": "0.01",
+   "source_file": "draft.md",
+   "line": 2,
+   "source_type": "prose",
+   "unit": "",
+   "role": ""
+  },
+  {
+   "name": "gpu_count",
+   "value": "8",
+   "source_file": "draft.md",
+   "line": 3,
+   "source_type": "prose",
+   "unit": "",
+   "role": "device"
+  }
+ ],
+ "missing_categories": [
+  "software",
+  "baseline",
+  "repeat",
+  "split"
+ ],
+ "followup_questions": [
+  "请确认每个参数的单位与作用对象。",
+  "请确认数据集版本、划分比例与随机方式。",
+  "请确认训练/验证/测试条件是否串台。",
+  "请确认基线的版本与预算是否同条件。"
+ ],
+ "case_id": "percase-product-arena-05-64faa4a2",
+ "skill_id": "writing09-methods-experiments",
+ "status": "partial",
+ "evidence": [
+  {
+   "claim": "实验要素来源",
+   "locator": {
+    "file": "draft.md"
+   },
+   "quote": "We train the model on 1.2M documents for 3 epochs with a batch size of 256 and learning rate 3e-4.\r\nWe use AdamW with weight decay 0.01 and a cosine schedule. Evaluation uses nDCG@10 on three datasets.\r\nAll experiments run on 8 A100 GPUs. We do not r",
+   "source_id": "draft.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "batch_size",
+   "locator": {
+    "file": "draft.md",
+    "line": 1
+   },
+   "quote": "256",
+   "source_id": "draft.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "learning_rate",
+   "locator": {
+    "file": "draft.md",
+    "line": 1
+   },
+   "quote": "3e-4",
+   "source_id": "draft.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "epochs",
+   "locator": {
+    "file": "draft.md",
+    "line": 1
+   },
+   "quote": "3",
+   "source_id": "draft.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "document_count",
+   "locator": {
+    "file": "draft.md",
+    "line": 1
+   },
+   "quote": "1.2M",
+   "source_id": "draft.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "weight_decay",
+   "locator": {
+    "file": "draft.md",
+    "line": 2
+   },
+   "quote": "0.01",
+   "source_id": "draft.md",
+   "strength": "direct"
+  },
+  {
+   "claim": "gpu_count",
+   "locator": {
+    "file": "draft.md",
+    "line": 3
+   },
+   "quote": "8",
+   "source_id": "draft.md",
+   "strength": "direct"
+  }
+ ],
+ "sources": [
+  {
+   "path": "C:\\Users\\86155\\Desktop\\Bohrium_ZZU_十题Skill交付\\09_写作09_方法与实验章节写作_product-arena-05-64faa4a2\\input\\draft.md",
+   "sha256": "9637c1abb0271f6121f3d10b9e4b099654bb588ed152d234fd8c3cddebd14916",
+   "role": "config-log-code"
+  }
+ ],
+ "uncertainty": [],
+ "changes": [],
+ "needs_human_confirmation": [
+  "材料未见 software 信息：请作者确认或明确标为 not reported。",
+  "材料未见 baseline 信息：请作者确认或明确标为 not reported。",
+  "材料未见 repeat 信息：请作者确认或明确标为 not reported。",
+  "材料未见 split 信息：请作者确认或明确标为 not reported。"
+ ],
+ "generated_at": "2026-12-04T05:59:13.155690+00:00",
+ "parameter_table": [
+  {
+   "name": "batch_size",
+   "value": "256",
+   "source_file": "draft.md",
+   "line": 1,
+   "source_type": "prose",
+   "unit": "",
+   "role": ""
+  },
+  {
+   "name": "learning_rate",
+   "value": "3e-4",
+   "source_file": "draft.md",
+   "line": 1,
+   "source_type": "prose",
+   "unit": "",
+   "role": ""
+  },
+  {
+   "name": "epochs",
+   "value": "3",
+   "source_file": "draft.md",
+   "line": 1,
+   "source_type": "prose",
+   "unit": "epoch",
+   "role": ""
+  },
+  {
+   "name": "document_count",
+   "value": "1.2M",
+   "source_file": "draft.md",
+   "line": 1,
+   "source_type": "prose",
+   "unit": "",
+   "role": "item"
+  },
+  {
+   "name": "weight_decay",
+   "value": "0.01",
+   "source_file": "draft.md",
+   "line": 2,
+   "source_type": "prose",
+   "unit": "",
+   "role": ""
+  },
+  {
+   "name": "gpu_count",
+   "value": "8",
+   "source_file": "draft.md",
+   "line": 3,
+   "source_type": "prose",
+   "unit": "",
+   "role": "device"
+  }
+ ],
+ "per_param_evidence": 6,
+ "reproducibility_checklist": [
+  "代码版本",
+  "环境依赖",
+  "随机种子",
+  "数据获取方式",
+  "运行命令",
+  "重复次数"
+ ],
+ "result": {
+  "parameters": [
+   {
+    "name": "batch_size",
+    "value": "256",
+    "source_file": "draft.md",
+    "line": 1,
+    "source_type": "prose",
+    "unit": "",
+    "role": ""
+   },
+   {
+    "name": "learning_rate",
+    "value": "3e-4",
+    "source_file": "draft.md",
+    "line": 1,
+    "source_type": "prose",
+    "unit": "",
+    "role": ""
+   },
+   {
+    "name": "epochs",
+    "value": "3",
+    "source_file": "draft.md",
+    "line": 1,
+    "source_type": "prose",
+    "unit": "epoch",
+    "role": ""
+   },
+   {
+    "name": "document_count",
+    "value": "1.2M",
+    "source_file": "draft.md",
+    "line": 1,
+    "source_type": "prose",
+    "unit": "",
+    "role": "item"
+   },
+   {
+    "name": "weight_decay",
+    "value": "0.01",
+    "source_file": "draft.md",
+    "line": 2,
+    "source_type": "prose",
+    "unit": "",
+    "role": ""
+   },
+   {
+    "name": "gpu_count",
+    "value": "8",
+    "source_file": "draft.md",
+    "line": 3,
+    "source_type": "prose",
+    "unit": "",
+    "role": "device"
+   }
+  ],
+  "missing_categories": [
+   "software",
+   "baseline",
+   "repeat",
+   "split"
+  ],
+  "followup_questions": [
+   "请确认每个参数的单位与作用对象。",
+   "请确认数据集版本、划分比例与随机方式。",
+   "请确认训练/验证/测试条件是否串台。",
+   "请确认基线的版本与预算是否同条件。"
+  ]
+ }
+}

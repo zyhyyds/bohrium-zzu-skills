@@ -1,0 +1,839 @@
+{
+ "assertions": {
+  "note": "示例已截断，完整输出由脚本生成",
+  "total_items": 12,
+  "sample": [
+   {
+    "assertion_id": "A001",
+    "text": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_id": "paper",
+    "locator": {
+     "line": 4,
+     "paragraph": 1,
+     "offset": 52
+    },
+    "subject": "this work",
+    "relation": "report",
+    "subject_type": "author_claim",
+    "object": "a 12.5% nDCG gain over BM25 on three benchmarks",
+    "qualifier": "on three benchmarks",
+    "evidence_quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "success"
+   },
+   {
+    "assertion_id": "A002",
+    "text": "Retrieval quality degrades as corpora grow.",
+    "source_id": "paper",
+    "locator": {
+     "line": 7,
+     "paragraph": 1,
+     "offset": 169
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "Retrieval quality degrades as corpora grow.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A003",
+    "text": "However, prior work has not isolated the effect of vocabulary size.",
+    "source_id": "paper",
+    "locator": {
+     "file": "paper"
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "However, prior work has not isolated the effect of vocabulary size.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A004",
+    "text": "We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_id": "paper",
+    "locator": {
+     "line": 8,
+     "paragraph": 1,
+     "offset": 282
+    },
+    "subject": "this work",
+    "relation": "propose",
+    "subject_type": "author_claim",
+    "object": "a sparse-dense hybrid that keeps latency under 40 ms per query",
+    "qualifier": "under 40 ms per query",
+    "evidence_quote": "We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "success"
+   },
+   {
+    "assertion_id": "A005",
+    "text": "We combine BM25 scores with a 768-dimensional dense encoder.",
+    "source_id": "paper",
+    "locator": {
+     "line": 11,
+     "paragraph": 1,
+     "offset": 373
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "We combine BM25 scores with a 768-dimensional dense encoder.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   }
+  ]
+ },
+ "export_schema": {
+  "note": "示例已截断，完整输出由脚本生成",
+  "total_items": 16,
+  "sample": [
+   "assertion_id",
+   "text",
+   "subject",
+   "relation",
+   "object"
+  ]
+ },
+ "quality_rules": [
+  "一条断言只表达一个可独立判真的命题，保留条件与限定范围。",
+  "证据取最小充分片段，区分直接证据与间接推论。",
+  "主体、关系方向、年份、版本、DOI 必须来自输入材料，不从常识补全。",
+  "找不到支撑片段的断言保留并标 status=unsupported，不得删除或改写原文。"
+ ],
+ "case_id": "percase-product-arena-09-0e8befd4",
+ "skill_id": "reading14-nanopublication",
+ "status": "success",
+ "evidence": {
+  "note": "示例已截断，完整输出由脚本生成",
+  "total_items": 12,
+  "sample": [
+   {
+    "claim": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "locator": {
+     "line": 4,
+     "paragraph": 1,
+     "offset": 52
+    },
+    "quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_id": "paper",
+    "strength": "candidate"
+   },
+   {
+    "claim": "Retrieval quality degrades as corpora grow.",
+    "locator": {
+     "line": 7,
+     "paragraph": 1,
+     "offset": 169
+    },
+    "quote": "Retrieval quality degrades as corpora grow.",
+    "source_id": "paper",
+    "strength": "candidate"
+   },
+   {
+    "claim": "However, prior work has not isolated the effect of vocabulary size.",
+    "locator": {
+     "file": "paper"
+    },
+    "quote": "However, prior work has not isolated the effect of vocabulary size.",
+    "source_id": "paper",
+    "strength": "candidate"
+   },
+   {
+    "claim": "We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "locator": {
+     "line": 8,
+     "paragraph": 1,
+     "offset": 282
+    },
+    "quote": "We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_id": "paper",
+    "strength": "candidate"
+   },
+   {
+    "claim": "We combine BM25 scores with a 768-dimensional dense encoder.",
+    "locator": {
+     "line": 11,
+     "paragraph": 1,
+     "offset": 373
+    },
+    "quote": "We combine BM25 scores with a 768-dimensional dense encoder.",
+    "source_id": "paper",
+    "strength": "candidate"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "path": "C:\\Users\\86155\\Desktop\\Bohrium_ZZU_十题Skill交付\\14_阅读14_Nanopublication_product-arena-09-0e8befd4\\input\\paper.md",
+   "sha256": "5201c35f9ca022025caa014e070404e8ff9e93fe6fbc8d351fce4939685a145d",
+   "role": "source-paper"
+  }
+ ],
+ "uncertainty": [],
+ "changes": [
+  {
+   "before": "raw sentences",
+   "after": "12 atomic assertions",
+   "type": "atomize",
+   "reason": "按连接词切分复合句为可独立判真的原子断言，保留原文与定位"
+  },
+  {
+   "before": "unstructured assertions",
+   "after": "2 subject-relation-object triples",
+   "type": "structure",
+   "reason": "按 claim 动词抽取主体/关系/宾语与限定语，未抽取的保留原文不伪造"
+  },
+  {
+   "before": "assertions without source identity",
+   "after": "1 papers with author/year/version/identifier resolved",
+   "type": "metadata",
+   "reason": "从原文抽取标题、作者、年份、DOI/arXiv 标识与版本；缺项标 not reported，不编造"
+  }
+ ],
+ "needs_human_confirmation": [
+  "人工拆分断言 A002 的主体/关系/宾语：脚本未检出 claim 动词，原文：Retrieval quality degrades as corpora grow.",
+  "人工拆分断言 A003 的主体/关系/宾语：脚本未检出 claim 动词，原文：However, prior work has not isolated the effect of vocabulary size.",
+  "人工拆分断言 A005 的主体/关系/宾语：脚本未检出 claim 动词，原文：We combine BM25 scores with a 768-dimensional dense encoder.",
+  "人工拆分断言 A006 的主体/关系/宾语：脚本未检出 claim 动词，原文：The mixing weight is tuned on a held-out set of 5,000 queries.",
+  "人工拆分断言 A007 的主体/关系/宾语：脚本未检出 claim 动词，原文：All experiments run on 8 A100 GPUs for 3 days.",
+  "逐条确认断言粒度、主体关系方向与最小证据片段。"
+ ],
+ "generated_at": "2026-12-04T05:59:14.541178+00:00",
+ "assertion_candidates": {
+  "note": "示例已截断，完整输出由脚本生成",
+  "total_items": 12,
+  "sample": [
+   {
+    "assertion_id": "A001",
+    "text": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_id": "paper",
+    "locator": {
+     "line": 4,
+     "paragraph": 1,
+     "offset": 52
+    },
+    "subject": "this work",
+    "relation": "report",
+    "subject_type": "author_claim",
+    "object": "a 12.5% nDCG gain over BM25 on three benchmarks",
+    "qualifier": "on three benchmarks",
+    "evidence_quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "success"
+   },
+   {
+    "assertion_id": "A002",
+    "text": "Retrieval quality degrades as corpora grow.",
+    "source_id": "paper",
+    "locator": {
+     "line": 7,
+     "paragraph": 1,
+     "offset": 169
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "Retrieval quality degrades as corpora grow.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A003",
+    "text": "However, prior work has not isolated the effect of vocabulary size.",
+    "source_id": "paper",
+    "locator": {
+     "file": "paper"
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "However, prior work has not isolated the effect of vocabulary size.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A004",
+    "text": "We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_id": "paper",
+    "locator": {
+     "line": 8,
+     "paragraph": 1,
+     "offset": 282
+    },
+    "subject": "this work",
+    "relation": "propose",
+    "subject_type": "author_claim",
+    "object": "a sparse-dense hybrid that keeps latency under 40 ms per query",
+    "qualifier": "under 40 ms per query",
+    "evidence_quote": "We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "success"
+   },
+   {
+    "assertion_id": "A005",
+    "text": "We combine BM25 scores with a 768-dimensional dense encoder.",
+    "source_id": "paper",
+    "locator": {
+     "line": 11,
+     "paragraph": 1,
+     "offset": 373
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "We combine BM25 scores with a 768-dimensional dense encoder.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   }
+  ]
+ },
+ "spo_coverage": {
+  "assertions": 12,
+  "with_spo": 2,
+  "ratio": 0.167
+ },
+ "paper_index": {
+  "paper": {
+   "paper_id": "paper",
+   "title": "Scaling Laws for Sparse Retrieval",
+   "authors": [
+    "not reported"
+   ],
+   "year": "not reported",
+   "version": "not reported",
+   "identifier": "not reported",
+   "sha256": "5201c35f9ca022025caa014e070404e8ff9e93fe6fbc8d351fce4939685a145d"
+  }
+ },
+ "result": {
+  "assertions": [
+   {
+    "assertion_id": "A001",
+    "text": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_id": "paper",
+    "locator": {
+     "line": 4,
+     "paragraph": 1,
+     "offset": 52
+    },
+    "subject": "this work",
+    "relation": "report",
+    "subject_type": "author_claim",
+    "object": "a 12.5% nDCG gain over BM25 on three benchmarks",
+    "qualifier": "on three benchmarks",
+    "evidence_quote": "We study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "success"
+   },
+   {
+    "assertion_id": "A002",
+    "text": "Retrieval quality degrades as corpora grow.",
+    "source_id": "paper",
+    "locator": {
+     "line": 7,
+     "paragraph": 1,
+     "offset": 169
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "Retrieval quality degrades as corpora grow.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A003",
+    "text": "However, prior work has not isolated the effect of vocabulary size.",
+    "source_id": "paper",
+    "locator": {
+     "file": "paper"
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "However, prior work has not isolated the effect of vocabulary size.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A004",
+    "text": "We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_id": "paper",
+    "locator": {
+     "line": 8,
+     "paragraph": 1,
+     "offset": 282
+    },
+    "subject": "this work",
+    "relation": "propose",
+    "subject_type": "author_claim",
+    "object": "a sparse-dense hybrid that keeps latency under 40 ms per query",
+    "qualifier": "under 40 ms per query",
+    "evidence_quote": "We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "evidence_strength": "direct",
+    "spo_complete": true,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "success"
+   },
+   {
+    "assertion_id": "A005",
+    "text": "We combine BM25 scores with a 768-dimensional dense encoder.",
+    "source_id": "paper",
+    "locator": {
+     "line": 11,
+     "paragraph": 1,
+     "offset": 373
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "We combine BM25 scores with a 768-dimensional dense encoder.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A006",
+    "text": "The mixing weight is tuned on a held-out set of 5,000 queries.",
+    "source_id": "paper",
+    "locator": {
+     "file": "paper"
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "The mixing weight is tuned on a held-out set of 5,000 queries.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A007",
+    "text": "All experiments run on 8 A100 GPUs for 3 days.",
+    "source_id": "paper",
+    "locator": {
+     "line": 12,
+     "paragraph": 1,
+     "offset": 498
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "All experiments run on 8 A100 GPUs for 3 days.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A008",
+    "text": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+    "source_id": "paper",
+    "locator": {
+     "line": 15,
+     "paragraph": 1,
+     "offset": 562
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "Our method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A009",
+    "text": "Table 1: Retrieval quality across three datasets.",
+    "source_id": "paper",
+    "locator": {
+     "line": 16,
+     "paragraph": 1,
+     "offset": 652
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "Table 1: Retrieval quality across three datasets.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A010",
+    "text": "We only evaluate English corpora and do not test multilingual transfer.",
+    "source_id": "paper",
+    "locator": {
+     "line": 19,
+     "paragraph": 1,
+     "offset": 750
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "We only evaluate English corpora and do not test multilingual transfer.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A011",
+    "text": "The Probabilistic Relevance Framework.",
+    "source_id": "paper",
+    "locator": {
+     "line": 22,
+     "paragraph": 1,
+     "offset": 866
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "The Probabilistic Relevance Framework.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   },
+   {
+    "assertion_id": "A012",
+    "text": "Dense Passage Retrieval for Open-Domain QA.",
+    "source_id": "paper",
+    "locator": {
+     "line": 23,
+     "paragraph": 1,
+     "offset": 969
+    },
+    "subject": "",
+    "relation": "",
+    "subject_type": "",
+    "object": "",
+    "qualifier": "",
+    "evidence_quote": "Dense Passage Retrieval for Open-Domain QA.",
+    "evidence_strength": "unverified",
+    "spo_complete": false,
+    "paper_meta": {
+     "paper_id": "paper",
+     "title": "Scaling Laws for Sparse Retrieval",
+     "authors": [
+      "not reported"
+     ],
+     "year": "not reported",
+     "version": "not reported",
+     "identifier": "not reported"
+    },
+    "status": "pending"
+   }
+  ],
+  "export_schema": [
+   "assertion_id",
+   "text",
+   "subject",
+   "relation",
+   "object",
+   "qualifier",
+   "source_id",
+   "locator",
+   "evidence_quote",
+   "evidence_strength",
+   "confidence_basis",
+   "paper_meta.title",
+   "paper_meta.authors",
+   "paper_meta.year",
+   "paper_meta.version",
+   "paper_meta.identifier"
+  ],
+  "quality_rules": [
+   "一条断言只表达一个可独立判真的命题，保留条件与限定范围。",
+   "证据取最小充分片段，区分直接证据与间接推论。",
+   "主体、关系方向、年份、版本、DOI 必须来自输入材料，不从常识补全。",
+   "找不到支撑片段的断言保留并标 status=unsupported，不得删除或改写原文。"
+  ]
+ },
+ "verification": {
+  "summary": {
+   "total": 3,
+   "passed": 2,
+   "failed": 0,
+   "pending": 1
+  },
+  "checks": [
+   {
+    "name": "assertion_candidates",
+    "passed": true,
+    "detail": "候选断言 12 条"
+   },
+   {
+    "name": "atomic_grain",
+    "passed": null,
+    "detail": "含并列/因果/转折的候选须拆到单一主体与单一关系，再回填 subject/relation/qualifier"
+   },
+   {
+    "name": "export_schema",
+    "passed": true,
+    "detail": "导出字段固定为 16 项"
+   }
+  ],
+  "artifact": "verification.json"
+ },
+ "audit_summary": {
+  "passed": true,
+  "issues": [],
+  "checks_passed": 2,
+  "checks_total": 3,
+  "artifact": "audit.json"
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "polished_text": "To evaluate the proposed method, we conducted 24 experiments on three datasets.\r\nBecause the sample size is limited, the results should be interpreted with caution.\r\nWe obviously prove that our approach is significantly better than all baselines.\r\nThere are many parameters that require careful tuning in practice.\r\nNotably, the accuracy improves by 3.5% over the strongest baseline.\r\n",
+ "changes": [
+  {
+   "before": "In order to",
+   "after": "To",
+   "type": "wordy",
+   "reason": "改用更简洁的学术表达，语义不变"
+  },
+  {
+   "before": "Due to the fact that",
+   "after": "Because",
+   "type": "wordy",
+   "reason": "改用更简洁的学术表达，语义不变"
+  },
+  {
+   "before": "a lot of",
+   "after": "many",
+   "type": "wordy",
+   "reason": "改用更简洁的学术表达，语义不变"
+  },
+  {
+   "before": "It is worth noting that",
+   "after": "Notably,",
+   "type": "wordy",
+   "reason": "改用更简洁的学术表达，语义不变"
+  }
+ ],
+ "case_id": "percase-product-arena-02-7051d92d",
+ "skill_id": "writing02-language-polish",
+ "status": "success",
+ "evidence": [
+  {
+   "claim": "润色输入来源",
+   "locator": {
+    "file": "manuscript.md"
+   },
+   "quote": "In order to evaluate the proposed method, we conducted 24 experiments on three datasets.\r\nDue to the fact that the sample size is limited, the results should be interpreted with caution.\r\nWe obviously prove that our approach is significantly better t",
+   "source_id": "manuscript.md",
+   "strength": "direct"
+  }
+ ],
+ "sources": [
+  {
+   "path": "C:\\Users\\86155\\Desktop\\Bohrium_ZZU_十题Skill交付\\02_写作02_学术语言润色_product-arena-02-7051d92d\\input\\manuscript.md",
+   "sha256": "a78a6a942ba8ca04ff89563c058334e89aa308a5a8701da0042f53c9f714ac36",
+   "role": "manuscript"
+  }
+ ],
+ "uncertainty": [],
+ "needs_human_confirmation": [
+  "逐句核对改写是否改变限定强度或专业含义。"
+ ],
+ "generated_at": "2026-12-04T05:59:11.304806+00:00",
+ "terminology_consistency": [],
+ "terminology_stats": {
+  "issues": 0,
+  "redefined": 0,
+  "hyphen_variant": 0,
+  "case_drift": 0
+ },
+ "polish_worklist": [
+  {
+   "file": "manuscript.md",
+   "issue_type": "wordy",
+   "matched": "In order to",
+   "sentence": "In order to evaluate the proposed method, we conducted 24 experiments on three datasets.\r D",
+   "rule": "改用 to / because / for，减少冗余",
+   "locator": {
+    "line": 1,
+    "paragraph": 1,
+    "offset": 0
+   },
+   "revised": "To",
+   "reason": "改用更简洁的学术表达，语义不变",
+   "status": "revised_auto"
+  },
+  {
+   "file": "manuscript.md",
+   "issue_type": "wordy",
+   "matched": "Due to the fact that",
+   "sentence": "o evaluate the proposed method, we conducted 24 experiments on three datasets.\r Due to the fact that the sample size is limited, the results should be interpreted with caution.\r We",
+   "rule": "改用 to / because / for，减少冗余",
+   "locator": {
+    "line": 2,
+    "paragraph": 1,
+    "offset": 90
+   },
+   "revised": "Because",
+   "reason": "改用更简洁的学术表达，语义不变",
+   "status": "revised_auto"
+  },
+  {
+   "file": "manuscript.md",
+   "issue_type": "vague",
+   "matched": "a lot of",
+   "sentence": " prove that our approach is significantly better than all baselines.\r There are a lot of parameters that require careful tuning in practice.\r It is worth noting that th",
+   "rule": "替换为可核验的定量或限定表达",
+   "locator": {
+    "line": 4,
+    "paragraph": 1,
+    "offset": 280
+   },
+   "revised": "",
+   "reason": "",
+   "status": "pending"
+  },
+  {
+   "file": "manuscript.md",
+   "issue_type": "overclaim",
+   "matched": "obviously",
+   "sentence": "the sample size is limited, the results should be interpreted with caution.\r We obviously prove that our approach is significantly better than all baselines.\r There are ",
+   "rule": "降低断言强度，保留原文限定",
+   "locator": {
+    "line": 3,
+    "paragraph": 1,
+    "offset": 191
+   },
+   "revised": "",
+   "reason": "",
+   "status": "pending"
+  }
+ ],
+ "invariant_checks": {
+  "numbers_before": [
+   "24 experiments",
+   "3.5%"
+  ],
+  "numbers_after": [
+   "24 experiments",
+   "3.5%"
+  ],
+  "numbers_missing": [],
+  "numbers_added": [],
+  "citations_missing": [],
+  "hedges_missing": [],
+  "strengtheners_added": [],
+  "weakeners_removed": []
+ },
+ "auto_applied_changes": [
+  {
+   "before": "In order to",
+   "after": "To",
+   "type": "wordy",
+   "reason": "改用更简洁的学术表达，语义不变"
+  },
+  {
+   "before": "Due to the fact that",
+   "after": "Because",
+   "type": "wordy",
+   "reason": "改用更简洁的学术表达，语义不变"
+  },
+  {
+   "before": "a lot of",
+   "after": "many",
+   "type": "wordy",
+   "reason": "改用更简洁的学术表达，语义不变"
+  },
+  {
+   "before": "It is worth noting that",
+   "after": "Notably,",
+   "type": "wordy",
+   "reason": "改用更简洁的学术表达，语义不变"
+  }
+ ],
+ "result": {
+  "polished_text": "To evaluate the proposed method, we conducted 24 experiments on three datasets.\r\nBecause the sample size is limited, the results should be interpreted with caution.\r\nWe obviously prove that our approach is significantly better than all baselines.\r\nThere are many parameters that require careful tuning in practice.\r\nNotably, the accuracy improves by 3.5% over the strongest baseline.\r\n",
+  "changes": []
+ },
+ "rules": [
+  "最小编辑：不整段重写",
+  "限定强度、因果/相关、否定范围、数字单位、引用编号、图表指向必须守恒",
+  "每处修改给出原文、改文、类型、理由",
+  "术语表驱动全篇回扫"
+ ]
+}

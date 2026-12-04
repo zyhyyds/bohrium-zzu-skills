@@ -1,72 +1,9 @@
 # LaTeX 写作与编译
 
-静态诊断 LaTeX 工程：定位未定义引用、缺包、括号失配与环境错配，给出可回退的最小补丁与编译计划。
+静态诊断 LaTeX 工程：定位未定义引用、缺包、括号与环境失配，给出可回退的最小补丁与多趟编译计划。用于投稿前编译排错、模板迁移、无人值守批量修复。不依赖 TeX 引擎即可给出行级问题清单；缺 .bib 或图片时登记 missing_asset 并继续诊断；不伪造编译日志、不声称未执行的编译已通过。
 
-## 目录
-
-```
-writing13/
-├── SKILL.md                  Skill 本体（触发条件、流程、评分维度对照）
-├── README.md                 本文件
-├── arm_manifest.json         ARM v1.1 清单：入口、环境、运行证据
-├── characterization.json     表征：量化偏差、适用包络、失效模式、敏感度
-├── src/
-│   ├── solver.py             求解器适配层（统一函数接口与异常边界）
-│   ├── legacy_solver.py      提取实现本体
-│   ├── baseline.py           baseline 条件（朴素对照）
-│   ├── metrics.py            客观指标（两条件同口径）
-│   └── reproduce.py          统一入口，一次跑出全部产物
-├── execution/
-│   ├── run.txt               真实运行日志（非空）
-│   └── results/              result.json / baseline.json / compare.json
-├── docs/                     METHOD / BASELINE / ROBUSTNESS / REUSE
-├── examples/                 最小输入与示意输出（标注为示例）
-└── templates/                可直接套用的输出骨架
-```
-
-## 依赖
-
-- Python 3.9+
-- `pypdf`（仅处理 PDF 时需要）：`pip install pypdf`
-- 其余全部使用标准库，无网络依赖
-
-## 调用
+调用方式与字段规范见 `SKILL.md`、`references/usage.md`、`references/schema.md`。
 
 ```bash
-# 一次跑出 skill、baseline、指标对照与运行日志
-python src/reproduce.py --input input/case.json --material input/paper.pdf --workdir . --output output
+python3 scripts/solve.py --input /input --output /app/output
 ```
-
-只调用求解器：
-
-```python
-import sys; sys.path.insert(0, "src")
-import solver
-result = solver.solve(case, material_path="input/paper.pdf")
-```
-
-## 输出
-
-`execution/results/result.json` 的关键字段：
-
-| 字段 | 含义 |
-|---|---|
-| `case_id` | 与输入一致 |
-| `issues` … | output_contract 全部字段，根级平铺 |
-| `result` | 上述字段的镜像，兼容按 `result.xxx` 取值的评测器 |
-| `parse.status` | `success` / `partial` / `failed` |
-| `case_status` | 契约完成度，与 `parse.status` 独立判定 |
-| `evidence` | 每条带 `locator` 与 `quote` |
-| `uncertainty` | 无法判断、未命中、冲突项 |
-
-## 限制
-
-- 不替代人工判断：主张的学术价值、方法优劣不由本 Skill 评价。
-- 无文字层扫描件需先做 OCR，本 Skill 会标记 `failed` 而不是猜测内容。
-- 表格跨页续接合并仅在同一章节内生效，跨章节不自动合并。
-
-## 维护
-
-- 新增版式：在 `src/legacy_solver.py` 的版式分支扩展，并在 `characterization.json` 的 `envelope` 补一行。
-- 新增指标：在 `src/metrics.py` 的 `compare()` 中追加，baseline 与 skill 必须同口径。
-- 版本记录写在 `docs/METHOD.md` 末尾。
