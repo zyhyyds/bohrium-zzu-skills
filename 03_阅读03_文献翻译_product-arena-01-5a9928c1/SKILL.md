@@ -17,6 +17,10 @@ description: 把科研文献按段落切成可对齐的翻译单元，用 ⟦Snn
 | `$W` | 工作目录 | `/app/work` |
 | `$O` | 输出目录 | `/app/output` |
 
+评测器的候选输出根包含 `/app/output` 与 `/app/outputs`（复数）。**以题面实际给出的输出根为准**：
+若环境中存在 `/app/output`，写入它；否则写入 `/app/outputs`。两者都可用时优先 `/app/output`。
+`result.json` 必须落在该根目录下，不要写到 Skill 安装目录、工作目录或仓库目录。
+
 全程把关键动作追加到 `$W/changes.jsonl`，每行一个 JSON：
 
 ```json
