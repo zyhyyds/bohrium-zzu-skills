@@ -1,171 +1,80 @@
 ---
-name: scientific-literature-translator
-description: 把科研文献按段落切成可对齐的翻译单元，用 ⟦Snnn⟧ 掩码锁住数字、引用编号、单位与公式，先冻结术语表再逐段翻译，最后用可复现的审计检查标记守恒与数字越界。用于文献翻译、双语对照、图表题注翻译、长文续译，以及给定译稿的复核。保留原文定位与段落边界；读不出的片段标 gap 而不猜；不做脱离原文的发挥，不擅自增删数值与引用。
+name: reading03-translation
+description: 术语表驱动的段落级文献翻译，保留数字单位与引用标记，输出双语对照和逐段核验记录。
 ---
 
 # 阅读03｜文献翻译
 
-主结果由脚本生成**骨架与掩码**，译文必须由调用方 Agent 逐段回填。
-**空 `translation` 一律视为未完成，不得以 `pending` 状态交付。**
+## 何时使用
+需要把真实科研论文或明确段落区间译成目标语言，并且要求术语一致、段落对应、引用与公式可回查时使用。允许只聚焦术语一致性、长文分段、双语对照或译文核验之一。
 
-## 路径约定
+## 自动产出优先（v4）
+本 Skill 的核心产物由 `scripts/solve.py` **一次运行内自动生成**，不依赖运行后再手工回填：
+- 阅读类：块/章节/题注/表格/公式/引用位置直接从真实文件抽取，附页码与 block_id 锚点；
+- 写作类：可安全自动化的改写（冗余表达、术语统一、编号连锁更新）直接落到成品文本；
+- 结构化类：实体、关系、断言、参数、笔记卡片等由脚本按规则抽取并绑定来源。
+Agent 的职责是**核对与修正**：抽查脚本产物与原文是否一致、补脚本无法判断的部分（语义、专业译名、作者主张强度）、把不确定项写入 `uncertainty`。
+预算紧张时，脚本产物本身已是可提交的完整初稿；仍有余力再逐条打磨。
 
-| 变量 | 含义 | 默认 |
+## 硬性规则
+1. 术语表必须从原文抽取并**强制执行**，不能只写在提示词里。
+2. 段落级一一对应，段号不得跳号或重复；跨页、跨栏、跨章节处要携带上下文。
+3. 数字、单位、公式编号、图表编号、文献引用标记、否定与限定词必须守恒。
+4. 每段译文给出译法依据与原文定位；译不准的列人工确认清单，不含混带过。
+5. 不提交预写译文；译文必须由本次运行产生。
+
+## 工作流
+1. 运行 `python scripts/solve.py --input /input --output /app/output`，得到 `glossary_candidates`、`segments`、`invariant_checks`。
+2. 逐条确认术语译名，写进 `glossary_candidates[].suggested_translation`；同一术语在标题、摘要、正文、图注、结论中必须同译名。
+3. 按 `segments` 逐段翻译，每段保留 `source`、`translation`、`anchor`。长段按语义边界再切，但段号仍与原段对应。
+4. 回填术语表后做全篇回扫：搜索每个术语的所有变体，发现漂移就修正并记录 change。
+5. 用 `invariant_checks` 核对数字、单位、引用编号、限定词；出现 missing 必须修正或标注需人工确认。
+6. 输出 `needs_human_confirmation`：图片内公式、加密文字、原文残缺、语言混杂。
+7. 更新 result.json 全部 output_contract 字段与 status。
+
+## 脚本输出
+`glossary_candidates`：术语、出现次数、定位。`segments`：待译段落与段号。
+`invariant_checks`：源文/译文数字、引用、限定词差异。
+
+## 失败处理
+- 原文无文字层：标注 refuse 或 partial，不用 OCR 猜测冒充原文。
+- 公式或表格为图片：保留占位标记并列入人工确认。
+- 术语表内部冲突：列出冲突条目，不自行选一个。
+
+## 触发边界
+- 触发：输入目录存在真实科研材料（论文文本、PDF、稿件、文献库、配置/日志或 LaTeX 工程），且任务要求产出本次运行的结构化结果并能回到原文/源码定位。
+- 不触发：用户只问文献内容、不要求译文或双语对照时不触发；不按题目标签臆造原文。
+- 触发后先运行脚本建立锚点与候选清单，再由 Agent 读取真实材料逐条核对与回填；不得跳过后一步直接交付脚本骨架。
+
+## 增益证据与自检闸门
+1. 脚本会在输出目录同时生成 `result.json`、`verification.json`、`comparison.json`、`audit.json`、`run.log`、`change_log.md`。
+2. 检查 `audit.json`：`passed=false` 时禁止把 `result.json` 的 `status` 写成 `success`；先修复或写入 `uncertainty`，再重跑脚本。
+3. 打开 `comparison.json`：脚本已自动从本次真实检查项与结果字段生成各维度的 `skill_evidence` 初稿（标记为 auto_draft）。逐项确认或补充，让它准确指向 `result.json` 的具体字段或 `evidence[].locator`；确认后把 `status` 改为 confirmed。脚本无法观测的维度（如耗时）标记为 not_observable，需人工补充或保留 not observed，不得编造。对照维度：术语一致率、段落完整率、段号对应关系、数字/单位/引用守恒率、逐段可回查率、人工校对耗时。
+4. `baseline_observation` 保持 `not observed`，除非本次输入中确实包含基础 Agent 的可观察结果；平台会独立运行基础 Agent 对照，不得编造对照数值或分数。
+5. 在 `change_log.md` 中说明本次相对"直接按题目自由发挥"多做了哪些可核验动作（锚点、守恒检查、编号同步、追问清单等）。
+6. 回填完成后运行 `python scripts/solve.py --validate --output /app/output`。它会重审 `result.json` 与 `comparison.json`，更新 `audit.json` 和 `validation_report.json`；只有 `passed=true` 且 `status` 与审计结论一致时才算完成。
+
+
+## 交付清单（对应评分点）
+- 任务完成度：题目要求的全部动作与全部输入文件都已处理，输出不是候选骨架。
+- 结果正确性：数字、单位、引用/图表编号、限定强度、主体关系方向逐项核对通过。
+- 结果完整性：output_contract 全部字段保留；缺失项写 not reported 而不是留空或臆造。
+- 结果可核验性：每条关键结论有 `evidence[].locator`，可回到文件/行号/段落/块 ID。
+- 增益可验证性：`verification.json` 已通过，`comparison.json` 已用本次真实证据回填。
+- 可靠体验：异常情形已在 `uncertainty` / `needs_human_confirmation` 中分类说明。
+
+## 交付检查
+- [ ] 术语表被真正回填且全篇一致
+- [ ] 每段双语对照有锚点
+- [ ] 数字/引用/限定词 check 无未解释的 missing
+- [ ] README 含术语表格式与分段规则
+
+## 异常处理矩阵
+
+| 情况 | 处置 | 输出的 status |
 |---|---|---|
-| `$S` | Skill 安装目录 | `/skills/weekly-skill` |
-| `$I` | 输入目录（`case.json`、`task.md`、待译材料） | `/input` |
-| `$W` | 工作目录 | `/app/work` |
-| `$O` | 输出目录 | `/app/output` |
-
-评测器的候选输出根包含 `/app/output` 与 `/app/outputs`（复数）。**以题面实际给出的输出根为准**：
-若环境中存在 `/app/output`，写入它；否则写入 `/app/outputs`。两者都可用时优先 `/app/output`。
-`result.json` 必须落在该根目录下，不要写到 Skill 安装目录、工作目录或仓库目录。
-
-全程把关键动作追加到 `$W/changes.jsonl`，每行一个 JSON：
-
-```json
-{"step": "translate", "segment": "S003", "action": "filled translation"}
-```
-
-## 流程（目标：≤ 20 次工具调用、≤ 12 分钟）
-
-### 1. 看清输入与范围（1 次调用）
-
-```bash
-cat "$I/case.json"; ls -la "$I"
-```
-
-确认 `output_contract`：`glossary`、`segments`、`translated_segments`、`source_text`。
-记录目标语言、要求覆盖的章节、以及是否属于「复核已有译稿」任务。
-
-### 2. 生成骨架与掩码（1 次调用）
-
-```bash
-python3 "$S/scripts/solve.py" --input "$I" --output "$O"
-```
-
-产出 `$O/result.json` 与 `$O/batches/batch-*.json`。此时磁盘上已有可提交结构，但译文为空。
-
-**脚本做的事**：按段切分、抽术语候选、把字面值替换成 `⟦Snnn⟧` 并给出 `token_map`。
-
-### 3. 冻结术语（1–2 次调用）
-
-读 `result.json` 的 `glossary_candidates`，为每个术语填写 `suggested_translation`。
-**先定死再动笔**：术语一旦确定，后文所有段必须沿用；若中途改译，要回改前面已经译完的段。
-
-无法确定的术语（如新造词、缩写歧义）保留原文，并在 `uncertainty` 登记 `undecided`，不要硬译。
-
-### 4. 逐段翻译（主要工作量，5–15 次调用）
-
-按 `batches/batch-*.json` 分批处理。每段：
-
-1. 读 `source`（原文）与 `source_masked`（掩码版），对照 `token_map` 理解每个标记代表什么；
-2. 只翻译自然语言部分，**所有 `⟦Snnn⟧` 标记原样保留、位置不跨段**；
-3. 把译文写回该段的 `translation`，`status` 改为 `done`；
-4. 有争议或原文质量问题时写 `notes`。
-
-**必须逐段完成**：交付前 `translated_segments` 里不允许有空的 `translation`。
-
-### 5. 审计与修复（1–3 次调用）
-
-```bash
-python3 "$S/scripts/solve.py" --input "$I" --output "$O" --validate
-```
-
-脚本做四类检查：
-
-| 检查 | 判定 | 修复方式 |
-|---|---|---|
-| `empty_translation` | 有段未填译文 | 回到第 4 步补译 |
-| `token_loss` | 译文丢了 `⟦Snnn⟧` | 重读原文，把标记补回原位置 |
-| `number_not_in_source` | 译文出现源文没有的数字 | 核对原句，删除或改回原值 |
-| `glossary_unlocked` | 术语未逐条锁定 | 补 `suggested_translation` |
-
-**修复靠重读原文重写该句，不能随便粘贴一个数字凑数。**
-
-### 6. 收尾自查（1 次调用）
-
-确认三件事：`translated_segments` 无空译文；`segments` 与 `translated_segments` 的 `segment_id` 一一对应且连续；`case_id` 与输入一致。
-
-## 掩码规则
-
-`⟦Snnn⟧` 是本 Skill 的核心机制，用于锁住**不该被翻译**的字面值：
-
-| 掩码对象 | 示例 |
-|---|---|
-| 引用编号 | `[1]`、`[2,3]`、`[4-6]` |
-| 百分数 | `12.5%` |
-| 带单位数量 | `8 A100`、`300 ms`、`64 layers` |
-| 行内公式 | `$O(n^2)$` |
-| LaTeX 命令 | `\alpha{x}` |
-
-**规则**：
-
-1. 标记必须**原样**出现在译文的对应位置，不得改写、合并、删除。
-2. 标记所在句子若被拆分或合并，标记归入语义上对应它的那一句。
-3. 不得把标记「翻译」成具体数值——那是脚本回填的事。
-4. 译文里出现的数字，必须能在该段 `source` 中找到；否则审计会报 `number_not_in_source`。
-
-## 高风险句复核（七项）
-
-以下七类最容易翻错，命中任一项时逐条对照原文核：
-
-| # | 检查项 | 常见错误 |
-|---|---|---|
-| 1 | 指代对象 | 把 `it`/`this` 指错对象 |
-| 2 | 否定与范围 | `not all` 译成「所有都不」 |
-| 3 | 因果方向 | 把 A 导致 B 译反 |
-| 4 | 比较方向 | `higher than` 译成「低于」 |
-| 5 | 不确定性表述 | `may`/`suggest` 译成确定断言 |
-| 6 | 分母与单位 | 漏掉「per token」「/GPU」 |
-| 7 | 实验条件 | 丢掉 `on 8×A100`、`zero-shot` 等限定 |
-
-发现错误时，在 `notes` 里写「原译 → 改译 + 依据」，不要静默覆盖。
-
-## 输出字段
-
-| 字段 | 说明 |
-|---|---|
-| `glossary` | 术语表，`suggested_translation` 必须逐条填写 |
-| `segments` | 源段落，含 `source`、`source_masked`、`token_map`、`anchor` |
-| `translated_segments` | 与 `segments` 一一对应，`translation` 必须非空 |
-| `source_text` | 拼接后的原文，供回查 |
-| `translation_audit` | 四类审计结果与计数 |
-| `evidence` | 每条含 locator 与 quote |
-| `uncertainty` | 读不出的片段、未定译法、原文质量问题 |
-| `status` | 全部检查通过才可为 `success` |
-
-字段定义见 `references/schema.md`，调用方式见 `references/usage.md`。
-
-## 规则
-
-1. 所有译文必须能回到原文段落（`segment_id` + `anchor`），不能回链的不进结果。
-2. 读不出的片段写 `gap` 并给位置与原因，不猜测内容。
-3. 术语全文统一；改译必须回改已译段落。
-4. 交付前 `translated_segments` 不得有空 `translation`。
-5. 不擅自增删数值、引用编号、单位与公式标识符。
-6. 单次运行控制在 64 次模型请求 / 900 秒内，预算不足时完成当前批次并标注未完成范围。
-
-## 异常处置
-
-| 症状 | 处置 |
-|---|---|
-| 材料无文字层（扫描件） | `status=failed`，写明需 OCR，不生成占位译文 |
-| 段落切分错乱（PDF 双栏） | 按语义边界人工重切，并在 `uncertainty` 记录重切依据 |
-| 术语在文中前后不一致 | 以首次定义为准，冲突处并列并标 `term_conflict` |
-| 某段源文残缺 | 标 `gap`，不补写 |
-| 审计报 `number_not_in_source` | 重读原句改回，不要直接删数字了事 |
-
-## 最小调用示例
-
-```bash
-# 1) 生成骨架与掩码
-python3 "$S/scripts/solve.py" --input /input --output /app/output
-
-# 2) 看分批与术语
-ls /app/output/batches
-python3 -c "import json;d=json.load(open('/app/output/result.json'));print(len(d['segments']),'segments')"
-
-# 3) 回填译文后复核
-python3 "$S/scripts/solve.py" --input /input --output /app/output --validate
-```
+| 输入为空 / 无正文 | 输出空结果并说明缺失 | `unknown` |
+| 编码异常（GBK/GB18030） | 多编码探测；仍失败则记录文件名与原因 | `partial` |
+| PDF 无文字层 / 扫描件 | 标注需 OCR，不伪造正文 | `partial` |
+| 术语无法确定 | 保留原文并标注待确认 | `partial` |
+| 重复运行 | 覆盖同名产物，结果确定可复现 | 同上次 |
