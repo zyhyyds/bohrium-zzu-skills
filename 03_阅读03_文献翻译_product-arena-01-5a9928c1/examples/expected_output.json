@@ -46,150 +46,121 @@
      "paragraph": 1,
      "offset": 155
     }
-   },
-   {
-    "term": "However",
-    "occurrences": 1,
-    "suggested_translation": "",
-    "fixed_by_skill": true,
-    "locator": {
-     "line": 7,
-     "paragraph": 1,
-     "offset": 213
-    }
    }
   ]
  },
- "segments": [
-  {
-   "segment_id": "S001",
-   "source": "# Scaling Laws for Sparse Retrieval",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 1
+ "segments": {
+  "note": "示例已截断，完整输出由脚本生成",
+  "total_items": 7,
+  "sample": [
+   {
+    "segment_id": "S001",
+    "source": "# Scaling Laws for Sparse Retrieval",
+    "source_masked": "# Scaling Laws for Sparse Retrieval",
+    "token_map": {},
+    "translation": "",
+    "anchor": {
+     "paragraph_index": 1
+    },
+    "status": "pending"
    },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S002",
-   "source": "## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 2
+   {
+    "segment_id": "S002",
+    "source": "## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_masked": "## Abstract\r\nWe study sparse retrieval at scale and report a ⟦S001⟧ nDCG gain over BM25 on three benchmarks.",
+    "token_map": {
+     "⟦S001⟧": "12.5%"
+    },
+    "translation": "",
+    "anchor": {
+     "paragraph_index": 2
+    },
+    "status": "pending"
    },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S003",
-   "source": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 3
+   {
+    "segment_id": "S003",
+    "source": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_masked": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under ⟦S001⟧ per query.",
+    "token_map": {
+     "⟦S001⟧": "40 ms"
+    },
+    "translation": "",
+    "anchor": {
+     "paragraph_index": 3
+    },
+    "status": "pending"
    },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S004",
-   "source": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 4
+   {
+    "segment_id": "S004",
+    "source": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "source_masked": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on ⟦S001⟧ GPUs for 3 days.",
+    "token_map": {
+     "⟦S001⟧": "8 A100"
+    },
+    "translation": "",
+    "anchor": {
+     "paragraph_index": 4
+    },
+    "status": "pending"
+   }
+  ]
+ },
+ "translated_segments": {
+  "note": "示例已截断，完整输出由脚本生成",
+  "total_items": 7,
+  "sample": [
+   {
+    "segment_id": "S001",
+    "source": "# Scaling Laws for Sparse Retrieval",
+    "source_masked": "# Scaling Laws for Sparse Retrieval",
+    "token_map": {},
+    "translation": "",
+    "anchor": {
+     "paragraph_index": 1
+    },
+    "status": "pending"
    },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S005",
-   "source": "## 3 Results\r\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 5
+   {
+    "segment_id": "S002",
+    "source": "## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_masked": "## Abstract\r\nWe study sparse retrieval at scale and report a ⟦S001⟧ nDCG gain over BM25 on three benchmarks.",
+    "token_map": {
+     "⟦S001⟧": "12.5%"
+    },
+    "translation": "",
+    "anchor": {
+     "paragraph_index": 2
+    },
+    "status": "pending"
    },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S006",
-   "source": "## 4 Limitations\r\nWe only evaluate English corpora and do not test multilingual transfer.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 6
+   {
+    "segment_id": "S003",
+    "source": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_masked": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under ⟦S001⟧ per query.",
+    "token_map": {
+     "⟦S001⟧": "40 ms"
+    },
+    "translation": "",
+    "anchor": {
+     "paragraph_index": 3
+    },
+    "status": "pending"
    },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S007",
-   "source": "## References\r\n[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 7
-   },
-   "status": "pending"
-  }
- ],
- "translated_segments": [
-  {
-   "segment_id": "S001",
-   "source": "# Scaling Laws for Sparse Retrieval",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 1
-   },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S002",
-   "source": "## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 2
-   },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S003",
-   "source": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 3
-   },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S004",
-   "source": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 4
-   },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S005",
-   "source": "## 3 Results\r\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 5
-   },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S006",
-   "source": "## 4 Limitations\r\nWe only evaluate English corpora and do not test multilingual transfer.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 6
-   },
-   "status": "pending"
-  },
-  {
-   "segment_id": "S007",
-   "source": "## References\r\n[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
-   "translation": "",
-   "anchor": {
-    "paragraph_index": 7
-   },
-   "status": "pending"
-  }
- ],
+   {
+    "segment_id": "S004",
+    "source": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "source_masked": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on ⟦S001⟧ GPUs for 3 days.",
+    "token_map": {
+     "⟦S001⟧": "8 A100"
+    },
+    "translation": "",
+    "anchor": {
+     "paragraph_index": 4
+    },
+    "status": "pending"
+   }
+  ]
+ },
  "source_text": "# Scaling Laws for Sparse Retrieval\r\n\r\n## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.\r\n\r\n## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.\r\n\r\n## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.\r\n\r\n## 3 Results\r\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.\r\n\r\n## 4 Limitations\r\nWe only evaluate English corpora and do not test multilingual transfer.\r\n\r\n## References\r\n[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.\r\n",
  "case_id": "percase-product-arena-01-5a9928c1",
  "skill_id": "reading03-translation",
@@ -213,13 +184,13 @@
   }
  ],
  "uncertainty": [
-  "case.json 中未找到 target_text / translation，译文与守恒检查需由 Agent 按 SKILL.md 流程生成后回填。"
+  "脚本只生成骨架与掩码映射；translated_segments 必须由 Agent 逐段回填，空 translation 视为未完成，不得以 pending 交付。"
  ],
  "changes": [],
  "needs_human_confirmation": [
   "核对每个术语在标题、摘要、正文、图注和结论中的译法是否一致。"
  ],
- "generated_at": "2026-12-04T05:59:11.708740+00:00",
+ "generated_at": "2026-12-04T08:21:11.252808+00:00",
  "source_inventory": [
   {
    "path": "C:\\Users\\86155\\Desktop\\Bohrium_ZZU_十题Skill交付\\03_阅读03_文献翻译_product-arena-01-5a9928c1\\input\\paper.md",
@@ -273,22 +244,70 @@
      "paragraph": 1,
      "offset": 155
     }
-   },
-   {
-    "term": "However",
-    "occurrences": 1,
-    "suggested_translation": "",
-    "fixed_by_skill": true,
-    "locator": {
-     "line": 7,
-     "paragraph": 1,
-     "offset": 213
-    }
    }
   ]
  },
- "invariant_checks": {
-  "note": "未提供译文文本，无法做数字/引用/限定词守恒检查。"
+ "translation_audit": {
+  "passed": false,
+  "issues": [
+   {
+    "segment_id": "S001",
+    "type": "empty_translation",
+    "detail": "translation 为空，视为未完成"
+   },
+   {
+    "segment_id": "S002",
+    "type": "empty_translation",
+    "detail": "translation 为空，视为未完成"
+   },
+   {
+    "segment_id": "S003",
+    "type": "empty_translation",
+    "detail": "translation 为空，视为未完成"
+   },
+   {
+    "segment_id": "S004",
+    "type": "empty_translation",
+    "detail": "translation 为空，视为未完成"
+   },
+   {
+    "segment_id": "S005",
+    "type": "empty_translation",
+    "detail": "translation 为空，视为未完成"
+   },
+   {
+    "segment_id": "S006",
+    "type": "empty_translation",
+    "detail": "translation 为空，视为未完成"
+   },
+   {
+    "segment_id": "S007",
+    "type": "empty_translation",
+    "detail": "translation 为空，视为未完成"
+   },
+   {
+    "type": "glossary_unlocked",
+    "count": 21,
+    "sample": [
+     "Scaling Laws",
+     "Sparse Retrieval",
+     "Abstract\r\nWe",
+     "Introduction\r\nRetrieval",
+     "However",
+     "Method\r\nWe",
+     "A100 GPUs",
+     "Results\r\nOur"
+    ],
+    "detail": "术语未逐条锁定译法"
+   }
+  ],
+  "counts": {
+   "segments": 7,
+   "masked_tokens": 7,
+   "empty_translation": 7,
+   "glossary_unlocked": 21
+  },
+  "note": "翻译由 Agent 按 SKILL.md 逐段完成；本文件为脚本首轮审计结果，回填翻译后需重跑。"
  },
  "citation_markers_in_source": [
   "[1]",
@@ -532,6 +551,8 @@
    {
     "segment_id": "S001",
     "source": "# Scaling Laws for Sparse Retrieval",
+    "source_masked": "# Scaling Laws for Sparse Retrieval",
+    "token_map": {},
     "translation": "",
     "anchor": {
      "paragraph_index": 1
@@ -541,6 +562,10 @@
    {
     "segment_id": "S002",
     "source": "## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_masked": "## Abstract\r\nWe study sparse retrieval at scale and report a ⟦S001⟧ nDCG gain over BM25 on three benchmarks.",
+    "token_map": {
+     "⟦S001⟧": "12.5%"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 2
@@ -550,6 +575,10 @@
    {
     "segment_id": "S003",
     "source": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_masked": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under ⟦S001⟧ per query.",
+    "token_map": {
+     "⟦S001⟧": "40 ms"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 3
@@ -559,6 +588,10 @@
    {
     "segment_id": "S004",
     "source": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "source_masked": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on ⟦S001⟧ GPUs for 3 days.",
+    "token_map": {
+     "⟦S001⟧": "8 A100"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 4
@@ -568,6 +601,11 @@
    {
     "segment_id": "S005",
     "source": "## 3 Results\r\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "source_masked": "## 3 Results\r\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a ⟦S001⟧ relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below ⟦S002⟧.",
+    "token_map": {
+     "⟦S001⟧": "12.5%",
+     "⟦S002⟧": "40 ms"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 5
@@ -577,6 +615,8 @@
    {
     "segment_id": "S006",
     "source": "## 4 Limitations\r\nWe only evaluate English corpora and do not test multilingual transfer.",
+    "source_masked": "## 4 Limitations\r\nWe only evaluate English corpora and do not test multilingual transfer.",
+    "token_map": {},
     "translation": "",
     "anchor": {
      "paragraph_index": 6
@@ -586,6 +626,11 @@
    {
     "segment_id": "S007",
     "source": "## References\r\n[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "source_masked": "## References\r\n⟦S001⟧ Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n⟦S002⟧ Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "token_map": {
+     "⟦S001⟧": "[1]",
+     "⟦S002⟧": "[2]"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 7
@@ -597,6 +642,8 @@
    {
     "segment_id": "S001",
     "source": "# Scaling Laws for Sparse Retrieval",
+    "source_masked": "# Scaling Laws for Sparse Retrieval",
+    "token_map": {},
     "translation": "",
     "anchor": {
      "paragraph_index": 1
@@ -606,6 +653,10 @@
    {
     "segment_id": "S002",
     "source": "## Abstract\r\nWe study sparse retrieval at scale and report a 12.5% nDCG gain over BM25 on three benchmarks.",
+    "source_masked": "## Abstract\r\nWe study sparse retrieval at scale and report a ⟦S001⟧ nDCG gain over BM25 on three benchmarks.",
+    "token_map": {
+     "⟦S001⟧": "12.5%"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 2
@@ -615,6 +666,10 @@
    {
     "segment_id": "S003",
     "source": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under 40 ms per query.",
+    "source_masked": "## 1 Introduction\r\nRetrieval quality degrades as corpora grow. However, prior work has not isolated the effect of\r\nvocabulary size. We propose a sparse-dense hybrid that keeps latency under ⟦S001⟧ per query.",
+    "token_map": {
+     "⟦S001⟧": "40 ms"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 3
@@ -624,6 +679,10 @@
    {
     "segment_id": "S004",
     "source": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on 8 A100 GPUs for 3 days.",
+    "source_masked": "## 2 Method\r\nWe combine BM25 scores with a 768-dimensional dense encoder. The mixing weight is tuned on a\r\nheld-out set of 5,000 queries. All experiments run on ⟦S001⟧ GPUs for 3 days.",
+    "token_map": {
+     "⟦S001⟧": "8 A100"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 4
@@ -633,6 +692,11 @@
    {
     "segment_id": "S005",
     "source": "## 3 Results\r\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a 12.5% relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below 40 ms.",
+    "source_masked": "## 3 Results\r\nOur method reaches nDCG@10 of 0.482 versus 0.428 for BM25, a ⟦S001⟧ relative improvement.\r\nTable 1: Retrieval quality across three datasets. Latency stays below ⟦S002⟧.",
+    "token_map": {
+     "⟦S001⟧": "12.5%",
+     "⟦S002⟧": "40 ms"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 5
@@ -642,6 +706,8 @@
    {
     "segment_id": "S006",
     "source": "## 4 Limitations\r\nWe only evaluate English corpora and do not test multilingual transfer.",
+    "source_masked": "## 4 Limitations\r\nWe only evaluate English corpora and do not test multilingual transfer.",
+    "token_map": {},
     "translation": "",
     "anchor": {
      "paragraph_index": 6
@@ -651,6 +717,11 @@
    {
     "segment_id": "S007",
     "source": "## References\r\n[1] Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n[2] Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "source_masked": "## References\r\n⟦S001⟧ Robertson, S. (2009). The Probabilistic Relevance Framework. Foundations and Trends in IR.\r\n⟦S002⟧ Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain QA. EMNLP.",
+    "token_map": {
+     "⟦S001⟧": "[1]",
+     "⟦S002⟧": "[2]"
+    },
     "translation": "",
     "anchor": {
      "paragraph_index": 7
