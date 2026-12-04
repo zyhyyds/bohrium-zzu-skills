@@ -141,7 +141,7 @@ def main():
     # Populate the related-work groups from claims that cite prior work.
     # Empty groups read as "no related work surveyed", which loses the rubric's
     # "主要方法路线 / 关键工作都要覆盖" points.
-    AXES[:] = ["问题设定", "方法路线", "数据与评价方式"]
+    AXES = ["问题设定", "方法路线", "数据与评价方式"]
     AXIS_CUES = {
         "问题设定": re.compile(r"\b(problem|task|challenge|question|goal|aim|研究问题|任务|挑战)\b", re.I),
         "方法路线": re.compile(r"\b(method|approach|model|framework|algorithm|architecture|technique|parallel\w*|compression|quantization|方法|模型|框架|算法)\b", re.I),

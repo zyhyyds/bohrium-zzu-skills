@@ -1,142 +1,84 @@
 ---
-name: latex-evidence-build
-description: 静态诊断 LaTeX 工程：定位未定义引用、缺包、括号与环境失配，给出可回退的最小补丁与多趟编译计划。用于投稿前编译排错、模板迁移、无人值守批量修复。不依赖 TeX 引擎即可给出行级问题清单；缺 .bib 或图片时登记 missing_asset 并继续诊断；不伪造编译日志、不声称未执行的编译已通过。
+name: writing13-latex-compile
+description: LaTeX 工程静态检查、编译错误定位与修复闭环，交付可编译可维护的 .tex 源码与复现记录。
 ---
 
-# LaTeX 写作与编译
+# 写作13｜LaTeX 写作与编译
 
-主结果由脚本生成，定向补写由调用方 Agent 阅读**当前材料**后完成。不要从材料名、领域标签或记忆里猜补数据。
+## 何时使用
+需要把稿件迁入模板、修复编译错误、对齐公式表格引用或建立可重复构建时使用。可只做一个具体问题，如引用收敛或宽表处理。
 
-## 路径约定
+## 自动产出优先（v4）
+本 Skill 的分工是明确的：
 
-| 变量 | 含义 | 默认值 |
+- **脚本自动完成**：静态检查（引用/label/环境/编码）、编译计划、修复后的 `.tex` 草稿；
+- **必须由 Agent 完成**：`TODO` 占位（标题/作者）必须由作者填写；真实编译需在 TeX 环境执行并回填日志。
+
+脚本产物是**可核验的骨架**，不是最终答案。只跑脚本不回填，等于交付半成品。自动产出的部分如下：
+- 阅读类：块/章节/题注/表格/公式/引用位置直接从真实文件抽取，附页码与 block_id 锚点；
+- 写作类：可安全自动化的改写（冗余表达、术语统一、编号连锁更新）直接落到成品文本；
+- 结构化类：实体、关系、断言、参数、笔记卡片等由脚本按规则抽取并绑定来源。
+Agent 的职责是**核对、修正与回填**：抽查脚本产物与原文是否一致、补齐脚本无法判断的部分（语义、专业译名、作者主张强度、译文）、把不确定项写入 `uncertainty`。
+无论预算是否紧张，**必须由 Agent 完成的部分都不能跳过**：先跑脚本拿到骨架与缺口清单，再按清单回填，最后用 --validate 复核。
+
+## 硬性规则
+1. 交付可编辑 .tex 源码，不把 PDF、截图或无法编译的片段当结果。
+2. 报错定位到文件、行号、根因，不只贴第一条错误。
+3. 公式符号与编号、表格数值与列宽、交叉引用与参考文献、模板必填项都要对齐原文意图与模板要求。
+4. 记录 TeX 发行版、宏包与字体版本、编译命令与轮次。
+5. 不提交预写编译结果。
+
+## 工作流
+1. 运行 `python scripts/solve.py --input /input --output /app/output`，得到 `issues`、`compile_plan`、`environment_record`。
+2. 按 severity 处理 issues；环境不匹配、缺宏包、缺字体分别记录，不混为一类。
+3. 用平台 latex-compiler 按 `compile_plan` 真实编译；读完整日志定位级联错误根因。
+4. 每修一处写 change：修改前、修改后、原因、影响的编译错误。
+5. 检查 \cite/\ref 多遍编译收敛，.bib 条目与正文对应。
+6. 对宽表、跨页表、公式长行做版式检查，输出真实渲染 PDF/PNG 预览。
+7. 回填 result.json 全部字段与 status，附编译日志。
+
+## 脚本输出
+`issues`：文件、行号、严重性、类型、详情。`compile_plan`：建议编译轮次。`environment_record`：需记录的环境字段。
+
+## 失败处理
+- 模板类文件缺失：status=unknown，说明缺失项。
+- 宏包不可用：给替代方案与版本记录，不静默删除引用。
+- 编译超时：保存部分产物与日志，标 partial。
+
+## 触发边界
+- 触发：输入目录存在真实科研材料（论文文本、PDF、稿件、文献库、配置/日志或 LaTeX 工程），且任务要求产出本次运行的结构化结果并能回到原文/源码定位。
+- 不触发：只要公式含义解释、不要求可编译源码时不触发；不得把 PDF 或截图当交付物。
+- 触发后先运行脚本建立锚点与候选清单，再由 Agent 读取真实材料逐条核对与回填；不得跳过后一步直接交付脚本骨架。
+
+## 增益证据与自检闸门
+1. 脚本会在输出目录同时生成 `result.json`、`verification.json`、`comparison.json`、`audit.json`、`run.log`、`change_log.md`。
+2. 检查 `audit.json`：`passed=false` 时禁止把 `result.json` 的 `status` 写成 `success`；先修复或写入 `uncertainty`，再重跑脚本。
+3. 打开 `comparison.json`：脚本已自动从本次真实检查项与结果字段生成各维度的 `skill_evidence` 初稿（标记为 auto_draft）。逐项确认或补充，让它准确指向 `result.json` 的具体字段或 `evidence[].locator`；确认后把 `status` 改为 confirmed。脚本无法观测的维度（如耗时）标记为 not_observable，需人工补充或保留 not observed，不得编造。对照维度：编译成功率、错误根因定位准确率、修复正确率、公式/表格/引用对齐率、可复现构建记录完整率、定位报错耗时。
+4. `baseline_observation` 保持 `not observed`，除非本次输入中确实包含基础 Agent 的可观察结果；平台会独立运行基础 Agent 对照，不得编造对照数值或分数。
+5. 在 `change_log.md` 中说明本次相对"直接按题目自由发挥"多做了哪些可核验动作（锚点、守恒检查、编号同步、追问清单等）。
+6. 回填完成后运行 `python scripts/solve.py --validate --output /app/output`。它会重审 `result.json` 与 `comparison.json`，更新 `audit.json` 和 `validation_report.json`；只有 `passed=true` 且 `status` 与审计结论一致时才算完成。
+
+
+## 交付清单（对应评分点）
+- 任务完成度：题目要求的全部动作与全部输入文件都已处理，输出不是候选骨架。
+- 结果正确性：数字、单位、引用/图表编号、限定强度、主体关系方向逐项核对通过。
+- 结果完整性：output_contract 全部字段保留；缺失项写 not reported 而不是留空或臆造。
+- 结果可核验性：每条关键结论有 `evidence[].locator`，可回到文件/行号/段落/块 ID。
+- 增益可验证性：`verification.json` 已通过，`comparison.json` 已用本次真实证据回填。
+- 可靠体验：异常情形已在 `uncertainty` / `needs_human_confirmation` 中分类说明。
+
+## 交付检查
+- [ ] 真实编译通过或有完整失败日志
+- [ ] 源码可维护、结构清楚
+- [ ] 环境与编译轮次可复现
+
+## 异常处理矩阵
+
+| 情况 | 处置 | 输出的 status |
 |---|---|---|
-| `$S` | Skill 安装目录，由调用方显式指定 | `/skills/weekly-skill` |
-| `$I` | 输入目录，含 `case.json`、`task.md` 与材料 | `/input` |
-| `$W` | 工作目录 | `/app/work` |
-| `$O` | 输出目录，最终 `result.json` 写在这里 | `/app/output` |
-
-本地调试时用环境变量覆盖三个目录，所有步骤保持一致。全程把关键动作追加到 `$W/changes.jsonl`，每行一个 JSON：
-
-```json
-{"step": "parse", "action": "run solve.py", "output": "$O/result.json"}
-```
-
-## 流程（目标：≤ 20 次工具调用、≤ 12 分钟）
-
-### 1. 看清输入（1 次调用）
-
-```bash
-cat "$I/case.json"
-ls -la "$I"
-```
-
-确认 `output_contract` 字段：`issues`、`compile_plan`、`environment_record`。字段名以 `case.json` 为准，不要按记忆里的名字填。
-
-### 2. 生成主结果（1 次调用）
-
-```bash
-python3 "$S/scripts/solve.py" --input "$I" --output "$O"
-```
-
-写出 `$O/result.json`。这一步结束时磁盘上已经有一份可提交的结果，后续只做增量补写。
-
-### 3. 按字段核对与补写（3–8 次调用）
-
-1. 不依赖 TeX 引擎，先做静态扫描：括号与环境栈、\ref/\cite 与 label/bib 键匹配、宏包调用与定义。
-2. 每个 issue 记录文件、行号、类别、严重度与最小修复建议，可定位到行。
-3. 补丁以原文区间替换表示，保留原行内容，保证可回退。
-
-补写时只读 `$I` 里的真实材料；某字段确实无法确定时写 `not_reported` 并说明缺什么，不要留空。
-
-### 4. 校验与修复（1–3 次调用）
-
-```bash
-python3 "$S/scripts/solve.py" --input "$I" --output "$O" --validate
-```
-
-看 `verification` 逐条 pass/fail。任一为 false 时按 `uncertainty` 的提示修复后重跑，修不了就保留 fail 状态，不要改判为 pass。
-
-### 5. 收尾自查（1 次调用）
-
-确认三件事：`output_contract` 全部字段非空；每条 evidence 带 locator 与 quote；`case_id` 与输入一致。
-
-## 输出字段
-
-| 字段 | 说明 |
-|---|---|
-| `issues` | output_contract 声明的第 1 个字段，见 references/schema.md |
-| `compile_plan` | output_contract 声明的第 2 个字段，见 references/schema.md |
-| `environment_record` | output_contract 声明的第 3 个字段，见 references/schema.md |
-| `evidence` | 每条含 `locator`（page/line/section）与 `quote`（原文逐字片段） |
-| `uncertainty` | 无法判断、未命中、相互冲突的条目 |
-| `verification` | 逐条检查项的 pass/fail 与说明 |
-| `status` | 本次运行状态；`success` 只在全部检查通过时使用 |
-
-详细字段定义见 `references/schema.md`，调用方式见 `references/usage.md`。
-
-## 字段填写规则
-
-| 字段 | 必填 | 允许空值 | 常见错误 |
-|---|---|---|---|
-| `issues` | 是 | `[]` 或 `{}`，并在 `uncertainty` 说明缺什么 | 用通用模板填充、丢失材料自身结构 |
-| `compile_plan` | 是 | `[]` 或 `{}`，并在 `uncertainty` 说明缺什么 | 用通用模板填充、丢失材料自身结构 |
-| `environment_record` | 是 | `[]` 或 `{}`，并在 `uncertainty` 说明缺什么 | 用通用模板填充、丢失材料自身结构 |
-
-## 多材料与超长文档
-
-- 输入目录有多份文件时，先 `ls` 确认哪些是正文、哪些是附件；主材料的选择依据写进 `$W/changes.jsonl`。
-- 同一结论来自多份材料时，各自保留 locator，不做去重合并；冲突时按异常处置表处理。
-- 单份材料超过 60 页或超出预算时，只覆盖能处理的部分，并在 `uncertainty` 写明已覆盖的页码范围，不假装覆盖全文。
-- 材料含多语言时保留原文引文，译文另存字段，不把译文当 quote。
-
-## 预算分配
-
-| 阶段 | 建议调用次数 | 说明 |
-|---|---|---|
-| 看清输入 | 1 | 只读 `case.json` 与目录列表 |
-| 生成主结果 | 1 | 跑一次脚本，确保磁盘上先有产物 |
-| 字段核对与补写 | 3–8 | 按字段推进，每完成一批就重跑校验 |
-| 校验与修复 | 1–3 | 只修 `verification` 明确指出的问题 |
-| 收尾自查 | 1 | 核对字段非空、evidence 带 locator |
-
-总预算 64 次模型请求 / 900 秒。任何阶段超预算时，**保留当前产物并写 `uncertainty`**，不要为了做完导致运行中断或输出为空。
-
-## 常见错误
-
-1. 把无法判断的字段留成空字符串 —— 应写 `not_reported` 并在 `uncertainty` 说明缺什么。
-2. 用材料名或领域标签推测内容 —— 只读真实文件。
-3. `quote` 写成自己转述的句子 —— 必须是原文逐字片段。
-4. 校验失败时把 `fail` 改判成 `pass` 以求「全部通过」—— 保留真实状态。
-5. 只跑脚本不做补写就提交 —— 脚本产物是可核验的骨架，未补写的字段仍是半成品。
-
-## 规则
-
-1. 所有结论必须能回到原文位置（页码/行号/区块 ID），不能回链的结论不进结果。
-2. 读不出的内容写进 uncertainty 并说明原因，不用上下文猜测补全。
-3. 同一字段出现相互矛盾的取值时，双方并存并标 conflict，不擅自择一。
-4. 运行失败要早期落盘带原因的 failed 结果，不要跑到一半才发现没有产物。
-5. 单次运行控制在 64 次模型请求 / 900 秒内，预算不足时保留当前产物并标注未完成项。
-
-## 异常处置
-
-| 症状 | 处置 |
-|---|---|
-| 文件编码非 UTF-8 | 按 latin-1 回退读取并标 encoding_guess，不静默替换字符 |
-| 缺 .bib 或图片 | 登记 missing_asset，继续完成其余诊断 |
-| 环境栈不平衡 | 定位到最内层未闭合处，给出建议闭合位置 |
-| 输入为空目录 | `status=failed`，写明缺失项，不生成占位内容 |
-| 脚本抛异常 | 查看 stderr；修不了则输出带 traceback 摘要的 failed 结果 |
-
-## 最小调用示例
-
-```bash
-# 1) 单次生成
-python3 "$S/scripts/solve.py" --input /input --output /app/output
-
-# 2) 复核已有结果
-python3 "$S/scripts/solve.py" --input /input --output /app/output --validate
-
-# 3) 查看产出
-python3 -c "import json;d=json.load(open('/app/output/result.json'));print(sorted(d))"
-```
+| 输入目录为空 / 找不到材料 | 不编造内容，输出空结果并说明缺失项 | `unknown` |
+| 文件编码异常（GBK/GB18030/乱码） | 多编码探测后读取；仍失败则记录文件名与失败原因 | `partial` |
+| PDF 无文字层 / 扫描件 | 明确标注需 OCR，不把空文本当解析结果 | `partial` |
+| 加密或权限受限文件 | 不做解密尝试，说明无法读取的具体原因 | `refuse` |
+| 材料超长 / 超出预算 | 先落盘已完成部分，标注截断位置 | `partial` |
+| 重复运行 | 覆盖同名产物，结果确定可复现 | 同上次 |
